@@ -1,813 +1,5 @@
 <!DOCTYPE html>
-<html lang="te" class="scroll-smooth"><head><script data-bard-client-injected="true">(function(firebaseConfig, initialAuthToken, appId) {
-        window.__firebase_config = firebaseConfig;
-        window.__initial_auth_token = initialAuthToken;
-        window.__app_id = appId;
-            })("\n{\n  \"apiKey\": \"AIzaSyCqyCcs2R2e7AegGjvFAwG98wlamtbHvZY\",\n  \"authDomain\": \"bard-frontend.firebaseapp.com\",\n  \"projectId\": \"bard-frontend\",\n  \"storageBucket\": \"bard-frontend.firebasestorage.app\",\n  \"messagingSenderId\": \"175205271074\",\n  \"appId\": \"1:175205271074:web:2b7bd4d34d33bf38e6ec7b\"\n}\n","eyJhbGciOiJSUzI1NiIsImtpZCI6ImU1MzJlZTE3NDhmMzVlYzA5NDhjNzI4ODgzMWYwYjZmZTU3OThhZWIiLCJ0eXAiOiJKV1QifQ.eyJzdWIiOiJmaXJlYmFzZS1hZG1pbnNkay1mYnN2Y0BiYXJkLWZyb250ZW5kLmlhbS5nc2VydmljZWFjY291bnQuY29tIiwiYXVkIjoiaHR0cHM6Ly9pZGVudGl0eXRvb2xraXQuZ29vZ2xlYXBpcy5jb20vZ29vZ2xlLmlkZW50aXR5LmlkZW50aXR5dG9vbGtpdC52MS5JZGVudGl0eVRvb2xraXQiLCJ1aWQiOiIwNDI0OTUzNjIzMjIxMzgyMDQ5NyIsImlzcyI6ImZpcmViYXNlLWFkbWluc2RrLWZic3ZjQGJhcmQtZnJvbnRlbmQuaWFtLmdzZXJ2aWNlYWNjb3VudC5jb20iLCJjbGFpbXMiOnsiYXBwSWQiOiJjXzMwZGJjMDE2YTUxY2Y3ZGZfaW5kZXguaHRtbC0zMDQifSwiZXhwIjoxNzk2NjM4OTEyLCJpYXQiOjE3OTY2MzUzMTIsImFsZyI6IlJTMjU2In0.WQts6vKe2wc-DZKaJDZ0DpAsmdKVg1kgjqYml5bFgSJ1LC3bumyEkSftGFBGJV99Aul7n7PFrmj6pJvk06N7yJdLwbzhjyFGssOEEETCnc7OdO2URZTwyzPX3wCBLNNKpJhMGHwNEqk80aQfpYztzvwfWY1pCEjFylRtQ7IzYKz7NptgUR3HokmYwfMWPcTp0PdoHlj6KaL4lhkT809pgCVss9K1XM0ml8-S2FW69vnNsKAUO6nmgbRj1h9uOQR7SjI9OKRomLGesEx7FN57bEIAqOeyC2_IXKdHN3a531xBZa8MxWbJ_dDhY_lKPecPUq7s-qPL140_RLKv4W3JOA","c_30dbc016a51cf7df_index.html-304")</script><script data-bard-client-injected="true">
-  document.addEventListener('input', (event) => {
-    if (event.target && (event.target.isContentEditable || event.target.hasAttribute('contenteditable'))) {
-      const clonedDoc = document.cloneNode(true);
-      const injectedScripts = clonedDoc.querySelectorAll('[data-bard-client-injected="true"]');
-      injectedScripts.forEach(el => el.remove());
-      window.parent.postMessage({
-        type: 'inlineEdit',
-        html: '<!DOCTYPE html>\n' + clonedDoc.documentElement.outerHTML
-      }, '*');
-    }
-  });
-</script><script data-bard-client-injected="true">(function(){'use strict';window.addEventListener("message",a=>{a.data&&a.data.type==="SUPPLEMENTAL_DATA_UPDATE"&&window.dispatchEvent(new CustomEvent("supplementaldataupdate",{detail:a.data.data}))});}).call(this);
-</script><script data-bard-client-injected="true">(function(){'use strict';var k=typeof Object.defineProperties=="function"?Object.defineProperty:function(a,b,d){if(a==Array.prototype||a==Object.prototype)return a;a[b]=d.value;return a};function m(a){a=["object"==typeof globalThis&&globalThis,a,"object"==typeof window&&window,"object"==typeof self&&self,"object"==typeof global&&global];for(var b=0;b<a.length;++b){var d=a[b];if(d&&d.Math==Math)return d}throw Error("Cannot find global object");}var q=m(this);
-function r(a,b){if(b)a:{var d=q;a=a.split(".");for(var c=0;c<a.length-1;c++){var e=a[c];if(!(e in d))break a;d=d[e]}a=a[a.length-1];c=d[a];b=b(c);b!=c&&b!=null&&k(d,a,{configurable:!0,writable:!0,value:b})}}function t(a){function b(c){return a.next(c)}function d(c){return a.throw(c)}return new Promise(function(c,e){function f(g){g.done?c(g.value):Promise.resolve(g.value).then(b,d).then(f,e)}f(a.next())})}function u(a){return t(a())}
-r("Object.values",function(a){return a?a:function(b){var d=[],c;for(c in b)Object.prototype.hasOwnProperty.call(b,c)&&d.push(b[c]);return d}});r("Array.prototype.includes",function(a){return a?a:function(b,d){var c=this;c instanceof String&&(c=String(c));var e=c.length;d=d||0;for(d<0&&(d=Math.max(d+e,0));d<e;d++){var f=c[d];if(f===b||Object.is(f,b))return!0}return!1}});/*
-
- MIT License
-
- Copyright (c) 2017-2023 W.Y.
-
- Permission is hereby granted, free of charge, to any person obtaining a copy
- of this software and associated documentation files (the "Software"), to deal
- in the Software without restriction, including without limitation the rights
- to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
- copies of the Software, and to permit persons to whom the Software is
- furnished to do so, subject to the following conditions:
-
- The above copyright notice and this permission notice shall be included in
- all copies or substantial portions of the Software.
-
- THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
- IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
- FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
- AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
- LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
- OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
- SOFTWARE.
-
-*/
-function v(a,b){var d=a.style;b.backgroundColor&&(d.backgroundColor=b.backgroundColor);b.width&&(d.width=`${b.width}px`);b.height&&(d.height=`${b.height}px`);var c=b.style;c!=null&&Object.keys(c).forEach(e=>{d[e]=c[e]})};var aa=(()=>{var a=0;return()=>{a+=1;return`u${`0000${(Math.random()*1679616<<0).toString(36)}`.slice(-4)}${a}`}})();function w(a){var b=[];for(let d=0,c=a.length;d<c;d++)b.push(a[d]);return b}let y=null;function z(a={}){return y?y:a.u?y=a.u:y=w(window.getComputedStyle(document.documentElement))}function A(a,b){return(a=(a.ownerDocument.defaultView||window).getComputedStyle(a).getPropertyValue(b))?parseFloat(a.replace("px","")):0}
-function B(a,b={}){var d;if(!(d=b.width)){d=A(a,"border-left-width");var c=A(a,"border-right-width");d=a.clientWidth+d+c}(b=b.height)||(b=A(a,"border-top-width"),c=A(a,"border-bottom-width"),b=a.clientHeight+b+c);return{width:d,height:b}}function C(a){return new Promise((b,d)=>{var c=new Image;c.onload=()=>{c.decode().then(()=>{requestAnimationFrame(()=>b(c))})};c.onerror=d;c.crossOrigin="anonymous";c.decoding="async";c.src=a})}
-function ba(a){return u(function*(){return Promise.resolve().then(()=>(new XMLSerializer).serializeToString(a)).then(encodeURIComponent).then(b=>`data:image/svg+xml;charset=utf-8,${b}`)})}
-function ca(a,b,d){return u(function*(){var c=document.createElementNS("http://www.w3.org/2000/svg","svg"),e=document.createElementNS("http://www.w3.org/2000/svg","foreignObject");c.setAttribute("width",`${b}`);c.setAttribute("height",`${d}`);c.setAttribute("viewBox",`0 0 ${b} ${d}`);e.setAttribute("width","100%");e.setAttribute("height","100%");e.setAttribute("x","0");e.setAttribute("y","0");e.setAttribute("externalResourcesRequired","true");c.appendChild(e);e.appendChild(a);return ba(c)})}
-var D=(a,b)=>{if(a instanceof b)return!0;a=Object.getPrototypeOf(a);return a===null?!1:a.constructor.name===b.name||D(a,b)};function da(a,b){return z(b).map(d=>{var c=a.getPropertyValue(d),e=a.getPropertyPriority(d);return`${d}: ${c}${e?" !important":""};`}).join(" ")}
-function E(a,b,d,c){a=window.getComputedStyle(a,d);var e=a.getPropertyValue("content");if(e!==""&&e!=="none"){var f=aa();try{b.className=`${b.className} ${f}`}catch(h){return}e=document.createElement("style");var g=e.appendChild;d=`.${f}:${d}`;a.cssText?(c=a.getPropertyValue("content"),c=`${a.cssText} content: '${c.replace(/'|"/g,"")}';`):c=da(a,c);g.call(e,document.createTextNode(`${d}{${c}}`));b.appendChild(e)}};function F(a){return a.search(/^(data:)/)!==-1}function G(a,b,d){return u(function*(){var c=yield fetch(a,b);if(c.status===404)throw Error(`Resource "${c.url}" not found`);var e=yield c.blob();return new Promise((f,g)=>{var h=new FileReader;h.onerror=g;h.onloadend=()=>{try{f(d({v:c,result:h.result}))}catch(l){g(l)}};h.readAsDataURL(e)})})}const H={};function ea(a,b,d){var c=a.replace(/\?.*/,"");d&&(c=a);/ttf|otf|eot|woff2?/i.test(c)&&(c=c.replace(/.*\//,""));return b?`[${b}]${c}`:c}
-function I(a,b,d){return u(function*(){var c=ea(a,b,d.F);if(H[c]!=null)return H[c];d.B&&(a+=(/\?/.test(a)?"&":"?")+(new Date).getTime());try{let f=yield G(a,d.l,({v:g,result:h})=>{b||(b=g.headers.get("Content-Type")||"");return h.split(/,/)[1]});var e=`data:${b};base64,${f}`}catch(f){e=d.o||""}return H[c]=e})};const J={R:"application/font-woff",S:"application/font-woff",O:"application/font-truetype",C:"application/vnd.ms-fontobject",J:"image/png",H:"image/jpeg",G:"image/jpeg",D:"image/gif",N:"image/tiff",M:"image/svg+xml",P:"image/webp"};function K(a){return(a=/\.([^./]*?)$/g.exec(a))?a[1]:""};function fa(a){return u(function*(){var b=a.toDataURL();return b==="data:,"?a.cloneNode(!1):C(b)})}function ha(a,b){return u(function*(){if(a.currentSrc){var d=document.createElement("canvas");let c=d.getContext("2d");d.width=a.clientWidth;d.height=a.clientHeight;c==null||c.drawImage(a,0,0,d.width,d.height);d=d.toDataURL();return C(d)}d=a.poster;d=yield I(d,J[K(d).toLowerCase()]||"",b);return C(d)})}
-function ia(a,b){return u(function*(){try{let d;if(a==null?0:(d=a.contentDocument)==null?0:d.body)return yield L(a.contentDocument.body,b,!0)}catch(d){}return a.cloneNode(!1)})}function ja(a,b){return u(function*(){return D(a,HTMLCanvasElement)?fa(a):D(a,HTMLVideoElement)?ha(a,b):D(a,HTMLIFrameElement)?ia(a,b):a.cloneNode(a.tagName!=null&&a.tagName.toUpperCase()==="SVG")})}
-function ka(a,b,d){return u(function*(){if(b.tagName!=null&&b.tagName.toUpperCase()==="SVG")return b;var c=[];if(a.tagName!=null&&a.tagName.toUpperCase()==="SLOT"&&a.assignedNodes)c=w(a.assignedNodes());else{let e;if(D(a,HTMLIFrameElement)&&((e=a.contentDocument)==null?0:e.body))c=w(a.contentDocument.body.childNodes);else{let f;c=w(((f=a.shadowRoot)!=null?f:a).childNodes)}}if(c.length===0||D(a,HTMLVideoElement))return b;yield c.reduce((e,f)=>e.then(()=>L(f,d)).then(g=>{g&&b.appendChild(g)}),Promise.resolve());
-return b})}function la(a,b,d){var c=b.style;if(c){var e=window.getComputedStyle(a);e.cssText?(c.cssText=e.cssText,c.transformOrigin=e.transformOrigin):z(d).forEach(f=>{var g=e.getPropertyValue(f);f==="font-size"&&g.endsWith("px")&&(g=`${Math.floor(parseFloat(g.substring(0,g.length-2)))-.1}px`);D(a,HTMLIFrameElement)&&f==="display"&&g==="inline"&&(g="block");f==="d"&&b.getAttribute("d")&&(g=`path(${b.getAttribute("d")})`);c.setProperty(f,g,e.getPropertyPriority(f))})}}
-function ma(a,b){D(a,HTMLSelectElement)&&(b=Array.from(b.children).find(d=>a.value===d.getAttribute("value")))&&b.setAttribute("selected","")}
-function na(a,b){return u(function*(){var d=a.querySelectorAll?a.querySelectorAll("use"):[];if(d.length===0)return a;var c={};for(var e=0;e<d.length;e++){var f=d[e].getAttribute("xlink:href");if(f){let g=document.querySelector(f);a.querySelector(f)||!g||c[f]||(c[f]=yield L(g,b,!0))}}d=Object.values(c);if(d.length){c=document.createElementNS("http://www.w3.org/1999/xhtml","svg");c.setAttribute("xmlns","http://www.w3.org/1999/xhtml");c.style.position="absolute";c.style.width="0";c.style.height="0";
-c.style.overflow="hidden";c.style.display="none";e=document.createElementNS("http://www.w3.org/1999/xhtml","defs");c.appendChild(e);for(f=0;f<d.length;f++)e.appendChild(d[f]);a.appendChild(c)}return a})}
-function L(a,b,d){return u(function*(){return d||!b.filter||b.filter(a)?Promise.resolve(a).then(c=>ja(c,b)).then(c=>ka(a,c,b)).then(c=>{D(c,Element)&&(la(a,c,b),E(a,c,":before",b),E(a,c,":after",b),D(a,HTMLTextAreaElement)&&(c.textContent=a.value),D(a,HTMLInputElement)&&c.setAttribute("value",a.value),ma(a,c));return c}).then(c=>na(c,b)):null})};const M=/url\((['"]?)([^'"]+?)\1\)/g,oa=/url\([^)]+\)\s*format\((["']?)([^"']+)\1\)/g,pa=/src:\s*(?:url\([^)]+\)\s*format\([^)]+\)[,;]\s*)+/g;function qa(a){var b=[];a.replace(M,(d,c,e)=>{b.push(e);return d});return b.filter(d=>!F(d))}
-function ra(a,b,d,c){return u(function*(){try{let e=d?(new URL(b,d||void 0)).toString():b,f;f=yield I(e,J[K(b).toLowerCase()]||"",c);return a.replace(new RegExp(`(url\\(['"]?)(${b.replace(/([.*+?^${}()|\[\]\/\\])/g,"\\$1")})(['"]?\\))`,"g"),`$1${f}$3`)}catch(e){}return a})}function sa(a,{K:b}){return b?a.replace(pa,d=>{for(;;){let [c,,e]=oa.exec(d)||[];if(!e)return"";if(e===b)return`src: ${c};`}}):a}
-function N(a,b,d){return u(function*(){if(a.search(M)===-1)return a;var c=sa(a,d);return qa(c).reduce((e,f)=>e.then(g=>ra(g,f,b,d)),Promise.resolve(c))})};function O(a,b,d){return u(function*(){var c,e=(c=b.style)==null?void 0:c.getPropertyValue(a);return e?(c=yield N(e,null,d),b.style.setProperty(a,c,b.style.getPropertyPriority(a)),!0):!1})}function ta(a,b){return u(function*(){(yield O("background",a,b))||(yield O("background-image",a,b));(yield O("mask",a,b))||(yield O("-webkit-mask",a,b))||(yield O("mask-image",a,b))||(yield O("-webkit-mask-image",a,b))})}
-function ua(a,b){return u(function*(){var d=D(a,HTMLImageElement);if(d&&!F(a.src)||D(a,SVGImageElement)&&!F(a.href.baseVal)){var c=d?a.src:a.href.baseVal,e=yield I(c,J[K(c).toLowerCase()]||"",b);yield new Promise((f,g)=>{a.onload=f;a.onerror=b.h?(...h)=>{try{f(b.h(...h))}catch(l){g(l)}}:g;a.decode&&(a.decode=f);a.loading==="lazy"&&(a.loading="eager");d?(a.srcset="",a.src=e):a.href.baseVal=e})}})}
-function va(a,b){return u(function*(){var d=w(a.childNodes).map(c=>P(c,b));yield Promise.all(d).then(()=>a)})}function P(a,b){return u(function*(){D(a,Element)&&(yield ta(a,b),yield ua(a,b),yield va(a,b))})};const Q={};function R(a){return u(function*(){var b=Q[a];if(b!=null)return b;b=yield(yield fetch(a)).text();b={url:a,cssText:b};return Q[a]=b})}function S(a,b){return u(function*(){var d=a.cssText,c=/url\(["']?([^"')]+)["']?\)/g,e=(d.match(/url\([^)]+\)/g)||[]).map(f=>u(function*(){var g=f.replace(c,"$1");g.startsWith("https://")||(g=(new URL(g,a.url)).href);return G(g,b.l,({result:h})=>{d=d.replace(f,`url(${h})`);return[f,h]})}));return Promise.all(e).then(()=>d)})}
-function T(a){if(a==null)return[];var b=[];a=a.replace(/(\/\*[\s\S]*?\*\/)/gi,"");for(var d=RegExp("((@.*?keyframes [\\s\\S]*?){([\\s\\S]*?}\\s*?)})","gi");;){var c=d.exec(a);if(c===null)break;b.push(c[0])}a=a.replace(d,"");d=/@import[\s\S]*?url\([^)]*\)[\s\S]*?;/gi;for(c=RegExp("((\\s*?(?:\\/\\*[\\s\\S]*?\\*\\/)?\\s*?@media[\\s\\S]*?){([\\s\\S]*?)}\\s*?})|(([\\s\\S]*?){([\\s\\S]*?)})","gi");;){let e=d.exec(a);if(e===null)if(e=c.exec(a),e===null)break;else d.lastIndex=c.lastIndex;else c.lastIndex=
-d.lastIndex;b.push(e[0])}return b}
-function wa(a,b){return u(function*(){var d=[],c=[];a.forEach(e=>{if("cssRules"in e)try{w(e.cssRules||[]).forEach((f,g)=>{if(f.type===CSSRule.IMPORT_RULE){let h=g+1;f=R(f.href).then(l=>S(l,b)).then(l=>T(l).forEach(p=>{try{e.insertRule(p,p.startsWith("@import")?h+=1:e.cssRules.length)}catch(x){}})).catch(()=>{});c.push(f)}})}catch(f){let g=a.find(h=>h.href==null)||document.styleSheets[0];e.href!=null&&c.push(R(e.href).then(h=>S(h,b)).then(h=>T(h).forEach(l=>{g.insertRule(l,g.cssRules.length)})).catch(()=>
-{}))}});return Promise.all(c).then(()=>{a.forEach(e=>{if("cssRules"in e)try{w(e.cssRules||[]).forEach(f=>{d.push(f)})}catch(f){}});return d})})}function xa(a){return a.filter(b=>b.type===CSSRule.FONT_FACE_RULE).filter(b=>b.style.getPropertyValue("src").search(M)!==-1)}function ya(a,b){return u(function*(){if(a.ownerDocument==null)throw Error("Provided element is not within a Document");var d=yield wa(w(a.ownerDocument.styleSheets),b);return xa(d)})}
-function za(a){function b(c){(c.style.fontFamily||getComputedStyle(c).fontFamily).split(",").forEach(e=>{d.add(e.trim().replace(/["']/g,""))});Array.from(c.children).forEach(e=>{e instanceof HTMLElement&&b(e)})}var d=new Set;b(a);return d}function Aa(a,b){return u(function*(){var d=yield ya(a,b),c=za(a);return(yield Promise.all(d.filter(e=>c.has(e.style.fontFamily.trim().replace(/["']/g,""))).map(e=>N(e.cssText,e.parentStyleSheet?e.parentStyleSheet.href:null,b)))).join("\n")})}
-function Ba(a,b){return u(function*(){var d=b.m!=null?b.m:b.A?null:yield Aa(a,b);if(d){let c=document.createElement("style");c.appendChild(document.createTextNode(d));a.firstChild?a.insertBefore(c,a.firstChild):a.appendChild(c)}})};function Ca(a,b={}){return u(function*(){var {width:d,height:c}=B(a,b),e=yield L(a,b,!0);yield Ba(e,b);yield P(e,b);v(e,b);return yield ca(e,d,c)})}
-function Da(a,b={}){return u(function*(){var {width:d,height:c}=B(a,b),e=yield Ca(a,b);e=yield C(e);var f=document.createElement("canvas"),g=f.getContext("2d"),h=b.I||window.devicePixelRatio||1,l=b.j||d,p=b.i||c;f.width=l*h;f.height=p*h;!b.L&&(f.width>16384||f.height>16384)&&(f.width>16384&&f.height>16384?f.width>f.height?(f.height*=16384/f.width,f.width=16384):(f.width*=16384/f.height,f.height=16384):f.width>16384?(f.height*=16384/f.width,f.width=16384):(f.width*=16384/f.height,f.height=16384));
-f.style.width=`${l}`;f.style.height=`${p}`;b.backgroundColor&&(g.fillStyle=b.backgroundColor,g.fillRect(0,0,f.width,f.height));g.drawImage(e,0,0,f.width,f.height);return f})}function Ea(a,b={}){return u(function*(){return(yield Da(a,b)).toDataURL()})};const Fa=["gemini.google.com","corp.google.com","proxy.googlers.com"];function V(a){a=Number(a.replace(/px$/,""));return Number.isFinite(a)?a:0}function W(){return document.body.querySelectorAll('[class*="animate"]').length>0}function X(a,b){var d=document.createElement("canvas");d.width=a;d.height=b;return d.toDataURL("image/png")}const Y=X(1,1);
-function Z(a,b){return u(function*(){var d=Math.max(b?b.width:a.offsetWidth,1),c=Math.max(b?b.height:a.offsetHeight,1),e=HTMLCanvasElement.prototype.toDataURL;b&&(HTMLCanvasElement.prototype.toDataURL=function(f,g){var h;if(h=this.isConnected&&a.contains(this)){{let n=this.getBoundingClientRect();if(n.width===0||n.height===0)h=!1;else if(window.getComputedStyle(this).position==="fixed")h=n.bottom>0&&n.top<b.height&&n.right>0&&n.left<b.width;else{h=a.getBoundingClientRect();var l=n.top-h.top,p=n.left-
-h.left,x=n.right-h.left;h=n.bottom-h.top>b.scrollTop&&l<b.scrollTop+b.height&&x>b.scrollLeft&&p<b.scrollLeft+b.width}}h=!h}return h?"data:,":e.call(this,f,g)});try{let f=window.getComputedStyle(a),g=b?`${V(f.marginTop)-b.scrollTop}px`:void 0,h=b?`${V(f.marginLeft)-b.scrollLeft}px`:void 0,l=`${Math.max(a.offsetWidth,d)}px`,p,x=`${Math.max(a.offsetHeight,c+((p=b==null?void 0:b.scrollTop)!=null?p:0))}px`;return yield Ea(a,Object.assign({},{width:d,height:c,j:d,i:c},b?{style:{width:l,height:x,marginTop:g,
-marginLeft:h,marginBlockStart:g,marginInlineStart:h}}:{},{A:!0,filter:n=>{if(n.tagName==="IMG"){let U=n.getAttribute("src");if(!U||U.trim()===""||n.style.display==="none")return!1}return!0},o:Y,h:()=>Y}))}catch(f){return X(d,c)}finally{HTMLCanvasElement.prototype.toDataURL=e}})}
-function Ga(){return u(function*(){var a=document.body.offsetWidth,b=document.body.offsetHeight,d=document.body.cloneNode(!0);d.querySelectorAll('[class*="animate"]').forEach(c=>{c.classList.remove(...Array.from(c.classList).filter(e=>e.startsWith("animate")))});d.style.width=`${a}px`;d.style.height=`${b}px`;return d})}
-function Ha(a){return u(function*(){var b={width:window.innerWidth||document.documentElement.clientWidth||document.body.offsetWidth,height:window.innerHeight||document.documentElement.clientHeight||document.body.offsetHeight,scrollTop:window.scrollY||document.documentElement.scrollTop||document.body.scrollTop||0,scrollLeft:window.scrollX||document.documentElement.scrollLeft||document.body.scrollLeft||0},d=document.body;if(W()){let c=yield Ga();d=c;document.body.appendChild(c)}b=yield Z(d,b);W()&&
-document.body.removeChild(d);window.parent.postMessage({type:"SEND_SCREENSHOT",image:b,topOffset:0},a.origin)})}function Ia(a){return u(function*(){var b={type:"SEND_SCREENSHOT_FOR_DATA_VISUALIZATION",image:yield Z(document.body),topOffset:0};window.parent.postMessage(b,a.origin)})}window.addEventListener("message",a=>u(function*(){if(Fa.some(d=>a.origin.includes(d))){var b=a.data;b&&(b.type==="MAKE_SCREENSHOT"&&(yield Ha(a)),b.type==="MAKE_SCREENSHOT_FOR_DATA_VISUALIZATION"&&(yield Ia(a)))}}));
-})();</script><script data-bard-client-injected="true">(function() {
-  // Ensure this script is executed only once
-  if (window.firebaseAuthBridgeScriptLoaded) {
-    return;
-  }
-  window.firebaseAuthBridgeScriptLoaded = true;
-
-  let nextTokenPromiseId = 0;
-
-  // Stores { resolve, reject } for ongoing token requests
-  const pendingTokenPromises = {};
-
-  // Listen for messages from the Host Application
-  window.addEventListener('message', function(event) {
-
-    const messageData = event.data;
-
-  if (messageData && messageData.type === 'RESOLVE_NEW_FIREBASE_TOKEN') {
-      const { success, token, error, promiseId } = messageData ?? {};
-      if (pendingTokenPromises[promiseId]) {
-        if (success) {
-          pendingTokenPromises[promiseId].resolve(token);
-        } else {
-          pendingTokenPromises[promiseId].reject(new Error(error || 'Token refresh failed from host.'));
-        }
-        delete pendingTokenPromises[promiseId];
-      }
-    }
-  });
-
-  // Expose a function for the Generated App to request a new Firebase token
-  window.requestNewFirebaseToken = function() {
-    const currentPromiseId = nextTokenPromiseId++;
-    const promise = new Promise((resolve, reject) => {
-      pendingTokenPromises[currentPromiseId] = { resolve, reject };
-    });
-    if (window.parent && window.parent !== window) {
-      window.parent.postMessage({
-        type: 'REQUEST_NEW_FIREBASE_TOKEN',
-        promiseId: currentPromiseId
-      }, '*');
-    } else {
-      pendingTokenPromises[currentPromiseId].reject(new Error('No parent window to request token from.'));
-      delete pendingTokenPromises[currentPromiseId];
-    }
-    return promise;
-  };
-})();</script><script data-bard-client-injected="true">
-let realOriginalGetUserMedia = null;
-if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-  realOriginalGetUserMedia = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
-}
-
-(function() {
-  if (navigator.mediaDevices && navigator.mediaDevices.__proto__) {
-    try {
-      Object.defineProperty(navigator.mediaDevices.__proto__, 'getUserMedia', {
-        get: function() {
-          return undefined; // Or throw an error
-        },
-        configurable: false
-      });
-    } catch (error) {
-      console.error("Error defining prototype getter:", error);
-    }
-  }
-})();
-
-(function() {
-  const pendingMediaResolvers = {};
-  let nextMediaPromiseId = 0;
-
-  function requestMediaPermissions(constraints) {
-    const mediaPromiseId = nextMediaPromiseId++;
-    const promise = new Promise((resolve, reject) => {
-      pendingMediaResolvers[mediaPromiseId] = (granted) => {
-        delete pendingMediaResolvers[mediaPromiseId];
-        resolve(granted);
-      };
-    });
-
-    window.parent.postMessage({
-      type: 'requestMediaPermission',
-      constraints: constraints,
-      promiseId: mediaPromiseId,
-    }, '*');
-
-    return promise;
-  }
-
-  let originalGetUserMedia = realOriginalGetUserMedia;
-
-  function interceptGetUserMedia() {
-    if (navigator.mediaDevices) {
-      Object.defineProperty(navigator.mediaDevices, 'getUserMedia', {
-        value: function(constraints) {
-          return requestMediaPermissions(constraints).then((granted) => {
-            if (granted) {
-              if (originalGetUserMedia) {
-                return originalGetUserMedia(constraints);
-              } else {
-                throw new Error("Original getUserMedia not available.");
-              }
-            } else {
-              throw new DOMException('Permission denied', 'NotAllowedError');
-            }
-          });
-        },
-        writable: false,
-        configurable: false
-      });
-    }
-  }
-
-  interceptGetUserMedia();
-
-  const observer = new MutationObserver(function(mutationsList, observer) {
-    for (const mutation of mutationsList) {
-      if (mutation.type === 'reconfigured' && mutation.name === 'getUserMedia' && mutation.object === navigator.mediaDevices) {
-        interceptGetUserMedia();
-      } else if (mutation.type === 'attributes' && mutation.attributeName === 'getUserMedia' && mutation.target === navigator.mediaDevices) {
-        interceptGetUserMedia();
-      } else if (mutation.type === 'childList' && mutation.addedNodes) {
-        mutation.addedNodes.forEach(node => {
-          if (node === navigator.mediaDevices) {
-            interceptGetUserMedia();
-          }
-        });
-      }
-    }
-  });
-
-  function interceptSpeechRecognition() {
-    if (!window.SpeechRecognition && !window.webkitSpeechRecognition) {
-      return;
-    }
-
-    const OriginalSpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-
-    const SpeechRecognitionWrapper = function(...args) {
-      const recognizer = new OriginalSpeechRecognition(...args);
-      const originalStart = recognizer.start.bind(recognizer);
-
-      recognizer.start = function() {
-        requestMediaPermissions({ audio: true }).then(granted => {
-          if (granted) {
-            originalStart();
-          } else {
-            const errorEvent = new SpeechRecognitionErrorEvent('error');
-            errorEvent.error = 'not-allowed'; // This is the standard error for permission denial.
-            recognizer.dispatchEvent(errorEvent);
-          }
-        });
-      };
-
-      return recognizer;
-    };
-
-    SpeechRecognitionWrapper.prototype = OriginalSpeechRecognition.prototype;
-    SpeechRecognitionWrapper.prototype.constructor = SpeechRecognitionWrapper;
-
-    if (window.SpeechRecognition) {
-      window.SpeechRecognition = SpeechRecognitionWrapper;
-    }
-    if (window.webkitSpeechRecognition) {
-      window.webkitSpeechRecognition = SpeechRecognitionWrapper;
-    }
-  }
-
-  interceptSpeechRecognition();
-
-  window.addEventListener('message', function(event) {
-    if (event.data) {
-      if (event.data.type === 'resolveMediaPermission') {
-        const { promiseId, granted } = event.data;
-        if (pendingMediaResolvers[promiseId]) {
-          pendingMediaResolvers[promiseId](granted);
-        }
-      }
-    }
-  });
-
-})();</script><script ws-interception-config="{&quot;parentOrigin&quot;:&quot;https://gemini.google.com&quot;,&quot;proxiedDomains&quot;:[]}" data-bard-client-injected="true">(function(){'use strict';var u=typeof Object.defineProperties=="function"?Object.defineProperty:function(b,d,e){if(b==Array.prototype||b==Object.prototype)return b;b[d]=e.value;return b};function v(b){b=["object"==typeof globalThis&&globalThis,b,"object"==typeof window&&window,"object"==typeof self&&self,"object"==typeof global&&global];for(var d=0;d<b.length;++d){var e=b[d];if(e&&e.Math==Math)return e}throw Error("Cannot find global object");}var w=v(this);
-function y(b,d){if(d)a:{var e=w;b=b.split(".");for(var h=0;h<b.length-1;h++){var k=b[h];if(!(k in e))break a;e=e[k]}b=b[b.length-1];h=e[b];d=d(h);d!=h&&d!=null&&u(e,b,{configurable:!0,writable:!0,value:d})}}function z(b){function d(h){return b.next(h)}function e(h){return b.throw(h)}return new Promise(function(h,k){function m(n){n.done?h(n.value):Promise.resolve(n.value).then(d,e).then(m,k)}m(b.next())})}y("globalThis",function(b){return b||w});/*
-
- Copyright The Closure Library Authors.
- SPDX-License-Identifier: Apache-2.0
-*/
-function A(b,d){function e(){}e.prototype=d.prototype;b.i=d.prototype;b.prototype=new e;b.prototype.constructor=b;b.h=function(h,k,m){for(var n=Array(arguments.length-2),p=2;p<arguments.length;p++)n[p-2]=arguments[p];return d.prototype[k].apply(h,n)}};function B(b,d,e="*"){function h(a){if(typeof a==="string")return F.encode(a).buffer;if(a instanceof ArrayBuffer)return a.slice(0);if(ArrayBuffer.isView(a))return a.buffer.slice(a.byteOffset,a.byteOffset+a.byteLength);throw Error("Invalid data type");}function k(a){a=h(a);var f={type:"send",data:new Uint8Array(a)},g;(g=r)==null||g.postMessage(f,[a])}function m(){if(!r)throw Error("Data port not captured yet.");r.onmessage=a=>{if(a.data.type==="message"){a=new MessageEvent("message",{data:G.decode(a.data.data)});
-let f;(f=c.onmessage)==null||f.call(c,a);c.dispatchEvent(a)}}}function n(){if(!t)throw Error("Control port not captured yet.");t.onmessage=a=>{switch(a.data.type){case "open":l=1;var f=new Event("open"),g;(g=c.onopen)==null||g.call(c,f);c.dispatchEvent(f);q.forEach(H=>{k(H)});q=[];break;case "close":g=a.data;l=3;g=new CloseEvent("close",{code:g.code,reason:g.reason,wasClean:g.wasClean});(f=c.onclose)==null||f.call(c,g);c.dispatchEvent(g);break;case "error":l=3;f=new Event("error");let x;(x=c.onerror)==
-null||x.call(c,f);c.dispatchEvent(f)}}}function p(a){return z(function*(){var f=new MessageChannel;t=f.port1;var g=new MessageChannel;r=g.port1;n();m();window.parent.postMessage({type:"websocket_open",portOrdering:["control","data"],url:b,protocols:a||[],connectionId:I},e,[f.port2,g.port2])}())}var c=Reflect.construct(EventTarget,[],new.target);c.CONNECTING=0;c.OPEN=1;c.CLOSING=2;c.CLOSED=3;c.url=b;c.binaryType="arraybuffer";c.protocol="";c.extensions="";var l=0,t=null,r=null,q=[],F=new TextEncoder,
-G=new TextDecoder;c.onopen=null;c.onmessage=null;c.onclose=null;c.onerror=null;Object.defineProperty(c,"readyState",{get:()=>l,enumerable:!0,configurable:!0});Object.defineProperty(c,"bufferedAmount",{get:()=>{var a=0;q.forEach(f=>{a+=typeof f==="string"?f.length:f.byteLength});return a},enumerable:!0,configurable:!0});var I=function(){var a;return((a=globalThis.crypto)==null?0:a.randomUUID)?globalThis.crypto.randomUUID():"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,f=>{var g=Math.random()*
-16|0;return(f==="x"?g:g&3|8).toString(16)})}();c.send=a=>{if(l===1)a instanceof Blob?a.arrayBuffer().then(f=>{k(f)}):k(a);else if(l===0)if(typeof a==="string")q.push(a);else if(a instanceof ArrayBuffer||ArrayBuffer.isView(a))q.push(h(a));else throw Error("Sending Blob is not supported before the connection is open.");else console.debug("WebSocket send called in CLOSING or CLOSED state; ignored.")};c.close=(a=1E3,f="")=>{if(l!==2&&l!==3){l=2;a={type:"close",code:a,reason:f,wasClean:a===1E3};var g;
-(g=t)==null||g.postMessage(a)}};Promise.resolve().then(()=>p(d));return c}A(B,EventTarget);var C=document.currentScript,D=C==null?void 0:C.getAttribute("ws-interception-config");if(!D)throw Error("WebSocket Interceptor: Missing ws-interception-config attribute in the script tag.");var E=JSON.parse(D);if(!E.parentOrigin||typeof E.parentOrigin!=="string")throw Error("WebSocket Interceptor: Invalid parentOrigin in ws-interception-config");
-(function(b){var d=Object.getOwnPropertyDescriptor(window,"WebSocket");if(!d||d.writable||d.configurable)d=Object.assign(function(e,h){try{let k=(new URL(e)).hostname;if(b.proxiedDomains.some(m=>k===m||k.endsWith(`.${m}`)))return new B(e,h,b.parentOrigin)}catch(k){throw window.parent.postMessage({type:"websocket_blocked",url:e,reason:"blocked_invalid_url"},b.parentOrigin),new DOMException(`WebSocket connection to '${e}' is not allowed in Canvas.`,"SecurityError");}window.parent.postMessage({type:"websocket_blocked",
-url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMException(`WebSocket connection to '${e}' is not allowed in Canvas.`,"SecurityError");},{CONNECTING:0,OPEN:1,CLOSING:2,CLOSED:3}),Object.defineProperty(window,"WebSocket",{value:d,writable:!1,configurable:!1})})({proxiedDomains:E.proxiedDomains||[],parentOrigin:E.parentOrigin});}).call(this);
-</script><script data-bard-client-injected="true">((function(modelInformation) {
-  const originalFetch = window.fetch;
-  // TODO: b/421908508 - Move these out of the script and match all generative AI model calls.
-  let googleLlmBaseApiUrls = [
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':streamGenerateContent',
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':generateContent',
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predict',
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predictLongRunning',
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageEditModelName + ':generateContent',
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageTransformModelName + ':generateContent',
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predict',
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predictLongRunning',
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.ttsModelName + ':generateContent',
-  ];
-  modelInformation.deprecatedTextModelNames.forEach((modelName) => {
-    googleLlmBaseApiUrls.push(
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
-    );
-  });
-  modelInformation.deprecatedImageModelNames.forEach((modelName) => {
-    googleLlmBaseApiUrls.push(
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predict',
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predictLongRunning',
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
-    );
-  });
-  modelInformation.deprecatedGenerateImageModelNames.forEach((modelName) => {
-    googleLlmBaseApiUrls.push(
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
-    );
-  });
-  modelInformation.deprecatedImageTransformModelNames.forEach((modelName) => {
-    googleLlmBaseApiUrls.push(
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
-    );
-  });
-
-  const pendingFetchResolvers = {};
-  let nextPromiseId = 0;
-
-  function handleStringInput(input, optionsArgument) {
-    const actualUrl = input;
-    const fetchCallArgs = [actualUrl, optionsArgument];
-    const effectiveOptions = optionsArgument || {};
-    const bodyForApiKeyCheck = effectiveOptions.body;
-    const bodyForPostMessage = effectiveOptions.body;
-    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
-  }
-
-  function handleRequestInput(input, optionsArgument) {
-    const actualUrl = input.url;
-    const fetchCallArgs = [input, optionsArgument];
-    const effectiveOptions = { method: input.method, headers: new Headers(input.headers) };
-    let bodyForApiKeyCheck;
-    let bodyForPostMessage;
-
-    if (optionsArgument) {
-      if (optionsArgument.method) effectiveOptions.method = optionsArgument.method;
-      if (optionsArgument.headers) effectiveOptions.headers = new Headers(optionsArgument.headers);
-      if ('body' in optionsArgument) {
-        bodyForApiKeyCheck = optionsArgument.body;
-        bodyForPostMessage = optionsArgument.body;
-      } else {
-        bodyForApiKeyCheck = undefined;
-        bodyForPostMessage = input.body;
-      }
-    } else {
-      bodyForApiKeyCheck = undefined;
-      bodyForPostMessage = input.body;
-    }
-    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
-  }
-
-  window.fetch = function(input, optionsArgument) {
-    let actualUrl;
-    let fetchCallArgs;
-    let effectiveOptions = {};
-    let bodyForApiKeyCheck;
-    let bodyForPostMessage;
-
-    if (typeof input === 'string') {
-      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleStringInput(input, optionsArgument));
-    } else if (input instanceof Request) {
-      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleRequestInput(input, optionsArgument));
-    } else {
-      return originalFetch.apply(window, [input, optionsArgument]);
-    }
-
-    effectiveOptions.method = effectiveOptions.method || 'GET';
-    if (!effectiveOptions.headers) {
-      effectiveOptions.headers = new Headers();
-    }
-
-
-    if (typeof actualUrl === 'string' && googleLlmBaseApiUrls.some((url) => actualUrl.startsWith(url))) {
-      let apiKeyIsNull = true;
-
-      const regex = new RegExp("models/([^:]+)");
-      const modelNameMatch = actualUrl.match(regex);
-      const modelName = modelNameMatch ? modelNameMatch[1] : 'unspecified';
-
-
-      try {
-        const urlObject = new URL(actualUrl);  // Use URL object for robust parsing
-        const apiKeyParam = urlObject.searchParams.get('key');
-        if (apiKeyParam) {
-          apiKeyIsNull = false;
-        }
-      } catch (e) {
-        // Continue checks even if URL parsing fails
-      }
-
-      if (apiKeyIsNull && effectiveOptions.headers) {
-        const h = new Headers(effectiveOptions.headers);
-        const apiKeyHeaderValue = h.get('X-API-Key') || h.get('x-api-key');
-        if (apiKeyHeaderValue) {
-          apiKeyIsNull = false;
-          return originalFetch.apply(window, fetchCallArgs);
-        }
-      }
-
-      if (apiKeyIsNull && effectiveOptions.method && ['POST', 'PUT', 'PATCH'].includes(effectiveOptions.method.toUpperCase()) && typeof bodyForApiKeyCheck === 'string') {
-        try {
-          const bodyData = JSON.parse(bodyForApiKeyCheck);
-          if (bodyData && bodyData.apiKey) {
-            apiKeyIsNull = false;
-            return originalFetch.apply(window, fetchCallArgs);
-          }
-        } catch (e) {
-          // Ignore JSON parsing errors
-        }
-      }
-
-      if(apiKeyIsNull) {
-        const promiseId = nextPromiseId++;
-        const promise = new Promise((resolve) => {
-          pendingFetchResolvers[promiseId] = (resolvedResponse) => {
-            delete pendingFetchResolvers[promiseId];
-            resolve(resolvedResponse);
-          };
-        });
-
-        let serializedBodyForPostMessage;
-        if (typeof bodyForPostMessage === 'string' || bodyForPostMessage == null) {
-            serializedBodyForPostMessage = bodyForPostMessage;
-        } else if (bodyForPostMessage instanceof ReadableStream) {
-            serializedBodyForPostMessage = null;
-        } else {
-            try {
-                serializedBodyForPostMessage = JSON.stringify(bodyForPostMessage);
-            } catch (e) {
-                serializedBodyForPostMessage = null;
-            }
-        }
-
-        const messageOptions = {
-            method: effectiveOptions.method,
-            headers: Object.fromEntries(new Headers(effectiveOptions.headers).entries()),
-            body: serializedBodyForPostMessage
-        };
-
-        window.parent.postMessage({
-          type: 'requestFetch',
-          url: actualUrl,
-          modelName: modelName,
-          options: messageOptions,
-          promiseId: promiseId,
-        }, '*');
-
-        return promise;
-      }
-      return originalFetch.apply(window, fetchCallArgs);
-    }
-    return originalFetch.apply(window, fetchCallArgs);
-  };
-
-  window.addEventListener('message', function(event) {
-    if (event.data && event.data.type === 'resolveFetch') {
-      const { promiseId, response } = event.data;
-      if (pendingFetchResolvers[promiseId]) {
-        try {
-          const reconstructedResponse = new Response(response.body, {
-            status: response.status,
-            statusText: response.statusText,
-            headers: new Headers(response.headers),
-          });
-          pendingFetchResolvers[promiseId](reconstructedResponse);
-        } catch (error) {
-          pendingFetchResolvers[promiseId](new Response(null, { status: 500, statusText: "Interceptor Response Reconstruction Error" }));
-        }
-      }
-    }
-  });
-
-}))({"textModelName":"gemini-3-flash-preview","imageModelName":"imagen-4.0-generate-001","imageEditModelName":"gemini-3.1-flash-image","imageTransformModelName":"gemini-3-pro-image","videoModelName":"veo-2.0-generate-001","ttsModelName":"gemini-2.5-flash-preview-tts","deprecatedTextModelNames":["gemini-2.0-flash","gemini-2.5-flash","gemini-2.5-flash-preview-04-17","gemini-2.5-flash-preview-05-20","gemini-2.5-flash-preview-09-2025"],"deprecatedImageModelNames":["imagen-3.0-generate-001","imagen-3.0-generate-002"],"deprecatedGenerateImageModelNames":["gemini-2.5-flash-image-preview","gemini-2.5-flash-image","gemini-3.1-flash-image-preview"],"deprecatedImageTransformModelNames":["gemini-3-pro-image-preview-11-2025"]})</script><script data-bard-client-injected="true">(function() {
-  const OVERLAY_SELECTOR =
-    'dialog[open], [role="dialog"], [role="alertdialog"], [role="menu"], [role="listbox"], [role="combobox"]';
-
-  function isVisibleOverlay(element) {
-    if (element.closest('[hidden], [aria-hidden="true"], [inert]')) {
-      return false;
-    }
-    if (window.getComputedStyle(element).visibility === 'hidden') {
-      return false;
-    }
-    for (let cur = element; cur; cur = cur.parentElement) {
-      if (window.getComputedStyle(cur).display === 'none') {
-        return false;
-      }
-    }
-    return true;
-  }
-
-  function hasOpenOverlay() {
-    const candidates = document.querySelectorAll(OVERLAY_SELECTOR);
-    for (let i = 0; i < candidates.length; i++) {
-      if (isVisibleOverlay(candidates[i])) {
-        return true;
-      }
-    }
-    try {
-      if (document.querySelector('[popover]:popover-open')) {
-        return true;
-      }
-    } catch (e) {
-      // Ignore engines that do not support :popover-open.
-    }
-    return false;
-  }
-
-  function isNonEmptySearchInput(target) {
-    return (
-      Boolean(target) &&
-      target.tagName === 'INPUT' &&
-      typeof target.type === 'string' &&
-      target.type.toLowerCase() === 'search' &&
-      typeof target.value === 'string' &&
-      target.value.length > 0
-    );
-  }
-
-  function shouldIgnoreEscape(event) {
-    return (
-      event.key !== 'Escape' ||
-      event.altKey ||
-      event.ctrlKey ||
-      event.metaKey ||
-      event.shiftKey ||
-      event.isComposing ||
-      event.repeat ||
-      event.keyCode === 229 ||
-      isNonEmptySearchInput(event.target)
-    );
-  }
-
-  let shouldIgnoreCaptureState = false;
-
-  window.addEventListener(
-    'keydown',
-    function(event) {
-      if (event.key === 'Escape') {
-        shouldIgnoreCaptureState =
-          hasOpenOverlay() || isNonEmptySearchInput(event.target);
-      }
-    },
-    {capture: true},
-  );
-
-  window.addEventListener('keydown', function(event) {
-    if (
-      shouldIgnoreEscape(event) ||
-      event.defaultPrevented ||
-      shouldIgnoreCaptureState
-    ) {
-      return;
-    }
-    const wasBlockedOnCapture = shouldIgnoreCaptureState;
-    queueMicrotask(function() {
-      if (event.defaultPrevented || wasBlockedOnCapture) {
-        return;
-      }
-      if (window.parent && window.parent !== window) {
-        window.parent.postMessage({'type': 'escapeKey'}, '*');
-      }
-    });
-  });
-})();</script><script data-bard-client-injected="true">(function() {
-  function normalizeSlug(str) {
-    try {
-      return str
-        .trim()
-        .toLowerCase()
-        .replace(/[^p{L}p{N}s_-]/gu, '')
-        .replace(/s+/g, '-');
-    } catch (e) {
-      return str
-        .trim()
-        .toLowerCase()
-        .replace(/[^a-z0-9s_-]/g, '')
-        .replace(/s+/g, '-');
-    }
-  }
-
-  function findTargetElement(hash) {
-    if (!hash || hash === '#') {
-      return null;
-    }
-    const rawId = hash.startsWith('#') ? hash.slice(1) : hash;
-    let decodedId = rawId;
-    try {
-      decodedId = decodeURIComponent(rawId);
-    } catch (e) {
-      // Ignore URI malformed errors.
-    }
-
-    // 1. Direct ID match (raw and decoded).
-    let target = document.getElementById(rawId) || document.getElementById(decodedId);
-    if (target) {
-      return target;
-    }
-
-    // 2. Name attribute match (<a name="...">).
-    try {
-      if (typeof CSS !== 'undefined' && CSS.escape) {
-        target =
-          document.querySelector('[name="' + CSS.escape(rawId) + '"]') ||
-          document.querySelector('[name="' + CSS.escape(decodedId) + '"]');
-      } else {
-        const namedElements = document.getElementsByName(rawId);
-        if (namedElements && namedElements.length > 0) {
-          return namedElements[0];
-        }
-      }
-    } catch (e) {
-      // Ignore querySelector syntax errors.
-    }
-    if (target) {
-      return target;
-    }
-
-    // 3. Match heading text by slug (for Markdown TOCs where headings lack explicit IDs).
-    const targetSlug = normalizeSlug(decodedId);
-    if (targetSlug) {
-      for (const heading of document.querySelectorAll('h1, h2, h3, h4, h5, h6')) {
-        if (normalizeSlug(heading.textContent || '') === targetSlug) {
-          return heading;
-        }
-      }
-    }
-
-    return null;
-  }
-
-  document.addEventListener('click', function(event) {
-    const target = event.target;
-    const anchor = target && typeof target.closest === 'function' ? target.closest('a') : null;
-    if (!anchor) {
-      return;
-    }
-
-    const href = anchor.getAttribute('href');
-    if (
-      !href ||
-      href.trim().toLowerCase().startsWith('javascript:') ||
-      anchor.hasAttribute('download')
-    ) {
-      return;
-    }
-
-    // Check if the link is an in-page hash / anchor link.
-    if (href.startsWith('#')) {
-      event.preventDefault();
-      const targetElement = findTargetElement(href);
-      if (targetElement) {
-        targetElement.scrollIntoView({behavior: 'smooth', block: 'start'});
-      }
-      return;
-    }
-
-    // Check if the URL has the same origin/pathname but with a hash.
-    try {
-      const url = new URL(anchor.href, window.location.href);
-      if (
-        url.hash &&
-        url.origin === window.location.origin &&
-        url.pathname === window.location.pathname
-      ) {
-        event.preventDefault();
-        const targetElement = findTargetElement(url.hash);
-        if (targetElement) {
-          targetElement.scrollIntoView({behavior: 'smooth', block: 'start'});
-        }
-        return;
-      }
-    } catch (e) {
-      // Fall through if URL parsing fails.
-    }
-
-    // For all external or full navigation links, prevent iframe-level navigation
-    // (which breaks in AGSA WebView or sandboxed iframes) and ensure they open
-    // safely in a new tab/window.
-    if (anchor.target !== '_blank') {
-      event.preventDefault();
-      window.open(anchor.href, '_blank', 'noopener,noreferrer');
-    }
-  }, {capture: true});
-})();</script><script data-bard-client-injected="true">(function(){'use strict';function a(){window.parent.postMessage({type:"interaction"},"*")}window.addEventListener("click",a,{capture:!0,passive:!0});window.addEventListener("touchstart",a,{capture:!0,passive:!0});window.addEventListener("keydown",a,{capture:!0,passive:!0});}).call(this);
-</script><script data-bard-client-injected="true">(function() {
-  const originalConsoleLog = console.log;
-  const originalConsoleError = console.error;
-
-    /**
-   * Normalizes an error event or a promise rejection reason into a structured error object.
-   * @param {*} errorEventOrReason The error object or reason.
-   * @return {object} Structured error data { message, name, stack }.
-   */
-  function getErrorObject(errorEventOrReason) {
-    if (errorEventOrReason instanceof Error) {
-      return {
-        message: errorEventOrReason.message,
-        name: errorEventOrReason.name,
-        stack: errorEventOrReason.stack,
-      };
-    }
-    // Fallback for non-Error objects.
-    try {
-      return {
-        message: JSON.stringify(errorEventOrReason),
-        name: 'UnknownErrorType',
-        stack: null,
-      };
-    } catch (e) {
-      return {
-        message: String(errorEventOrReason),
-        name: 'UnknownErrorTypeNonStringifiable',
-        stack: null,
-      };
-    }
-  }
-
-  /**
-   * Converts an array of arguments (from log/error) into a single string.
-   * Handles Error objects specially to include their message and stack.
-   * @param {Array<*>} args - Arguments passed to console methods.
-   * @return {string} A string representation of the arguments.
-   */
-  function stringifyArgs(args) {
-    return args
-      .map((arg) => {
-        if (arg instanceof Error) {
-          const {message, stack} = arg;
-          return `Error: ${message}${stack ? ('\nStack: ' + stack) : ''}`;
-        }
-        if (typeof arg === 'object' && arg !== null) {
-          try {
-            return JSON.stringify(arg);
-          } catch (error) {
-            return '[Circular Object]';
-          }
-        } else {
-          return String(arg);
-        }
-      })
-      .join(' ');
-  }
-
-  console.log = function(...args) {
-    const logString = stringifyArgs(args);
-    window.parent.postMessage({ type: 'log', message: logString }, '*');
-    originalConsoleLog.apply(console, args);
-  };
-
-  console.error = function(...args) {
-    let errorData;
-    if (args.length > 0 && args[0] instanceof Error) {
-      const err = args[0];
-      // If the first arg is an Error, capture its details.
-      errorData = {
-        type: 'error',
-        source: 'CONSOLE_ERROR',
-        ...getErrorObject(err),
-        rawArgsString: stringifyArgs(args.slice(1)),
-        timestamp: new Date().toISOString(),
-      };
-    } else {
-      // If not an Error object, treat all args as a general error message.
-      errorData = {
-        type: 'error',
-        source: 'CONSOLE_ERROR',
-        message: stringifyArgs(args),
-        name: 'ConsoleLoggedError',
-        stack: null,
-        timestamp: new Date().toISOString(),
-      };
-    }
-    window.parent.postMessage(errorData, '*');
-    originalConsoleError.apply(console, args);
-  };
-
-  // Listen for global unhandled synchronous errors.
-  window.addEventListener('error', function(event) {
-    const errorDetails = event.error ? getErrorObject(event.error) : {
-      message: event.message,
-      name: 'GlobalError',
-      stack: null,
-      filename: event.filename,
-      lineno: event.lineno,
-      colno: event.colno,
-    };
-
-    window.parent.postMessage({
-      type: 'error',
-      source: 'global',
-      ...errorDetails,
-      message: errorDetails.message || event.message,
-      timestamp: new Date().toISOString(),
-    }, '*');
-  });
-
-  // Listen for unhandled promise rejections (asynchronous errors).
-  window.addEventListener('unhandledrejection', function(event) {
-    const errorDetails = getErrorObject(event.reason);
-
-    window.parent.postMessage({
-      type: 'error',
-      source: 'unhandledrejection',
-      ...errorDetails,
-      message: errorDetails.message || 'Unhandled Promise Rejection',
-      timestamp: new Date().toISOString(),
-    }, '*');
-  });
-
-})();</script>
+<html lang="te" class="scroll-smooth"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#0B4F9C">
@@ -1034,7 +226,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           <a href="#categories" class="px-3 py-2 rounded-xl text-xs font-bold text-navy-900 hover:bg-skyice-100 hover:text-navy-800 transition">Top Plans</a>
           <a href="#need-planner" class="px-3 py-2 rounded-xl text-xs font-bold text-navy-900 hover:bg-skyice-100 hover:text-navy-800 transition">Needs Engine</a>
           <a href="#policies" class="px-3 py-2 rounded-xl text-xs font-bold text-navy-900 hover:bg-skyice-100 hover:text-navy-800 transition">All 10 Plans</a>
-          <a href="#browser-pwa" class="px-3 py-2 rounded-xl text-xs font-bold text-navy-900 hover:bg-skyice-100 hover:text-navy-800 transition">Chrome / PWA</a>
         </nav>
 
         <!-- Right Quick Action Icons (Call us, Search, Language, Profile, More/Menu) -->
@@ -1076,7 +267,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           <div class="flex flex-wrap gap-2">
             <a href="#need-planner" class="quick-nav px-3 py-1.5 rounded-xl bg-navy-800 text-white text-xs font-extrabold">Needs Planner</a>
             <a href="#policies" class="quick-nav px-3 py-1.5 rounded-xl bg-white border border-skyice-200 text-navy-900 text-xs font-extrabold">10 Plans</a>
-            <button type="button" id="openBrowserModalFromMenu" class="px-3 py-1.5 rounded-xl gold-badge-gradient text-navy-950 text-xs font-extrabold cursor-pointer">Chrome / Safari Guide</button>
           </div>
         </div>
       </div>
@@ -1322,6 +512,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                     <option value="Business">Business (వ్యాపారం)</option>
                     <option value="Professional">Professional</option>
                     <option value="NRI">NRI</option>
+                    <option value="Self-Employed">Self-Employed (స్వయం ఉపాధి)</option>
                   </select>
                 </div>
                 <div>
@@ -1334,14 +525,10 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                 </div>
               </div>
 
-              <div class="grid grid-cols-2 gap-3">
+              <div class="grid grid-cols-1 gap-3">
                 <div>
                   <label for="cIncome" class="block font-bold text-navy-900 mb-1">వార్షిక ఆదాయం (₹) *</label>
                   <input type="number" id="cIncome" min="100000" step="50000" required="" value="1000000" class="w-full rounded-xl border border-slate-300 bg-skyice-50/50 focus:bg-white focus:border-navy-800 px-3.5 py-2.5 outline-none transition">
-                </div>
-                <div>
-                  <label for="cLoans" class="block font-bold text-navy-900 mb-1">లోన్లు / EMIs (₹)</label>
-                  <input type="number" id="cLoans" min="0" step="100000" value="2500000" class="w-full rounded-xl border border-slate-300 bg-skyice-50/50 focus:bg-white focus:border-navy-800 px-3.5 py-2.5 outline-none transition">
                 </div>
               </div>
 
@@ -1401,7 +588,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               <div class="bg-white rounded-2xl p-4 shadow-xs border border-skyice-200 avoid-break">
                 <p class="text-[10px] font-extrabold uppercase text-slate-500">Rec. Life Cover</p>
                 <p id="outLifeCover" class="text-base sm:text-xl font-extrabold text-crimson-500 mt-1">₹2.20 Cr</p>
-                <p class="text-[11px] text-slate-500 mt-0.5">లోన్లు + కుటుంబం</p>
+                <p class="text-[11px] text-slate-500 mt-0.5">కుటుంబ ఆదాయ రక్షణ</p>
               </div>
               <div class="bg-white rounded-2xl p-4 shadow-xs border border-skyice-200 avoid-break">
                 <p class="text-[10px] font-extrabold uppercase text-slate-500">Rec. Health Cover</p>
@@ -1516,24 +703,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         </div>
       </div>
                 </div>
-
-                <!-- Telugu & English Pitch Script -->
-                <div class="rounded-2xl bg-gold-50/70 border border-gold-300 p-4 sm:p-5 space-y-2 avoid-break">
-                  <div class="flex items-center justify-between gap-2">
-                    <h4 class="text-sm font-extrabold text-navy-900">
-                      🎙️ Client Pitch Script (Telugu &amp; English)
-                    </h4>
-                    <button type="button" id="copyPitchBtn" class="px-3 py-1 rounded-lg bg-navy-800 text-white text-[11px] font-bold cursor-pointer no-print">
-                      Copy Pitch
-                    </button>
-                  </div>
-                  <p id="outPitchScript" class="text-xs sm:text-sm text-navy-900 leading-relaxed whitespace-pre-line">నమస్కారం రమేష్ కుమార్ (Ramesh Kumar) గారు! నేను మందా మోహన్ — Tata AIA Senior Life Planner (25 Years Trusted Company). మీ 35 సం. వయస్సు, ₹10,00,000 వార్షిక ఆదాయం, ₹25 L లోన్లు మరియు 2 మంది పిల్లల భవిష్యత్తు ఆధారంగా మీ HLV సుమారు ₹1.97 Cr. ₹2.20 Cr లైఫ్ కవర్ + ₹15 L హెల్త్ కవర్‌తో నెలకు సుమారు ₹15,000 (₹1,80,000/సం.) పొదుపు చేస్తే "Child Education/Marriage" లక్ష్యానికి Tata AIA Shubh Flexi Income Plan &amp; Tata AIA Maha Raksha Supreme Select ఉత్తమంగా సరిపోతాయి.
-
-Hello రమేష్ కుమార్ (Ramesh Kumar), I am Manda Mohan — Tata AIA Senior Life Planner (25 Years Trusted Company). Based on your age (35), annual income (₹10,00,000), loans (₹25 L), and goal (Child Education/Marriage), your estimated HLV is ₹1.97 Cr. With a recommended ₹2.20 Cr life cover, ₹15 L health cover, and ~₹15,000/month savings target, Tata AIA Shubh Flexi Income Plan and Tata AIA Maha Raksha Supreme Select align best with your needs.</p>
-                </div>
-              </div>
-            </div>
-          </div>
+</div>
         </div>
       </div>
     </section>
@@ -1807,55 +977,6 @@ Hello రమేష్ కుమార్ (Ramesh Kumar), I am Manda Mohan — Ta
       </div>
     </section>
 
-    <!-- 6. CHROME & SAFARI BROWSER ACCESS / PWA SETUP SECTION -->
-    <section id="browser-pwa" class="py-10 sm:py-14 soft-surface border-t border-skyice-200 no-print">
-      <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-md border border-skyice-200 space-y-6">
-          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-skyice-200 pb-5">
-            <div class="space-y-1">
-              <span class="inline-block px-3 py-1 rounded-full bg-gold-100 text-gold-600 border border-gold-300 text-xs font-extrabold uppercase">
-                iPhone Safari • Google Chrome • Android PWA Setup
-              </span>
-              <h2 class="text-xl sm:text-2xl font-extrabold text-navy-900">
-                Chrome &amp; Safari Browser Access / Home Screen Setup
-              </h2>
-              <p class="text-xs sm:text-sm text-slate-600">
-                మీ ఫోన్ బ్రౌజర్‌లో సులభంగా ఓపెన్ చేసి యాప్ లాగా వాడుకోవడానికి క్రింది దశలు మరియు లింక్‌లను ఉపయోగించండి.
-              </p>
-            </div>
-            <div class="flex flex-wrap gap-2.5">
-              <a href="https://apps.apple.com/app/id535886823?pt=9008&amp;ct=iosChromeShare&amp;mt=8" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-white font-extrabold text-xs shadow transition">
-                Download Chrome here ↗
-              </a>
-              <button type="button" id="downloadWebsiteBtn" class="px-4 py-2.5 rounded-xl gold-badge-gradient hover:opacity-95 text-navy-950 font-extrabold text-xs shadow cursor-pointer transition">
-                ⬇ Download index.html
-              </button>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
-            <div class="rounded-2xl bg-skyice-50 border border-skyice-200 p-4 space-y-1.5">
-              <p class="font-extrabold text-navy-900">1. Live Link Hosting (Safari &amp; Chrome)</p>
-              <p class="text-xs text-slate-600 leading-relaxed">
-                <code>index.html</code> ఫైల్‌ను <strong>Netlify Drop</strong> లేదా <strong>GitHub Pages</strong> లో అప్‌లోడ్ చేస్తే <code>https://</code> లింక్ వస్తుంది. ఆ లింక్‌ను iPhone Safari లేదా Android Chrome లో నేరుగా ఓపెన్ చేయవచ్చు.
-              </p>
-            </div>
-            <div class="rounded-2xl bg-skyice-50 border border-skyice-200 p-4 space-y-1.5">
-              <p class="font-extrabold text-navy-900">2. iPhone Add to Home Screen</p>
-              <p class="text-xs text-slate-600 leading-relaxed">
-                Safari లేదా Chrome లో లింక్ ఓపెన్ చేసి <strong>Share (↑) → Add to Home Screen</strong> నొక్కండి. యాప్ ఐకాన్ హోమ్ స్క్రీన్‌పై యాడ్ అవుతుంది. (App Store లో నేరుగా పబ్లిష్ చేయడానికి Apple Developer account అవసరం).
-              </p>
-            </div>
-            <div class="rounded-2xl bg-skyice-50 border border-skyice-200 p-4 space-y-1.5">
-              <p class="font-extrabold text-navy-900">3. Android Chrome Install</p>
-              <p class="text-xs text-slate-600 leading-relaxed">
-                Android Chrome లో <strong>⋮ (Menu) → Add to Home screen / Install app</strong> ఎంచుకోండి. లోకల్ ఫైల్ అయితే Files app నుండి Chrome తో ఓపెన్ చేయవచ్చు.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
 
     <!-- 7. CONSULTATION BOOKING & CONTACT SECTION -->
     <section id="contact" class="py-10 sm:py-14 royal-banner-gradient text-white border-t-4 border-gold-400 no-print">
@@ -1959,8 +1080,7 @@ Hello రమేష్ కుమార్ (Ramesh Kumar), I am Manda Mohan — Ta
         tagline: 'Non-Linked, Non-Participating, Pure Risk / ROP Individual Life Insurance',
         eligibility: 'Entry Age: 18–65 yrs | Maturity Age: up to 100 yrs (Non-PoS) | Min SA: ₹25,00,000 | Single / Limited / Regular Pay',
         highlightsTe: '4 ఆప్షన్లు (Life Promise, Life Promise Plus ROP, Joint Life Promise, Joint Life Promise Plus ROP); Terminal Illness పై 50% ముందస్తు చెల్లింపు + భవిష్యత్తు ప్రీమియం మాఫీ; 12 నెలల FlexiPay; ₹1 Cr+ పాలసీలకు 3 ఏళ్ల తర్వాత 1 పని దినంలో ₹3L Instant Payout; మహిళలకు 15% తక్కువ ప్రీమియం.',
-        riders: 'Comprehensive Protection Rider, Comprehensive Health Rider, Vitality Protect, Vitality Health',
-        pitchTe: 'తక్కువ ప్రీమియంతో కుటుంబానికి భారీ రక్షణ కావాలన్నా, లేదా పాలసీ గడువు ముగిశాక కట్టిన ప్రీమియం 100% వెనక్కి రావాలన్నా (Plus ఆప్షన్) ఇది అత్యుత్తమ టర్మ్ ప్లాన్.'
+        riders: 'Comprehensive Protection Rider, Comprehensive Health Rider, Vitality Protect, Vitality Health'
       },
       {
         id: 'maha-raksha-supreme-select',
@@ -1971,8 +1091,7 @@ Hello రమేష్ కుమార్ (Ramesh Kumar), I am Manda Mohan — Ta
         tagline: 'Non-Linked, Non-Participating, Pure Risk Individual Life Insurance',
         eligibility: 'Entry Age: 18–65 yrs | Maturity Age: up to 100 yrs (Non-PoS) | Min SA: ₹25,00,000 | Single / Limited / Regular Pay',
         highlightsTe: 'Life Secure / Joint Life Secure ఆప్షన్లు; 50% Terminal Illness + ప్రీమియం మాఫీ; Premium Break (1, 2 లేదా 3 సం. ప్రీమియం స్కిప్); FlexiPay (12 నెలలు); Education Secure & Child Education Protect; Super Retirement Benefit (+5% యాన్యుటీ పెంపు); మహిళలకు 15% తక్కువ ప్రీమియం.',
-        riders: 'Comprehensive Protection Rider, Comprehensive Health Rider, Vitality Protect, Vitality Health',
-        pitchTe: 'ఉద్యోగ/వ్యాపార ఒడిదుడుకుల్లో Premium Break & FlexiPay వెసులుబాటుతో పాటు పిల్లల చదువు మరియు రిటైర్మెంట్‌కు తోడ్పడే సమగ్ర టర్మ్ షీల్డ్.'
+        riders: 'Comprehensive Protection Rider, Comprehensive Health Rider, Vitality Protect, Vitality Health'
       },
       {
         id: 'fortune-guarantee-supreme',
@@ -1983,8 +1102,7 @@ Hello రమేష్ కుమార్ (Ramesh Kumar), I am Manda Mohan — Ta
         tagline: 'Individual, Non-Linked, Non-Participating Life Insurance Savings Plan',
         eligibility: 'Entry Age: 30 days–65 yrs | Maturity Age: up to 100 yrs | Flexible PPT & PT | Single / Annual / Semi / Qtr / Monthly',
         highlightsTe: 'Immediate Income (GII + GI) & My Income ఆప్షన్లు; గ్యారెంటీడ్ రెగ్యులర్ ఇన్‌కమ్ లేదా మెచ్యూరిటీ లంప్‌సమ్; Sub-Wallet వృద్ధి; Premium Offset & Special Date; మహిళలకు మొదటి ఏడాది 2% డిస్కౌంట్; Health Buddy అనుసంధానం.',
-        riders: 'Comprehensive Protection Rider, Vitality Protect, Vitality Health, Health Buddy',
-        pitchTe: 'మార్కెట్ రిస్క్ లేకుండా కచ్చితమైన గ్యారెంటీడ్ ఆదాయం లేదా నిర్దిష్ట లక్ష్యానికి మెచ్యూరిటీ నిధి కావాలనుకునేవారికి ఇది బలమైన సేవింగ్స్ ప్లాన్.'
+        riders: 'Comprehensive Protection Rider, Vitality Protect, Vitality Health, Health Buddy'
       },
       {
         id: 'fortune-guarantee-plus',
@@ -1995,8 +1113,7 @@ Hello రమేష్ కుమార్ (Ramesh Kumar), I am Manda Mohan — Ta
         tagline: 'Non-Linked, Non-Participating Individual Life Insurance Savings Plan',
         eligibility: 'Entry Age: 1 yr (Opt 1) / 18 yrs (Opt 2) up to 65 yrs | Income Period: 20–45 yrs | Policy Loan up to 80% SV',
         highlightsTe: '20 నుండి 45 సంవత్సరాల వరకు గ్యారెంటీడ్ రెగ్యులర్ ఇన్‌కమ్ + Income Booster; ఇన్‌కమ్ పీరియడ్ చివరలో Return of Premium; Option 2 లో 40 క్రిటికల్ ఇల్‌నెస్‌లకు ఇన్‌బిల్ట్ రక్షణ + భవిష్యత్తు ప్రీమియం మాఫీ & త్వరగా ఇన్‌కమ్ ప్రారంభం.',
-        riders: 'Comprehensive Protection, Comprehensive Health, Vitality Protect, Vitality Health, Benefit Protection',
-        pitchTe: 'దీర్ఘకాల రెగ్యులర్ ఇన్‌కమ్, చివర్లో Return of Premium మరియు 40 క్రిటికల్ ఇల్‌నెస్ రక్షణ కలయిక కావాలనుకునే కుటుంబాలకు ఇది గొప్ప ఎంపిక.'
+        riders: 'Comprehensive Protection, Comprehensive Health, Vitality Protect, Vitality Health, Benefit Protection'
       },
       {
         id: 'shubh-flexi-income',
@@ -2007,8 +1124,7 @@ Hello రమేష్ కుమార్ (Ramesh Kumar), I am Manda Mohan — Ta
         tagline: 'Individual, Non-Linked, Participating Life Insurance Savings Plan',
         eligibility: 'Entry Age: 0 days–65 yrs | Maturity Age: up to 100 yrs | Min Premium: ₹12,000 p.a. | Limited (5/12 yrs), Regular & Single Pay',
         highlightsTe: 'Endowment, Early Income & Deferred Income ఆప్షన్లు; Cash / Reversionary / Terminal బోనస్‌లు (నాన్-గ్యారెంటీడ్); Cover Continuance & Waiver of Premium ద్వారా భవిష్యత్తు ప్రీమియంల మాఫీ & బెనిఫిట్ల కొనసాగింపు; Sub-Wallet & Special Date.',
-        riders: 'Non-Linked Comprehensive Protection Rider, Vitality Protect, Vitality Health',
-        pitchTe: 'పిల్లల చదువు లేదా రిటైర్మెంట్ కోసం ఫ్లెక్సిబుల్ ఆదాయం కావాలన్నా, మీ తర్వాత కూడా కుటుంబ లక్ష్యాలు ఆగకుండా Cover Continuance తో కొనసాగాలన్నా ఇది సరైనది.'
+        riders: 'Non-Linked Comprehensive Protection Rider, Vitality Protect, Vitality Health'
       },
       {
         id: 'smart-value-income',
@@ -2019,8 +1135,7 @@ Hello రమేష్ కుమార్ (Ramesh Kumar), I am Manda Mohan — Ta
         tagline: 'Individual, Non-Linked, Participating Life Insurance Savings Plan',
         eligibility: 'Entry Age: 30 days–65 yrs | PT: 10–50 yrs (or Whole Life up to 100 yrs) | Min Premium: ₹24,000 p.a. | Loan up to 80% SV',
         highlightsTe: 'Cash Bonus లేదా Accumulating Cash Bonus ఆప్షన్లు; Sub-Wallet & Premium Offset; Special Date; ఆదాయం/ఉద్యోగం కోల్పోయినప్పుడు Life Protect; Single Pay SA-I (10x) & SA-II; MSME యజమానులకు తక్కువ వడ్డీతో పాలసీ లోన్.',
-        riders: 'Non-Linked Comprehensive Protection Rider, Non-Linked Comprehensive Health Rider',
-        pitchTe: 'బోనస్‌ను వెంటనే తీసుకోవాలన్నా లేదా సంచితం చేసి పెద్ద మెచ్యూరిటీ పొందాలన్నా, అవసరంలో 80% వరకు లోన్ సదుపాయంతో ఇది ఎంతో అనుకూలం.'
+        riders: 'Non-Linked Comprehensive Protection Rider, Non-Linked Comprehensive Health Rider'
       },
       {
         id: 'smart-income-plus',
@@ -2031,8 +1146,7 @@ Hello రమేష్ కుమార్ (Ramesh Kumar), I am Manda Mohan — Ta
         tagline: 'Individual, Non-Linked, Non-Participating Life Insurance Savings Plan',
         eligibility: 'Entry Age: 30 days–65 yrs | Maturity Age: 18–85 yrs | Opt I PT: PPT+6 to 30/35 yrs | Opt II PT: 10–30/35 yrs',
         highlightsTe: 'Regular Income లేదా Endowment ఆప్షన్లు; Guaranteed Payouts + Income Booster + Milestone Benefit + Guaranteed Maturity Payout; Large Premium Boost (20%–30% under Regular Income); Section 80C & 10(10D) tax rules.',
-        riders: 'Non-Linked Comprehensive Protection, Comprehensive Health, Vitality Protect, Vitality Health, Benefit Protection',
-        pitchTe: 'పిల్లల చదువు/వివాహం లేదా అదనపు ఆదాయం కోసం గ్యారెంటీడ్ పేఅవుట్లు + బూస్టర్ ప్రయోజనాలు కోరుకునేవారికి ఇది చక్కని పొదుపు ప్రణాళిక.'
+        riders: 'Non-Linked Comprehensive Protection, Comprehensive Health, Vitality Protect, Vitality Health, Benefit Protection'
       },
       {
         id: 'smart-sampoorna-raksha-supreme',
@@ -2043,8 +1157,7 @@ Hello రమేష్ కుమార్ (Ramesh Kumar), I am Manda Mohan — Ta
         tagline: 'Unit Linked, Non-Participating Individual Life Insurance Plan (Param Raksha)',
         eligibility: 'Entry Age: 18–65 yrs | PT: 20–82 yrs | Maturity Age: 38–100 yrs | 5-Yr Lock-in | Classic & Optima',
         highlightsTe: 'దీర్ఘకాల వెల్త్ క్రియేషన్ + హై లైఫ్ కవర్; Classic (ROMC & 2X ROPAC ఛార్జీల వాపసు) మరియు Optima ఆప్షన్లు; 29 ఫండ్స్, Enhanced SMART & Life-Stage స్ట్రాటజీలు; 5 ఏళ్ల తర్వాత SWP / CWP / IWP ద్వారా సెకండరీ ఇన్‌కమ్.',
-        riders: 'Linked Comprehensive Protection, Linked Comprehensive Health, Vitality Protect Plus, Vitality Health Plus, Sampoorna Health',
-        pitchTe: 'దీర్ఘకాలంలో సంపద సృష్టిస్తూనే, భవిష్యత్తులో SWP/CWP/IWP ద్వారా సెకండరీ ఇన్‌కమ్ తీసుకోవాలనుకునేవారికి 29 ఫండ్స్‌తో ఇది అత్యుత్తమ ఎంపిక.'
+        riders: 'Linked Comprehensive Protection, Linked Comprehensive Health, Vitality Protect Plus, Vitality Health Plus, Sampoorna Health'
       },
       {
         id: 'pro-fit-health-pro',
@@ -2055,8 +1168,7 @@ Hello రమేష్ కుమార్ (Ramesh Kumar), I am Manda Mohan — Ta
         tagline: 'Non-Participating, Unit Linked Individual Health Plan',
         eligibility: 'Entry Age: 18–65 yrs | PT: 5–82 yrs | Maturity Age: up to 100 yrs | Min Premium: ₹5,000 p.a. | 5-Yr Lock-in',
         highlightsTe: 'మెడికల్ ఇన్‌ఫ్లేషన్‌ను ఎదుర్కొనే హెల్త్ ఫండ్ + మార్కెట్ వృద్ధి; ప్రమాదవశాత్తు శాశ్వత/పాక్షిక వైకల్యం (ATPPD — పబ్లిక్ ట్రాన్స్‌పోర్ట్/లిఫ్ట్/పబ్లిక్ భవనాల్లో డబుల్ బెనిఫిట్); ఆప్షనల్ క్యాన్సర్ కేర్ & ఫ్యామిలీ కవర్; ROAC & ROMC.',
-        riders: 'Cancer Care, Family Cover, Vitality Protect Plus, Vitality Health Plus, Waiver of Premium',
-        pitchTe: 'వైద్య ఖర్చుల ద్రవ్యోల్బణాన్ని ఎదుర్కొంటూనే ప్రమాద వైకల్యం మరియు క్యాన్సర్ రక్షణ + మార్కెట్ వృద్ధి కోసం ఇది ప్రత్యేకమైన హెల్త్+వెల్త్ ప్లాన్.'
+        riders: 'Cancer Care, Family Cover, Vitality Protect Plus, Vitality Health Plus, Waiver of Premium'
       },
       {
         id: 'care-supreme-pension',
@@ -2067,8 +1179,7 @@ Hello రమేష్ కుమార్ (Ramesh Kumar), I am Manda Mohan — Ta
         tagline: 'Retirement Annuity Plan + Cashless Family Health & Health Buddy Protection',
         eligibility: 'Pension Entry: 30–85 yrs (Single/Joint Life) | Care Health: Individual & Family Floater with No Room Rent Limit',
         highlightsTe: 'Fortune Guarantee Pension: జీవితాంతం గ్యారెంటీడ్ పెన్షన్ (Immediate / Deferred Annuity with/without ROP, GA-I/II). Care Health (Care Supreme / Ultimate Care): 100% క్యాష్‌లెస్, నో కో-పేమెంట్, అన్‌లిమిటెడ్ రీచార్జ్, MoneyBack & 30% వెల్‌నెస్ డిస్కౌంట్.',
-        riders: 'Comprehensive Protection Rider, Comprehensive Health Rider, Health Buddy, Care Unlimited Recharge',
-        pitchTe: 'రిటైర్మెంట్ తర్వాత జీవితాంతం గ్యారెంటీడ్ పెన్షన్‌తో పాటు ఆసుపత్రి ఖర్చుల నుండి కుటుంబాన్ని పూర్తిగా కాపాడే క్యాష్‌లెస్ హెల్త్ కవర్ కలయిక ఇది.'
+        riders: 'Comprehensive Protection Rider, Comprehensive Health Rider, Health Buddy, Care Unlimited Recharge'
       }
     ];
 
@@ -2141,7 +1252,6 @@ Hello రమేష్ కుమార్ (Ramesh Kumar), I am Manda Mohan — Ta
         occupation: document.getElementById('cOccupation').value,
         marital: document.getElementById('cMarital').value,
         income: Math.max(100000, Number(document.getElementById('cIncome').value) || 1000000),
-        loans: Math.max(0, Number(document.getElementById('cLoans').value) || 0),
         children: Number(document.getElementById('cChildren').value) || 0,
         childAges: (document.getElementById('cChildAges').value || '').trim(),
         health: document.getElementById('cHealth').value,
@@ -2159,7 +1269,7 @@ Hello రమేష్ కుమార్ (Ramesh Kumar), I am Manda Mohan — Ta
 
       const familyFactor = c.marital === 'Single' ? 1.0 : c.marital === 'Married' ? 1.15 : 1.25 + (c.children * 0.08);
       const hlv = Math.round((c.income * incomeMult * familyFactor) / 100000) * 100000;
-      const recLifeCover = Math.max(2500000, Math.round((hlv + c.loans) / 500000) * 500000);
+      const recLifeCover = Math.max(2500000, Math.round(hlv / 500000) * 500000);
 
       let recHealthCover = 1000000;
       if (c.income >= 2500000) recHealthCover = 2500000;
@@ -2173,7 +1283,7 @@ Hello రమేష్ కుమార్ (Ramesh Kumar), I am Manda Mohan — Ta
     }
 
     function rankAllTenPlans(c, n) {
-      const isBiz = c.occupation === 'Business' || c.occupation === 'Professional';
+      const isBiz = c.occupation === 'Business' || c.occupation === 'Professional' || c.occupation === 'Self-Employed';
       const hasKids = c.children > 0;
       const isRetireFocused = c.goal === 'Retirement Pension' || c.age >= 42;
 
@@ -2183,38 +1293,38 @@ Hello రమేష్ కుమార్ (Ramesh Kumar), I am Manda Mohan — Ta
 
         if (plan.id === 'maha-raksha-supreme-select') {
           score += (c.loans > 0 ? 15 : 8) + (c.goal === 'Family Protection' ? 16 : 6) + (hasKids ? 8 : 0);
-          reasonTe = `${formatCompact(n.recLifeCover)} లైఫ్ కవర్, ${c.loans > 0 ? `${formatCompact(c.loans)} లోన్ రక్షణ` : 'కుటుంబ రక్షణ'}, Premium Break, FlexiPay & Education Secure ఫీచర్లతో సరిపోతుంది.`;
+          reasonTe = `లైఫ్ కవర్: ${formatCompact(n.recLifeCover)} • ఫీచర్లు: Premium Break, FlexiPay & Education Secure.`;
         } else if (plan.id === 'sampoorna-raksha-promise') {
           score += (c.age <= 28 ? 16 : 9) + (c.goal === 'Family Protection' ? 14 : 5);
-          reasonTe = `${c.age} సం. వయస్సులో సరసమైన ప్రీమియంతో హై కవర్ లేదా Life Promise Plus (100% ప్రీమియం రిటర్న్), 50% Terminal Illness & ₹3L Instant Payout అందిస్తుంది.`;
+          reasonTe = `వయస్సు: ${c.age} సం. • ఆప్షన్లు: Life Promise / Life Promise Plus (ROP) • 50% Terminal Illness & ₹3L Instant Payout వివరాలు.`
         } else if (plan.id === 'shubh-flexi-income') {
           score += (hasKids ? 16 : 6) + (c.goal === 'Child Education/Marriage' ? 18 : 6);
-          reasonTe = `${hasKids ? `${c.children} మంది పిల్లల (${c.childAges || 'చదువు/వివాహం'})` : 'భవిష్యత్తు లక్ష్యాల'} కోసం Endowment / Early Income / Deferred Income మరియు Cover Continuance రక్షణ ఇస్తుంది.`;
+          reasonTe = `లక్ష్యం: ${hasKids ? `${c.children} మంది పిల్లలు (${c.childAges || 'చదువు/వివాహం'})` : 'భవిష్యత్తు పొదుపు'} • ఆప్షన్లు: Endowment / Early Income / Deferred Income & Cover Continuance.`
         } else if (plan.id === 'fortune-guarantee-supreme') {
           score += (c.goal === 'Guaranteed Income' ? 20 : 8) + (!isBiz ? 8 : 4);
-          reasonTe = `మార్కెట్ రిస్క్ లేకుండా గ్యారెంటీడ్ ఆదాయం/మెచ్యూరిటీ, Sub-Wallet మరియు Health Buddy అనుసంధానంతో స్థిరమైన ప్రణాళిక ఇస్తుంది.`;
+          reasonTe = `గ్యారెంటీడ్ ఆదాయం/మెచ్యూరిటీ, Sub-Wallet మరియు Health Buddy అనుసంధాన వివరాలతో ఉన్న సేవింగ్స్ ప్లాన్.`
         } else if (plan.id === 'smart-sampoorna-raksha-supreme') {
           score += (c.goal === 'Wealth Creation' ? 25 : 6) + (isBiz ? 18 : 4) + (c.income >= 1500000 ? 10 : 0);
-          reasonTe = `${formatCompact(c.income)} ఆదాయంతో దీర్ఘకాల వెల్త్ క్రియేషన్ మరియు 5 ఏళ్ల తర్వాత SWP/CWP/IWP సెకండరీ ఇన్‌కమ్ కోసం 29 ఫండ్స్‌తో ఉత్తమం.`;
+          reasonTe = `ఆదాయం ఆధారిత వివరాలు (${formatCompact(c.income)}) • 29 ఫండ్స్, Classic/Optima ఆప్షన్లు & 5 ఏళ్ల తర్వాత SWP/CWP/IWP సెకండరీ ఇన్‌కమ్.`
         } else if (plan.id === 'care-supreme-pension') {
           score += (isRetireFocused ? 24 : 8) + (c.goal === 'Health Cover' ? 22 : 10);
-          reasonTe = `రిటైర్మెంట్ తర్వాత జీవితాంతం గ్యారెంటీడ్ పెన్షన్ + Care Health (Care Supreme / Ultimate Care) ద్వారా ${formatCompact(n.recHealthCover)} క్యాష్‌లెస్ హెల్త్ కవర్ ఇస్తుంది.`;
+          reasonTe = `రిటైర్మెంట్ పెన్షన్ (Immediate/Deferred Annuity) + Care Health (Care Supreme / Ultimate Care) ద్వారా ${formatCompact(n.recHealthCover)} క్యాష్‌లెస్ హెల్త్ కవర్.`
         } else if (plan.id === 'pro-fit-health-pro') {
           score += (c.goal === 'Health Cover' ? 19 : 6) + (c.health !== 'Healthy Non-Smoker' ? 12 : 4);
-          reasonTe = `మెడికల్ ఇన్‌ఫ్లేషన్ ఎదుర్కొంటూనే ATPPD డబుల్ బెనిఫిట్, ఆప్షనల్ క్యాన్సర్ కేర్ & మార్కెట్ లింక్డ్ గ్రోత్ అందిస్తుంది.`;
+          reasonTe = `మెడికల్ ఇన్‌ఫ్లేషన్ రక్షణ • ATPPD డబుల్ బెనిఫిట్, ఆప్షనల్ క్యాన్సర్ కేర్ & Unit-Linked హెల్త్ ఫండ్ వివరాలు.`
         } else if (plan.id === 'fortune-guarantee-plus') {
           score += (c.goal === 'Guaranteed Income' ? 16 : 6) + (c.age >= 35 ? 10 : 4);
-          reasonTe = `20–45 సం. గ్యారెంటీడ్ ఇన్‌కమ్, Return of Premium మరియు 40 క్రిటికల్ ఇల్‌నెస్ రక్షణతో బలమైన ఆదాయ భరోసా ఇస్తుంది.`;
+          reasonTe = `20–45 సం. గ్యారెంటీడ్ ఇన్‌కమ్, Return of Premium మరియు Option 2 లో 40 క్రిటికల్ ఇల్‌నెస్ కవర్ వివరాలు.`
         } else if (plan.id === 'smart-income-plus') {
           score += (hasKids ? 13 : 6) + (c.goal === 'Child Education/Marriage' ? 13 : 6);
-          reasonTe = `Regular Income లేదా Endowment ఆప్షన్లతో Guaranteed Payouts, Income Booster, Milestone Benefit & Large Premium Boost అందిస్తుంది.`;
+          reasonTe = `Regular Income / Endowment ఆప్షన్లు • Guaranteed Payouts, Income Booster, Milestone Benefit & Large Premium Boost.`
         } else {
           score += (isBiz ? 14 : 6) + (c.goal === 'Guaranteed Income' ? 12 : 5);
-          reasonTe = `Cash Bonus / Accumulating Cash Bonus, Sub-Wallet మరియు 80% వరకు పాలసీ లోన్ సదుపాయంతో అనుకూలం.`;
+          reasonTe = `Cash Bonus / Accumulating Cash Bonus, Sub-Wallet మరియు 80% వరకు పాలసీ లోన్ సదుపాయ వివరాలు.`
         }
 
         if (c.gender === 'Female') {
-          reasonTe += ' (మహిళా కస్టమర్లకు ప్రత్యేక డిస్కౌంట్ వర్తిస్తుంది).';
+          reasonTe += ' (మహిళా కస్టమర్ నిబంధనలు వర్తిస్తాయి).';
         }
 
         return { plan, score, reasonTe };
@@ -2239,7 +1349,7 @@ Hello రమేష్ కుమార్ (Ramesh Kumar), I am Manda Mohan — Ta
 
       document.getElementById('outReportHeading').textContent = `${c.name} — Needs-Based Advisory Blueprint`;
       document.getElementById('outClientSummary').innerHTML = `
-        <strong>Profile:</strong> ${c.age} yrs (${c.gender}), ${c.occupation}, ${c.marital}${c.children > 0 ? ` (${c.children} kids${c.childAges ? ` - ${c.childAges}` : ''})` : ''} • <strong>Income:</strong> ${formatINR(c.income)} • <strong>Loans:</strong> ${formatCompact(c.loans)} • <strong>Retire In:</strong> ${n.yearsLeft} yrs • <strong>Goal:</strong> ${c.goal}
+        <strong>Profile:</strong> ${c.age} yrs (${c.gender}), ${c.occupation}, ${c.marital}${c.children > 0 ? ` (${c.children} kids${c.childAges ? ` - ${c.childAges}` : ''})` : ''} • <strong>Income:</strong> ${formatINR(c.income)} • <strong>Retire In:</strong> ${n.yearsLeft} yrs • <strong>Goal:</strong> ${c.goal}
       `;
 
       document.getElementById('toggleAllRanksBtn').textContent = showAllRanks ? 'Show Top 4 ▴' : 'Show All 10 Plans ▾';
@@ -2263,15 +1373,13 @@ Hello రమేష్ కుమార్ (Ramesh Kumar), I am Manda Mohan — Ta
         </div>
       `).join('');
 
-      const tePitch = `నమస్కారం ${c.name} గారు! నేను మందా మోహన్ — Tata AIA Senior Life Planner (25 Years Trusted Company). మీ ${c.age} సం. వయస్సు, ${formatINR(c.income)} వార్షిక ఆదాయం${c.loans > 0 ? `, ${formatCompact(c.loans)} లోన్లు` : ''}${c.children > 0 ? ` మరియు ${c.children} మంది పిల్లల భవిష్యత్తు` : ''} ఆధారంగా మీ HLV సుమారు ${formatCompact(n.hlv)}. ${formatCompact(n.recLifeCover)} లైఫ్ కవర్ + ${formatCompact(n.recHealthCover)} హెల్త్ కవర్‌తో నెలకు సుమారు ${formatINR(n.monthlyBudget)} (${formatINR(n.annualBudget)}/సం.) పొదుపు చేస్తే "${c.goal}" లక్ష్యానికి ${ranked[0].plan.name} & ${ranked[1].plan.name} ఉత్తమంగా సరిపోతాయి.`;
+      const tePitch = `వివరాలు — ${c.name} (${c.age} సం., ${c.occupation}) | HLV: ${formatCompact(n.hlv)} | లైఫ్ కవర్: ${formatCompact(n.recLifeCover)} | హెల్త్ కవర్: ${formatCompact(n.recHealthCover)} | నెలవారీ లక్ష్యం: ${formatINR(n.monthlyBudget)} (${formatINR(n.annualBudget)}/సం.) | లక్ష్యం: ${c.goal} | ప్లాన్‌లు: ${ranked[0].plan.name}, ${ranked[1].plan.name}.`;
 
-      const enPitch = `Hello ${c.name}, I am Manda Mohan — Tata AIA Senior Life Planner (25 Years Trusted Company). Based on your age (${c.age}), annual income (${formatINR(c.income)}),${c.loans > 0 ? ` loans (${formatCompact(c.loans)}),` : ''} and goal (${c.goal}), your estimated HLV is ${formatCompact(n.hlv)}. With a recommended ${formatCompact(n.recLifeCover)} life cover, ${formatCompact(n.recHealthCover)} health cover, and ~${formatINR(n.monthlyBudget)}/month savings target, ${ranked[0].plan.name} and ${ranked[1].plan.name} align best with your needs.`;
+      const enPitch = `Summary — ${c.name} (${c.age} yrs, ${c.occupation}) | HLV: ${formatCompact(n.hlv)} | Life Cover: ${formatCompact(n.recLifeCover)} | Health Cover: ${formatCompact(n.recHealthCover)} | Monthly Target: ${formatINR(n.monthlyBudget)}/mo | Goal: ${c.goal} | Plans: ${ranked[0].plan.name}, ${ranked[1].plan.name}.`;
 
       const combinedPitch = mode === 'te' ? tePitch : mode === 'en' ? enPitch : `${tePitch}\n\n${enPitch}`;
       document.getElementById('outPitchScript').textContent = combinedPitch;
-      window.__currentPitch = combinedPitch;
-
-      const waText = `*Tata AIA Senior Life Planner — Manda Mohan (25 Years Trusted)*\n*Client:* ${c.name} (${c.age} yrs, ${c.occupation})\n*HLV:* ${formatCompact(n.hlv)} | *Life Cover:* ${formatCompact(n.recLifeCover)} | *Health Cover:* ${formatCompact(n.recHealthCover)}\n*Monthly Target:* ${formatINR(n.monthlyBudget)}\n*Top Plans:* 1) ${ranked[0].plan.name} 2) ${ranked[1].plan.name}\n\n${combinedPitch}`;
+const waText = `*Tata AIA Senior Life Planner — Manda Mohan (25 Years Trusted)*\n*Client:* ${c.name} (${c.age} yrs, ${c.occupation})\n*HLV:* ${formatCompact(n.hlv)} | *Life Cover:* ${formatCompact(n.recLifeCover)} | *Health Cover:* ${formatCompact(n.recHealthCover)}\n*Monthly Target:* ${formatINR(n.monthlyBudget)}\n*Top Plans:* 1) ${ranked[0].plan.name} 2) ${ranked[1].plan.name}\n\n${combinedPitch}`;
       document.getElementById('whatsappShareBtn').href = `https://wa.me/916300009807?text=${encodeURIComponent(waText)}`;
 
       document.querySelectorAll('.plan-modal-trigger').forEach((btn) => {
@@ -2368,11 +1476,7 @@ Hello రమేష్ కుమార్ (Ramesh Kumar), I am Manda Mohan — Ta
           <p class="text-xs font-extrabold text-navy-900">Available Riders</p>
           <p class="text-xs text-slate-600">${p.riders}</p>
         </div>
-        <div class="rounded-2xl bg-gold-50 border border-gold-300 p-4 space-y-1">
-          <p class="text-xs font-extrabold text-gold-600">Senior Life Planner Manda Mohan Pitch</p>
-          <p class="text-xs sm:text-sm text-navy-900">${p.pitchTe}</p>
-        </div>
-        <div class="pt-2">
+<div class="pt-2">
           <button type="button" id="modalQuoteBtn" class="w-full py-3 px-4 rounded-xl gold-badge-gradient text-navy-950 font-extrabold text-xs sm:text-sm shadow cursor-pointer">
             📋 Request Quote for ${p.name}
           </button>
@@ -2400,10 +1504,10 @@ Hello రమేష్ కుమార్ (Ramesh Kumar), I am Manda Mohan — Ta
 
     function applyDemoProfile(key) {
       const presets = {
-        emp25: { name: 'కార్తీక్ (Karthik)', age: 25, gender: 'Male', retireAge: 60, occupation: 'Salaried', marital: 'Single', income: 600000, loans: 0, children: '0', childAges: '', health: 'Healthy Non-Smoker', goal: 'Family Protection', msg: 'Loaded 25 yrs • ₹6L Income profile' },
-        fam35: { name: 'రమేష్ కుమార్ (Ramesh Kumar)', age: 35, gender: 'Male', retireAge: 60, occupation: 'Salaried', marital: 'Married with Kids', income: 1000000, loans: 2500000, children: '2', childAges: '7 సం. & 3 సం.', health: 'Healthy Non-Smoker', goal: 'Child Education/Marriage', msg: 'Loaded 35 yrs • ₹10L Income Family profile' },
-        biz30: { name: 'విక్రమ్ రెడ్డి (Vikram Reddy)', age: 30, gender: 'Male', retireAge: 55, occupation: 'Business', marital: 'Married with Kids', income: 5000000, loans: 6000000, children: '1', childAges: '4 సం.', health: 'Healthy Non-Smoker', goal: 'Wealth Creation', msg: 'Loaded 30 yrs Business • ₹50L Income profile' },
-        ret45: { name: 'సుధాకర్ రావు (Sudhakar Rao)', age: 45, gender: 'Male', retireAge: 60, occupation: 'Professional', marital: 'Married with Kids', income: 1800000, loans: 1000000, children: '2', childAges: '16 సం. & 12 సం.', health: 'Healthy Non-Smoker', goal: 'Retirement Pension', msg: 'Loaded 45 yrs Retirement Pension profile' }
+        emp25: { name: 'కార్తీక్ (Karthik)', age: 25, gender: 'Male', retireAge: 60, occupation: 'Salaried', marital: 'Single', income: 600000, children: '0', childAges: '', health: 'Healthy Non-Smoker', goal: 'Family Protection', msg: 'Loaded 25 yrs • ₹6L Income profile' },
+        fam35: { name: 'రమేష్ కుమార్ (Ramesh Kumar)', age: 35, gender: 'Male', retireAge: 60, occupation: 'Salaried', marital: 'Married with Kids', income: 1000000, children: '2', childAges: '7 సం. & 3 సం.', health: 'Healthy Non-Smoker', goal: 'Child Education/Marriage', msg: 'Loaded 35 yrs • ₹10L Income Family profile' },
+        biz30: { name: 'విక్రమ్ రెడ్డి (Vikram Reddy)', age: 30, gender: 'Male', retireAge: 55, occupation: 'Business', marital: 'Married with Kids', income: 5000000, children: '1', childAges: '4 సం.', health: 'Healthy Non-Smoker', goal: 'Wealth Creation', msg: 'Loaded 30 yrs Business • ₹50L Income profile' },
+        ret45: { name: 'సుధాకర్ రావు (Sudhakar Rao)', age: 45, gender: 'Male', retireAge: 60, occupation: 'Professional', marital: 'Married with Kids', income: 1800000, children: '2', childAges: '16 సం. & 12 సం.', health: 'Healthy Non-Smoker', goal: 'Retirement Pension', msg: 'Loaded 45 yrs Retirement Pension profile' }
       };
       const d = presets[key];
       if (!d) return;
@@ -2414,7 +1518,6 @@ Hello రమేష్ కుమార్ (Ramesh Kumar), I am Manda Mohan — Ta
       document.getElementById('cOccupation').value = d.occupation;
       document.getElementById('cMarital').value = d.marital;
       document.getElementById('cIncome').value = d.income;
-      document.getElementById('cLoans').value = d.loans;
       document.getElementById('cChildren').value = d.children;
       document.getElementById('cChildAges').value = d.childAges;
       document.getElementById('cHealth').value = d.health;
@@ -2520,23 +1623,7 @@ Hello రమేష్ కుమార్ (Ramesh Kumar), I am Manda Mohan — Ta
       });
 
       document.getElementById('printPdfBtn').addEventListener('click', () => window.print());
-
-      document.getElementById('copyPitchBtn').addEventListener('click', () => {
-        try {
-          const ta = document.createElement('textarea');
-          ta.value = window.__currentPitch || '';
-          ta.setAttribute('readonly', '');
-          ta.style.position = 'absolute';
-          ta.style.left = '-9999px';
-          document.body.appendChild(ta);
-          ta.select();
-          document.execCommand('copy');
-          document.body.removeChild(ta);
-          showToast('Pitch script copied!');
-        } catch (e) {}
-      });
-
-      document.getElementById('planSearchInput').addEventListener('input', renderCatalogGrid);
+document.getElementById('planSearchInput').addEventListener('input', renderCatalogGrid);
       const planModal = document.getElementById('planModal');
       document.getElementById('closePlanModal').addEventListener('click', () => {
         planModal.classList.add('hidden');
