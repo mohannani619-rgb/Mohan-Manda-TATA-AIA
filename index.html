@@ -1,0 +1,1884 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth"><head><script>(function(){
+function slug(s){
+  try{return s.trim().toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu,'').replace(/\s+/g,'-');}
+  catch(e){return s.trim().toLowerCase().replace(/[^a-z0-9\s_-]/g,'').replace(/\s+/g,'-');}
+}
+function findHashTarget(hash){
+  if(!hash||hash==='#')return null;
+  var raw=hash.charAt(0)==='#'?hash.slice(1):hash;
+  var dec=raw;
+  try{dec=decodeURIComponent(raw);}catch(e){}
+  var el=document.getElementById(raw)||document.getElementById(dec);
+  if(el)return el;
+  try{
+    if(typeof CSS!=='undefined'&&CSS.escape){
+      el=document.querySelector('[name="'+CSS.escape(raw)+'"]')||
+         document.querySelector('[name="'+CSS.escape(dec)+'"]');
+    }else{
+      var named=document.getElementsByName(raw);
+      if(named&&named.length>0)return named[0];
+    }
+  }catch(e){}
+  if(el)return el;
+  var targetSlug=slug(dec);
+  if(targetSlug){
+    var headings=document.querySelectorAll('h1,h2,h3,h4,h5,h6');
+    for(var i=0;i<headings.length;i++){
+      if(slug(headings[i].textContent||'')===targetSlug)return headings[i];
+    }
+  }
+  return null;
+}
+function getInPageHash(a,href){
+  if(href.charAt(0)==='#')return href;
+  try{
+    var u=new URL(href,window.location.href);
+    if(u.hash&&u.origin===window.location.origin&&u.pathname===window.location.pathname){
+      return u.hash;
+    }
+  }catch(e){}
+  return null;
+}
+function findAnchor(target){
+  var el=target instanceof Element?target:(target&&target.parentElement?target.parentElement:null);
+  return el&&typeof el.closest==='function'?el.closest('a'):null;
+}
+function configureAnchor(a){
+  var href=a.getAttribute('href');
+  if(!href||href.trim().toLowerCase().indexOf('javascript:')===0||a.hasAttribute('download'))return;
+  if(getInPageHash(a,href)!==null)return;
+  var t=a.getAttribute('target');
+  if(!t||t.toLowerCase()!=='_blank'){a.setAttribute('target','_blank');}
+  if(!a.getAttribute('rel')){a.setAttribute('rel','noopener noreferrer');}
+}
+function configureAllAnchors(){
+  var anchors=document.querySelectorAll('a[href]');
+  for(var i=0;i<anchors.length;i++){configureAnchor(anchors[i]);}
+}
+if(document.readyState==='loading'){
+  document.addEventListener('DOMContentLoaded',configureAllAnchors,{once:true});
+}else{
+  configureAllAnchors();
+}
+document.addEventListener('click',function(event){
+  var a=findAnchor(event.target);
+  if(a)configureAnchor(a);
+},{capture:true});
+document.addEventListener('click',function(event){
+  if(event.defaultPrevented)return;
+  var a=findAnchor(event.target);
+  if(!a)return;
+  var href=a.getAttribute('href');
+  if(!href||href.trim().toLowerCase().indexOf('javascript:')===0||a.hasAttribute('download'))return;
+  var hash=getInPageHash(a,href);
+  if(hash===null)return;
+  event.preventDefault();
+  if(hash==='#'){window.scrollTo({top:0,behavior:'smooth'});return;}
+  var targetEl=findHashTarget(hash);
+  if(targetEl){targetEl.scrollIntoView({behavior:'smooth',block:'start'});}
+});
+})();</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0A2240">
+
+  <!-- SEO Meta Tags -->
+  <title>Manda Mohan (మందా మోహన్) | Tata AIA Senior Business Associate (Code: 10122367) | Kothagudem &amp; Khammam</title>
+  <meta name="description" content="Manda Mohan (మందా మోహన్), Tata AIA Life Insurance Senior Business Associate (Advisor Code: 10122367) serving Kothagudem &amp; Khammam, Telangana. Term, Term+Wealth, Guaranteed Savings, ULIP, Retirement, Child, Health &amp; NRI Plans. Call/WhatsApp +91 63000 09807.">
+  <meta name="author" content="Manda Mohan">
+  <link rel="canonical" href="https://mandamohan.netlify.app/">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter, Noto Sans Telugu & Dancing Script (for 'years of service') -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&amp;family=Inter:wght@400;500;600;700;800;900&amp;family=Noto+Sans+Telugu:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+
+  <!-- Tailwind Custom Theme -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#061529',
+              900: '#0A2240',
+              800: '#002B7A',
+              700: '#0050A0',
+              50: '#F0F6FC'
+            },
+            gold: {
+              600: '#A6781A',
+              500: '#C89D3C',
+              400: '#F5A623',
+              300: '#FFD073',
+              50: '#FFF9EC'
+            },
+            crimson: {
+              600: '#B00E39',
+              500: '#D31145',
+              50: '#FFF1F4'
+            }
+          },
+          fontFamily: {
+            sans: ['"Noto Sans Telugu"', 'Inter', 'system-ui', 'sans-serif'],
+            script: ['"Dancing Script"', 'cursive']
+          },
+          boxShadow: {
+            'exec': '0 14px 36px -10px rgba(10, 34, 64, 0.14), 0 4px 12px -4px rgba(10, 34, 64, 0.06)',
+            'exec-lg': '0 24px 50px -12px rgba(10, 34, 64, 0.24)',
+            'gold': '0 10px 26px -6px rgba(245, 166, 35, 0.45)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Noto Sans Telugu', 'Inter', system-ui, sans-serif;
+      background-color: #FFFFFF;
+      color: #0A2240;
+      overflow-x: hidden;
+    }
+
+    /* 1. Top Corporate Sunrise Banner Background */
+    .sunrise-banner {
+      background: linear-gradient(125deg, #FEF3C7 0%, #FFFFFF 38%, #E0F2FE 76%, #BAE6FD 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Animated Sunlight Rays */
+    .sun-rays {
+      background: radial-gradient(circle at 22% 40%, rgba(253, 224, 71, 0.42) 0%, rgba(255, 255, 255, 0) 58%);
+      animation: pulseGlow 5s ease-in-out infinite;
+    }
+
+    /* Metallic Gold "25" Shimmer Text */
+    .gold-25-text {
+      background: linear-gradient(115deg, #9A6700 0%, #F5A623 28%, #FFF3B0 48%, #D4900C 68%, #9A6700 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: goldShimmer 4s linear infinite;
+      filter: drop-shadow(0 4px 10px rgba(166, 120, 26, 0.28));
+    }
+
+    /* Floating Shield Animation */
+    @keyframes floatShield {
+      0%, 100% { transform: translateY(0px); filter: drop-shadow(0 8px 18px rgba(245, 166, 35, 0.45)); }
+      50% { transform: translateY(-6px); filter: drop-shadow(0 14px 26px rgba(245, 166, 35, 0.72)); }
+    }
+    .animate-shield {
+      animation: floatShield 3.8s ease-in-out infinite;
+    }
+
+    @keyframes goldShimmer {
+      0% { background-position: 0% center; }
+      100% { background-position: 220% center; }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.75; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.06); }
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.96) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop {
+      animation: popIn 0.28s ease-out forwards;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-card {
+      animation: fadeSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .hero-navy-bg {
+      background: linear-gradient(135deg, #061529 0%, #0A2240 48%, #002B7A 100%);
+    }
+    .gold-grad {
+      background: linear-gradient(135deg, #C89D3C 0%, #F5A623 55%, #FFD073 100%);
+    }
+    .crimson-grad {
+      background: linear-gradient(90deg, #B00E39 0%, #D31145 100%);
+    }
+    .insta-grad {
+      background: linear-gradient(135deg, #E1306C 0%, #F77737 100%);
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Social CTA Hover Glow Effects */
+    .social-cta {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    }
+    .social-cta:hover {
+      transform: translateY(-5px) scale(1.02);
+    }
+    .social-cta:hover .social-icon {
+      transform: scale(1.16) rotate(-4deg);
+    }
+    .social-icon {
+      transition: transform 0.25s ease;
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+    }
+  </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:"Noto Sans Telugu", Inter, system-ui, sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.inset-x-0{left:0px;right:0px}.bottom-0{bottom:0px}.bottom-20{bottom:5rem}.bottom-4{bottom:1rem}.left-0{left:0px}.right-0{right:0px}.right-4{right:1rem}.top-0{top:0px}.z-10{z-index:10}.z-40{z-index:40}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.-mt-2{margin-top:-0.5rem}.mb-0\.5{margin-bottom:0.125rem}.mb-1{margin-bottom:0.25rem}.mb-1\.5{margin-bottom:0.375rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-2{margin-top:0.5rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-1{height:0.25rem}.h-10{height:2.5rem}.h-12{height:3rem}.h-16{height:4rem}.h-2{height:0.5rem}.h-24{height:6rem}.h-28{height:7rem}.h-3\.5{height:0.875rem}.h-6{height:1.5rem}.h-7{height:1.75rem}.h-9{height:2.25rem}.h-full{height:100%}.max-h-\[90vh\]{max-height:90vh}.min-h-screen{min-height:100vh}.w-1{width:0.25rem}.w-10{width:2.5rem}.w-12{width:3rem}.w-16{width:4rem}.w-24{width:6rem}.w-3\.5{width:0.875rem}.w-32{width:8rem}.w-6{width:1.5rem}.w-7{width:1.75rem}.w-72{width:18rem}.w-9{width:2.25rem}.w-full{width:100%}.max-w-2xl{max-width:42rem}.max-w-3xl{max-width:48rem}.max-w-4xl{max-width:56rem}.max-w-7xl{max-width:80rem}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;user-select:none}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-start{justify-content:flex-start}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-3\.5{gap:0.875rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-6{gap:1.5rem}.gap-8{gap:2rem}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-10 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(2.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(2.5rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-3\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.875rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.875rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.space-y-7 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.75rem * var(--tw-space-y-reverse))}.space-y-8 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(2rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(2rem * var(--tw-space-y-reverse))}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.self-start{align-self:flex-start}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.scroll-smooth{scroll-behavior:smooth}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-b-2{border-bottom-width:2px}.border-t{border-top-width:1px}.border-t-4{border-top-width:4px}.border-blue-100{--tw-border-opacity:1;border-color:rgb(219 234 254 / var(--tw-border-opacity, 1))}.border-blue-200{--tw-border-opacity:1;border-color:rgb(191 219 254 / var(--tw-border-opacity, 1))}.border-crimson-500\/20{border-color:rgb(211 17 69 / 0.2)}.border-gold-400{--tw-border-opacity:1;border-color:rgb(245 166 35 / var(--tw-border-opacity, 1))}.border-gold-400\/50{border-color:rgb(245 166 35 / 0.5)}.border-gold-400\/60{border-color:rgb(245 166 35 / 0.6)}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225 / var(--tw-border-opacity, 1))}.border-white\/10{border-color:rgb(255 255 255 / 0.1)}.border-white\/15{border-color:rgb(255 255 255 / 0.15)}.border-white\/20{border-color:rgb(255 255 255 / 0.2)}.border-white\/30{border-color:rgb(255 255 255 / 0.3)}.border-blue-50{--tw-border-opacity:1;border-color:rgb(239 246 255 / var(--tw-border-opacity, 1))}.border-navy-900{--tw-border-opacity:1;border-color:rgb(10 34 64 / var(--tw-border-opacity, 1))}.bg-\[\#0050A0\]{--tw-bg-opacity:1;background-color:rgb(0 80 160 / var(--tw-bg-opacity, 1))}.bg-\[\#0A2240\]{--tw-bg-opacity:1;background-color:rgb(10 34 64 / var(--tw-bg-opacity, 1))}.bg-\[\#0A66C2\]{--tw-bg-opacity:1;background-color:rgb(10 102 194 / var(--tw-bg-opacity, 1))}.bg-\[\#25D366\]{--tw-bg-opacity:1;background-color:rgb(37 211 102 / var(--tw-bg-opacity, 1))}.bg-\[\#D31145\]{--tw-bg-opacity:1;background-color:rgb(211 17 69 / var(--tw-bg-opacity, 1))}.bg-\[\#FF0000\]{--tw-bg-opacity:1;background-color:rgb(255 0 0 / var(--tw-bg-opacity, 1))}.bg-crimson-50{--tw-bg-opacity:1;background-color:rgb(255 241 244 / var(--tw-bg-opacity, 1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245 / var(--tw-bg-opacity, 1))}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.bg-gold-50{--tw-bg-opacity:1;background-color:rgb(255 249 236 / var(--tw-bg-opacity, 1))}.bg-navy-50{--tw-bg-opacity:1;background-color:rgb(240 246 252 / var(--tw-bg-opacity, 1))}.bg-navy-50\/50{background-color:rgb(240 246 252 / 0.5)}.bg-navy-50\/60{background-color:rgb(240 246 252 / 0.6)}.bg-navy-50\/70{background-color:rgb(240 246 252 / 0.7)}.bg-navy-800{--tw-bg-opacity:1;background-color:rgb(0 43 122 / var(--tw-bg-opacity, 1))}.bg-navy-900{--tw-bg-opacity:1;background-color:rgb(10 34 64 / var(--tw-bg-opacity, 1))}.bg-navy-950{--tw-bg-opacity:1;background-color:rgb(6 21 41 / var(--tw-bg-opacity, 1))}.bg-navy-950\/75{background-color:rgb(6 21 41 / 0.75)}.bg-navy-950\/80{background-color:rgb(6 21 41 / 0.8)}.bg-transparent{background-color:transparent}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/10{background-color:rgb(255 255 255 / 0.1)}.bg-white\/15{background-color:rgb(255 255 255 / 0.15)}.bg-white\/95{background-color:rgb(255 255 255 / 0.95)}.fill-current{fill:currentColor}.object-cover{object-fit:cover}.object-top{object-position:top}.p-0\.5{padding:0.125rem}.p-2{padding:0.5rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-10{padding-top:2.5rem;padding-bottom:2.5rem}.py-12{padding-top:3rem;padding-bottom:3rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-9{padding-top:2.25rem;padding-bottom:2.25rem}.pb-10{padding-bottom:2.5rem}.pb-2{padding-bottom:0.5rem}.pb-4{padding-bottom:1rem}.pt-1{padding-top:0.25rem}.pt-2{padding-top:0.5rem}.pt-3{padding-top:0.75rem}.pt-5{padding-top:1.25rem}.text-center{text-align:center}.font-script{font-family:"Dancing Script", cursive}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-7xl{font-size:4.5rem;line-height:1}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-\[0\.22em\]{letter-spacing:0.22em}.tracking-tight{letter-spacing:-0.025em}.tracking-tighter{letter-spacing:-0.05em}.tracking-wide{letter-spacing:0.025em}.tracking-wider{letter-spacing:0.05em}.tracking-widest{letter-spacing:0.1em}.text-\[\#0050A0\]{--tw-text-opacity:1;color:rgb(0 80 160 / var(--tw-text-opacity, 1))}.text-\[\#D31145\]{--tw-text-opacity:1;color:rgb(211 17 69 / var(--tw-text-opacity, 1))}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9 / var(--tw-text-opacity, 1))}.text-crimson-500{--tw-text-opacity:1;color:rgb(211 17 69 / var(--tw-text-opacity, 1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87 / var(--tw-text-opacity, 1))}.text-gold-300{--tw-text-opacity:1;color:rgb(255 208 115 / var(--tw-text-opacity, 1))}.text-gold-600{--tw-text-opacity:1;color:rgb(166 120 26 / var(--tw-text-opacity, 1))}.text-navy-700{--tw-text-opacity:1;color:rgb(0 80 160 / var(--tw-text-opacity, 1))}.text-navy-900{--tw-text-opacity:1;color:rgb(10 34 64 / var(--tw-text-opacity, 1))}.text-navy-950{--tw-text-opacity:1;color:rgb(6 21 41 / var(--tw-text-opacity, 1))}.text-sky-100{--tw-text-opacity:1;color:rgb(224 242 254 / var(--tw-text-opacity, 1))}.text-sky-200{--tw-text-opacity:1;color:rgb(186 230 253 / var(--tw-text-opacity, 1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-white\/80{color:rgb(255 255 255 / 0.8)}.text-white\/85{color:rgb(255 255 255 / 0.85)}.text-navy-800{--tw-text-opacity:1;color:rgb(0 43 122 / var(--tw-text-opacity, 1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.accent-crimson-500{accent-color:#D31145}.accent-navy-700{accent-color:#0050A0}.opacity-20{opacity:0.2}.opacity-90{opacity:0.9}.shadow{--tw-shadow:0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color), 0 1px 2px -1px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-exec{--tw-shadow:0 14px 36px -10px rgba(10, 34, 64, 0.14), 0 4px 12px -4px rgba(10, 34, 64, 0.06);--tw-shadow-colored:0 14px 36px -10px var(--tw-shadow-color), 0 4px 12px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-gold{--tw-shadow:0 10px 26px -6px rgba(245, 166, 35, 0.45);--tw-shadow-colored:0 10px 26px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.outline-none{outline:2px solid transparent;outline-offset:2px}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.hover\:-translate-y-1:hover{--tw-translate-y:-0.25rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:-translate-y-1\.5:hover{--tw-translate-y:-0.375rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:border-gold-400:hover{--tw-border-opacity:1;border-color:rgb(245 166 35 / var(--tw-border-opacity, 1))}.hover\:border-navy-700:hover{--tw-border-opacity:1;border-color:rgb(0 80 160 / var(--tw-border-opacity, 1))}.hover\:bg-blue-100:hover{--tw-bg-opacity:1;background-color:rgb(219 234 254 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-700:hover{--tw-bg-opacity:1;background-color:rgb(4 120 87 / var(--tw-bg-opacity, 1))}.hover\:bg-navy-50:hover{--tw-bg-opacity:1;background-color:rgb(240 246 252 / var(--tw-bg-opacity, 1))}.hover\:bg-navy-900:hover{--tw-bg-opacity:1;background-color:rgb(10 34 64 / var(--tw-bg-opacity, 1))}.hover\:bg-white\/20:hover{background-color:rgb(255 255 255 / 0.2)}.hover\:bg-white\/25:hover{background-color:rgb(255 255 255 / 0.25)}.hover\:bg-navy-800:hover{--tw-bg-opacity:1;background-color:rgb(0 43 122 / var(--tw-bg-opacity, 1))}.hover\:text-navy-700:hover{--tw-text-opacity:1;color:rgb(0 80 160 / var(--tw-text-opacity, 1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.hover\:opacity-95:hover{opacity:0.95}.hover\:shadow-exec-lg:hover{--tw-shadow:0 24px 50px -12px rgba(10, 34, 64, 0.24);--tw-shadow-colored:0 24px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.hover\:shadow-\[\#0A66C2\]\/40:hover{--tw-shadow-color:rgb(10 102 194 / 0.4);--tw-shadow:var(--tw-shadow-colored)}.hover\:shadow-\[\#25D366\]\/40:hover{--tw-shadow-color:rgb(37 211 102 / 0.4);--tw-shadow:var(--tw-shadow-colored)}.hover\:shadow-\[\#E1306C\]\/40:hover{--tw-shadow-color:rgb(225 48 108 / 0.4);--tw-shadow:var(--tw-shadow-colored)}.hover\:shadow-\[\#FF0000\]\/40:hover{--tw-shadow-color:rgb(255 0 0 / 0.4);--tw-shadow:var(--tw-shadow-colored)}.focus\:border-navy-800:focus{--tw-border-opacity:1;border-color:rgb(0 43 122 / var(--tw-border-opacity, 1))}.focus\:bg-white:focus{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}@media (min-width: 640px){.sm\:-mt-3{margin-top:-0.75rem}.sm\:mt-2\.5{margin-top:0.625rem}.sm\:block{display:block}.sm\:inline{display:inline}.sm\:h-12{height:3rem}.sm\:h-32{height:8rem}.sm\:h-\[72px\]{height:72px}.sm\:w-28{width:7rem}.sm\:w-40{width:10rem}.sm\:w-8{width:2rem}.sm\:w-96{width:24rem}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:gap-2{gap:0.5rem}.sm\:gap-3\.5{gap:0.875rem}.sm\:gap-5{gap:1.25rem}.sm\:gap-7{gap:1.75rem}.sm\:gap-8{gap:2rem}.sm\:self-auto{align-self:auto}.sm\:p-5{padding:1.25rem}.sm\:p-6{padding:1.5rem}.sm\:p-8{padding:2rem}.sm\:px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:py-14{padding-top:3.5rem;padding-bottom:3.5rem}.sm\:py-16{padding-top:4rem;padding-bottom:4rem}.sm\:pb-14{padding-bottom:3.5rem}.sm\:pt-7{padding-top:1.75rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-5xl{font-size:3rem;line-height:1}.sm\:text-8xl{font-size:6rem;line-height:1}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}.sm\:text-xs{font-size:0.75rem;line-height:1rem}}@media (min-width: 768px){.md\:bottom-6{bottom:1.5rem}.md\:col-span-5{grid-column:span 5 / span 5}.md\:col-span-7{grid-column:span 7 / span 7}.md\:hidden{display:none}.md\:h-14{height:3.5rem}.md\:h-28{height:7rem}.md\:h-36{height:9rem}.md\:w-32{width:8rem}.md\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.md\:flex-row{flex-direction:row}.md\:justify-start{justify-content:flex-start}.md\:text-left{text-align:left}.md\:text-3xl{font-size:1.875rem;line-height:2.25rem}.md\:text-6xl{font-size:3.75rem;line-height:1}.md\:text-\[96px\]{font-size:96px}.md\:text-base{font-size:1rem;line-height:1.5rem}}@media (min-width: 1024px){.lg\:col-span-4{grid-column:span 4 / span 4}.lg\:col-span-5{grid-column:span 5 / span 5}.lg\:col-span-7{grid-column:span 7 / span 7}.lg\:col-span-8{grid-column:span 8 / span 8}.lg\:flex{display:flex}.lg\:hidden{display:none}.lg\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.lg\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.lg\:justify-center{justify-content:center}.lg\:gap-12{gap:3rem}.lg\:px-8{padding-left:2rem;padding-right:2rem}.lg\:text-5xl{font-size:3rem;line-height:1}}</style></head>
+<body class="min-h-screen flex flex-col bg-white text-navy-900 antialiased">
+
+  <!-- ===================================================================== -->
+  <!-- TOAST NOTIFICATION                                                    -->
+  <!-- ===================================================================== -->
+  <div id="toast" class="fixed bottom-20 md:bottom-6 right-4 z-50 max-w-sm bg-navy-900 text-white px-4 py-3 rounded-2xl shadow-2xl border border-gold-400 items-center gap-3 animate-pop no-print hidden" role="status" aria-live="polite">
+    <span class="w-7 h-7 rounded-lg gold-grad text-navy-950 font-black flex items-center justify-center shrink-0 text-sm">✦</span>
+    <p id="toastMessage" class="text-xs sm:text-sm font-semibold leading-snug">Switched to English</p>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SHARE WEBSITE MODAL (DESKTOP FALLBACK)                                -->
+  <!-- ===================================================================== -->
+  <div id="shareModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/75 backdrop-blur-xs p-4 no-print" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle">
+    <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl border-2 border-gold-400 overflow-hidden animate-pop">
+      <div class="hero-navy-bg px-6 py-4 flex items-center justify-between border-b-2 border-gold-400">
+        <div>
+          <span class="text-[10px] font-extrabold uppercase tracking-widest text-gold-300" data-i18n="shareSub">Share Website</span>
+          <h3 id="shareModalTitle" class="text-base sm:text-lg font-extrabold text-white mt-0.5" data-i18n="shareTitle">Manda Mohan's Advisory Portal</h3>
+        </div>
+        <button type="button" id="closeShareModal" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold flex items-center justify-center cursor-pointer transition" aria-label="Close">✕</button>
+      </div>
+      <div class="p-6 space-y-4 text-xs sm:text-sm">
+        <p class="text-slate-600 leading-relaxed" data-i18n="shareDesc">Share this advisory website link with your family, friends, or colleagues:</p>
+        <div class="flex items-center gap-2 bg-navy-50 border border-blue-200 rounded-xl p-2">
+          <input type="text" id="shareUrlInput" readonly="" value="https://mandamohan.netlify.app/" class="w-full bg-transparent text-xs font-bold text-navy-900 px-2 outline-none">
+          <button type="button" id="copyShareUrlBtn" class="px-3.5 py-2 rounded-lg bg-navy-800 hover:bg-navy-900 text-white font-extrabold text-xs shrink-0 cursor-pointer transition" data-i18n="copyLink">Copy</button>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <a href="https://wa.me/?text=Manda%20Mohan%20(%E0%B0%AE%E0%B0%82%E0%B0%A6%E0%B0%BE%20%E0%B0%AE%E0%B1%8B%E0%B0%B9%E0%B0%A8%E0%B1%8D)%20%E2%80%93%20Tata%20AIA%20Senior%20Business%20Associate%20(Code%3A%2010122367)%3A%20https%3A%2F%2Fmandamohan.netlify.app%2F" target="_blank" rel="noopener noreferrer" class="py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs text-center shadow transition">💬 WhatsApp</a>
+          <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fmandamohan.netlify.app%2F" target="_blank" rel="noopener noreferrer" class="py-3 px-4 rounded-xl bg-[#0A66C2] hover:opacity-95 text-white font-extrabold text-xs text-center shadow transition">in LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- PLAN DETAILS POP-UP MODAL                                             -->
+  <!-- ===================================================================== -->
+  <div id="planModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/80 backdrop-blur-xs p-3 sm:p-5 no-print" role="dialog" aria-modal="true" aria-labelledby="modalPlanTitle">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border-2 border-gold-400 animate-pop">
+      <div class="hero-navy-bg px-5 sm:px-6 py-4 flex items-center justify-between border-b-2 border-gold-400 sticky top-0 z-10">
+        <div>
+          <span id="modalPlanCat" class="text-[11px] font-extrabold uppercase tracking-wider text-gold-300"></span>
+          <h3 id="modalPlanTitle" class="text-base sm:text-xl font-extrabold text-white mt-0.5"></h3>
+        </div>
+        <button type="button" id="closePlanModal" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold flex items-center justify-center cursor-pointer transition" aria-label="Close">✕</button>
+      </div>
+      <div id="modalPlanBody" class="p-5 sm:p-6 space-y-4 text-xs sm:text-sm text-navy-900 leading-relaxed"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 1. TOP ANIMATED CORPORATE HIGHLIGHT BANNER (25 YEARS | TATA AIA)      -->
+  <!-- ===================================================================== -->
+  <section class="sunrise-banner pt-5 sm:pt-7 pb-10 sm:pb-14 border-b border-blue-100" aria-label="25 Years of Service Tata AIA Life Insurance">
+    <!-- Subtle Animated Sun Glow -->
+    <div class="sun-rays absolute inset-0 pointer-events-none"></div>
+
+    <!-- Subtle Distant City Skyline Silhouette (Right Bottom) -->
+    <svg class="absolute bottom-4 right-0 w-72 sm:w-96 h-24 sm:h-32 opacity-20 pointer-events-none" viewBox="0 0 400 120" fill="#0050A0" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect x="20" y="65" width="22" height="55" rx="2"></rect>
+      <rect x="48" y="45" width="28" height="75" rx="2"></rect>
+      <rect x="84" y="55" width="20" height="65" rx="2"></rect>
+      <rect x="112" y="30" width="32" height="90" rx="2"></rect>
+      <rect x="152" y="50" width="24" height="70" rx="2"></rect>
+      <rect x="184" y="20" width="36" height="100" rx="2"></rect>
+      <rect x="228" y="42" width="26" height="78" rx="2"></rect>
+      <rect x="262" y="35" width="30" height="85" rx="2"></rect>
+      <rect x="300" y="15" width="34" height="105" rx="2"></rect>
+      <rect x="342" y="48" width="24" height="72" rx="2"></rect>
+      <rect x="372" y="60" width="22" height="60" rx="2"></rect>
+    </svg>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="flex flex-col md:flex-row items-center justify-center gap-5 sm:gap-8 lg:gap-12 animate-card">
+
+        <!-- Left: Glowing Animated Golden Shield + Protected Family Silhouette -->
+        <div class="animate-shield shrink-0">
+          <svg class="w-24 h-28 sm:w-28 sm:h-32 md:w-32 md:h-36" viewBox="0 0 140 155" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Protected Family inside Golden Shield">
+            <defs>
+              <linearGradient id="shieldGoldGrad" x1="10" y1="10" x2="130" y2="145" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFE484"></stop>
+                <stop offset="48%" stop-color="#F5A623"></stop>
+                <stop offset="100%" stop-color="#B87600"></stop>
+              </linearGradient>
+              <linearGradient id="shieldFill" x1="70" y1="15" x2="70" y2="145" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFFBEB" stop-opacity="0.95"></stop>
+                <stop offset="100%" stop-color="#FEF3C7" stop-opacity="0.72"></stop>
+              </linearGradient>
+            </defs>
+            <!-- Outer Golden Shield -->
+            <path d="M70 8L124 30V78C124 114 100 137 70 147C40 137 16 114 16 78V30L70 8Z" fill="url(#shieldFill)" stroke="url(#shieldGoldGrad)" stroke-width="5.5"></path>
+            <!-- Family Silhouette (Father, Mother, Son, Daughter) -->
+            <!-- Father -->
+            <circle cx="56" cy="54" r="8" fill="#1E3A5F"></circle>
+            <path d="M44 106V74C44 67 49 64 56 64C63 64 68 67 68 74V106H44Z" fill="#1E3A5F"></path>
+            <!-- Mother -->
+            <circle cx="84" cy="58" r="7.5" fill="#2B4C7E"></circle>
+            <path d="M73 106L76 74C76 68 79 66 84 66C89 66 92 68 92 74L95 106H73Z" fill="#2B4C7E"></path>
+            <!-- Child Left -->
+            <circle cx="33" cy="75" r="5.5" fill="#0A2240"></circle>
+            <path d="M25 106V87C25 83 28 81 33 81C38 81 41 83 41 87V106H25Z" fill="#0A2240"></path>
+            <!-- Child Right -->
+            <circle cx="106" cy="77" r="5.2" fill="#0A2240"></circle>
+            <path d="M99 106L101 88C101 84 103 82 106 82C109 82 111 84 111 88L113 106H99Z" fill="#0A2240"></path>
+            <!-- Warm Ground Arc -->
+            <path d="M24 108C48 102 92 102 116 108" stroke="#D97706" stroke-width="3" stroke-linecap="round"></path>
+          </svg>
+        </div>
+
+        <!-- Center: Large Metallic Gold "25" + "years of service" + Vertical Gold Divider -->
+        <div class="flex items-center gap-5 sm:gap-7">
+          <div class="text-center leading-none">
+            <div class="gold-25-text text-7xl sm:text-8xl md:text-[96px] font-black tracking-tighter leading-none select-none">25</div>
+            <div class="relative -mt-2 sm:-mt-3">
+              <div class="h-1 w-32 sm:w-40 mx-auto rounded-full gold-grad mb-0.5"></div>
+              <p class="font-script text-xl sm:text-2xl md:text-3xl text-amber-700 font-bold tracking-wide">years of service</p>
+            </div>
+          </div>
+
+          <!-- Vertical Gold Divider -->
+          <div class="hidden sm:block w-1 h-24 md:h-28 rounded-full gold-grad opacity-90"></div>
+        </div>
+
+        <!-- Right: Bold Corporate TATA AIA LIFE INSURANCE Lockup -->
+        <div class="text-center md:text-left">
+          <div class="flex items-center justify-center md:justify-start gap-2.5 sm:gap-3.5 leading-none">
+            <span class="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight text-[#0050A0]">TATA</span>
+            <span class="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight text-[#D31145]">AIA</span>
+          </div>
+          <div class="flex items-center justify-center md:justify-start gap-2 mt-2 sm:mt-2.5">
+            <span class="inline-block w-6 sm:w-8 h-2 bg-[#0050A0] rounded-xs"></span>
+            <span class="inline-block w-6 sm:w-8 h-2 bg-[#D31145] rounded-xs"></span>
+            <span class="text-xs sm:text-sm md:text-base font-extrabold tracking-[0.22em] text-slate-600 uppercase">LIFE INSURANCE</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Bottom Curved Deep Royal Navy Wave with Shimmering Gold Ribbon -->
+    <svg class="absolute bottom-0 left-0 w-full h-9 sm:h-12 md:h-14" viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="waveGoldRibbon" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#D4900C"></stop>
+          <stop offset="35%" stop-color="#FFE082"></stop>
+          <stop offset="65%" stop-color="#F5A623"></stop>
+          <stop offset="100%" stop-color="#B87600"></stop>
+        </linearGradient>
+      </defs>
+      <!-- Gold Ribbon Sweep -->
+      <path d="M0,18 C360,72 960,72 1440,14 L1440,80 L0,80 Z" fill="url(#waveGoldRibbon)"></path>
+      <!-- Deep Royal Navy Wave -->
+      <path d="M0,30 C360,82 960,82 1440,26 L1440,80 L0,80 Z" fill="#002B7A"></path>
+    </svg>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 2. STICKY NAVIGATION BAR (TATAAIA.COM STYLE)                          -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-blue-100 shadow-xs no-print">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-[72px] gap-2">
+
+        <!-- Brand Lockup -->
+        <a href="#home" class="flex items-center gap-2.5 shrink-0">
+          <div class="w-10 h-10 rounded-xl hero-navy-bg text-gold-300 font-black text-sm flex items-center justify-center border border-gold-400 shadow-xs">
+            MM
+          </div>
+          <div class="leading-tight">
+            <span class="text-sm sm:text-base font-black text-navy-900 block" data-i18n="brandName">Manda Mohan</span>
+            <p class="text-[10px] sm:text-xs font-semibold text-slate-600">
+              <span data-i18n="brandRole">Senior Business Associate</span> • <span data-i18n="codeText">Code</span>: 10122367
+            </p>
+          </div>
+        </a>
+
+        <!-- Desktop Nav Links -->
+        <nav class="hidden lg:flex items-center gap-1" aria-label="Primary Navigation">
+          <a href="#flagship" class="px-3.5 py-2 rounded-xl text-xs font-bold text-navy-900 hover:bg-navy-50 hover:text-navy-700 transition" data-i18n="navPlans">Plans</a>
+          <a href="#calculators" class="px-3.5 py-2 rounded-xl text-xs font-bold text-navy-900 hover:bg-navy-50 hover:text-navy-700 transition" data-i18n="navCalcs">Calculators</a>
+          <a href="#services" class="px-3.5 py-2 rounded-xl text-xs font-bold text-navy-900 hover:bg-navy-50 hover:text-navy-700 transition" data-i18n="navServices">Services &amp; Claims</a>
+          <a href="#connect" class="px-3.5 py-2 rounded-xl text-xs font-bold text-navy-900 hover:bg-navy-50 hover:text-navy-700 transition" data-i18n="navContact">Contact</a>
+        </nav>
+
+        <!-- Right Controls: Strict Language Switcher, Share, Hamburger -->
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          <button type="button" id="langToggleBtn" class="inline-flex items-center gap-1 px-2.5 sm:px-3.5 py-2 rounded-xl bg-navy-50 hover:bg-blue-100 border border-blue-200 text-navy-900 font-extrabold text-xs cursor-pointer transition" title="Switch Language">
+            <span>🌐</span>
+            <span id="langToggleLabel">తెలుగు</span>
+          </button>
+
+          <button type="button" id="headerShareBtn" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-xl gold-grad hover:opacity-95 text-navy-950 font-extrabold text-xs shadow-xs cursor-pointer transition" aria-label="Share Website">
+            <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"></path></svg>
+            <span class="hidden sm:inline" data-i18n="shareBtn">Share</span>
+          </button>
+
+          <button type="button" id="mobileMenuBtn" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-xl bg-navy-900 text-white font-bold text-lg cursor-pointer" aria-label="Menu">☰</button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobileMenu" class="hidden lg:hidden pb-4 pt-2 border-t border-blue-100 space-y-2 animate-pop">
+        <div class="grid grid-cols-2 gap-2">
+          <a href="#flagship" class="mob-link px-3 py-2.5 rounded-xl bg-navy-50 text-navy-900 font-bold text-xs text-center" data-i18n="navPlans">Plans</a>
+          <a href="#calculators" class="mob-link px-3 py-2.5 rounded-xl bg-navy-50 text-navy-900 font-bold text-xs text-center" data-i18n="navCalcs">Calculators</a>
+          <a href="#services" class="mob-link px-3 py-2.5 rounded-xl bg-navy-50 text-navy-900 font-bold text-xs text-center" data-i18n="navServices">Services &amp; Claims</a>
+          <a href="#connect" class="mob-link px-3 py-2.5 rounded-xl bg-navy-50 text-navy-900 font-bold text-xs text-center" data-i18n="navContact">Contact</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+
+    <!-- =================================================================== -->
+    <!-- 3. HERO SECTION (2-COLUMN EXECUTIVE LAYOUT)                         -->
+    <!-- =================================================================== -->
+    <section id="home" class="hero-navy-bg text-white py-10 sm:py-14 relative overflow-hidden">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+
+          <!-- Left: Headline + Trust Badges -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-gold-400/50 text-gold-300 text-xs font-extrabold">
+              <span>🛡️</span>
+              <span data-i18n="heroEyebrow">Tata AIA Life Insurance • Kothagudem &amp; Khammam</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black leading-tight tracking-tight" data-i18n="heroHeadline">100% Guaranteed Protection for Your Family's Future</h1>
+
+            <p class="text-sm sm:text-base text-sky-100 leading-relaxed max-w-2xl" data-i18n="heroSub">Trusted Life Insurance, Guaranteed Savings, Retirement Pension, and Health Planning for families, IT professionals, business owners, and NRIs across Kothagudem, Khammam &amp; Telangana.</p>
+
+            <!-- 3 Prominent Trust Badges -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+              <div class="rounded-2xl bg-white/10 backdrop-blur-xs border border-white/20 p-3.5 flex items-start gap-2.5">
+                <span class="text-xl shrink-0">🏆</span>
+                <div>
+                  <p class="text-sm sm:text-base font-black text-gold-300 leading-tight">99.45%</p>
+                  <p class="text-[11px] text-sky-100 mt-0.5 leading-snug" data-i18n="badge1">Claim Settlement Ratio (FY 2025-26)</p>
+                </div>
+              </div>
+              <div class="rounded-2xl bg-white/10 backdrop-blur-xs border border-white/20 p-3.5 flex items-start gap-2.5">
+                <span class="text-xl shrink-0">⚡</span>
+                <div>
+                  <p class="text-sm sm:text-base font-black text-gold-300 leading-tight" data-i18n="badge2Title">4-Hour</p>
+                  <p class="text-[11px] text-sky-100 mt-0.5 leading-snug" data-i18n="badge2">Express Claim Settlement</p>
+                </div>
+              </div>
+              <div class="rounded-2xl bg-white/10 backdrop-blur-xs border border-white/20 p-3.5 flex items-start gap-2.5">
+                <span class="text-xl shrink-0">🧾</span>
+                <div>
+                  <p class="text-sm sm:text-base font-black text-gold-300 leading-tight" data-i18n="badge3Title">0% GST</p>
+                  <p class="text-[11px] text-sky-100 mt-0.5 leading-snug" data-i18n="badge3">Tax Benefits &amp; Zero GST on Individual Life Plans</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <a href="#flagship" class="px-6 py-3.5 rounded-2xl gold-grad hover:opacity-95 text-navy-950 font-extrabold text-xs sm:text-sm shadow-gold transition" data-i18n="heroBtnPlans">Explore Flagship Plans →</a>
+              <a href="#calculators" class="px-6 py-3.5 rounded-2xl bg-white/15 hover:bg-white/25 border border-white/30 text-white font-extrabold text-xs sm:text-sm transition" data-i18n="heroBtnCalcs">📊 Calculators</a>
+              <a href="tel:+916300009807" class="px-5 py-3.5 rounded-2xl crimson-grad hover:opacity-95 text-white font-extrabold text-xs sm:text-sm shadow transition" target="_blank" rel="noopener noreferrer">
+                📞 +91 63000 09807
+              </a>
+            </div>
+          </div>
+
+          <!-- Right: Dark Navy / White / Gold Advisor Profile + Instant Quote Form -->
+          <div class="lg:col-span-5">
+            <div class="bg-white text-navy-900 rounded-3xl shadow-2xl border-2 border-gold-400 overflow-hidden">
+              <div class="bg-[#0A2240] text-white px-5 py-4 flex items-center gap-3.5 border-b-2 border-gold-400">
+                <div class="w-16 h-16 rounded-full gold-grad p-0.5 shrink-0 shadow-gold">
+                  <div class="w-full h-full rounded-full bg-navy-800 flex items-center justify-center overflow-hidden">
+                    <img src="mohan.jpg" alt="Manda Mohan" class="w-full h-full object-cover object-top" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display: none;">
+                    <span class="hidden w-full h-full items-center justify-center text-xl font-black text-gold-300" style="display: flex;">MM</span>
+                  </div>
+                </div>
+                <div class="leading-snug">
+                  <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full gold-grad text-navy-950" data-i18n="advisorBadge">Senior Business Associate</span>
+                  <h2 class="text-lg font-black text-white mt-0.5" data-i18n="brandName">Manda Mohan</h2>
+                  <p class="text-[11px] text-sky-100"><span data-i18n="codeText">Code</span>: 10122367 • 📞 +91 63000 09807</p>
+                </div>
+              </div>
+
+              <form id="heroQuoteForm" class="p-5 sm:p-6 space-y-3.5 text-xs sm:text-sm">
+                <div class="flex items-center justify-between">
+                  <h3 class="text-base font-extrabold text-navy-900" data-i18n="quoteFormTitle">Get a Free Instant Quote</h3>
+                  <span class="text-[10px] font-extrabold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">Instant WhatsApp</span>
+                </div>
+
+                <div>
+                  <label for="qName" class="block font-bold text-navy-900 mb-1" data-i18n="lblName">Full Name *</label>
+                  <input type="text" id="qName" required="" class="w-full rounded-xl border border-slate-300 bg-navy-50/60 focus:bg-white focus:border-navy-800 px-3.5 py-2.5 outline-none transition">
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label for="qPhone" class="block font-bold text-navy-900 mb-1" data-i18n="lblPhone">Phone Number *</label>
+                    <input type="tel" id="qPhone" required="" class="w-full rounded-xl border border-slate-300 bg-navy-50/60 focus:bg-white focus:border-navy-800 px-3.5 py-2.5 outline-none transition">
+                  </div>
+                  <div>
+                    <label for="qAge" class="block font-bold text-navy-900 mb-1" data-i18n="lblAge">Age *</label>
+                    <input type="number" id="qAge" min="18" max="65" required="" value="32" class="w-full rounded-xl border border-slate-300 bg-navy-50/60 focus:bg-white focus:border-navy-800 px-3.5 py-2.5 outline-none transition">
+                  </div>
+                </div>
+
+                <div>
+                  <label for="qPlan" class="block font-bold text-navy-900 mb-1" data-i18n="lblDesiredPlan">Desired Plan</label>
+                  <select id="qPlan" class="w-full rounded-xl border border-slate-300 bg-navy-50/60 focus:bg-white focus:border-navy-800 px-3.5 py-2.5 outline-none transition">
+                    <option value="Fortune Guarantee Supreme (30x High Life Cover)">Fortune Guarantee Supreme (30x Cover)</option>
+                    <option value="Tata AIA Pro-Fit Policy">Tata AIA Pro-Fit Policy</option>
+                    <option value="Param Raksha Life Pro+ (Term + Wealth)">Param Raksha Life Pro+ (Term + Wealth)</option>
+                    <option value="Sampoorna Raksha Promise (Term Plan)">Sampoorna Raksha Promise (Term)</option>
+                    <option value="Shubh SIP / Smart SIP (ULIP)">Shubh SIP / Smart SIP (ULIP)</option>
+                    <option value="Fortune Guarantee Pension / Child Plan">Retirement Pension / Child Plan</option>
+                    <option value="Care Supreme Health / NRI Plan">Care Supreme Health / NRI Plan</option>
+                  </select>
+                </div>
+
+                <button type="submit" class="w-full py-3.5 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-lg cursor-pointer transition" data-i18n="quoteSubmitBtn">💬 Get Free Quote on WhatsApp</button>
+              </form>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 4A. ANIMATED FLAGSHIP PRODUCT SHOWCASE (3 SIGNATURE PLANS)          -->
+    <!-- =================================================================== -->
+    <section id="flagship" class="py-12 sm:py-16 bg-white border-b border-blue-100">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 space-y-8">
+        <div class="text-center max-w-3xl mx-auto space-y-2">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-gold-50 text-gold-600 border border-gold-400/50 text-xs font-extrabold uppercase tracking-wider" data-i18n="flagEyebrow">★ Top Flagship Plans</span>
+          <h2 class="text-2xl sm:text-4xl font-black text-navy-900" data-i18n="flagTitle">3 Signature Protection &amp; Wealth Solutions</h2>
+          <p class="text-xs sm:text-sm text-slate-600" data-i18n="flagSub">Click "View Details" on any flagship card to inspect sample illustrations and rider benefits.</p>
+        </div>
+
+        <div id="flagshipGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <article class="animate-card bg-white rounded-3xl p-6 shadow-exec hover:shadow-exec-lg hover:-translate-y-1.5 border-2 border-blue-100 hover:border-gold-400 flex flex-col justify-between space-y-5 transition duration-300">
+            <div class="space-y-3.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] font-extrabold px-3 py-1 rounded-full gold-grad text-navy-950 shadow-xs">30x High Life Cover</span>
+                <span class="text-[10px] font-bold text-crimson-500 bg-crimson-50 px-2.5 py-0.5 rounded-full">UIN: 110N163V14</span>
+              </div>
+              <h3 class="text-lg sm:text-xl font-black text-navy-900 leading-snug">Fortune Guarantee Supreme (30x)</h3>
+              <div class="rounded-2xl bg-navy-50 border border-blue-100 p-3.5">
+                <p class="text-2xl font-black text-navy-800">₹2.56 Cr</p>
+                <p class="text-[11px] font-bold text-slate-600">Guaranteed Maturity (7.06% IRR)</p>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">30x Annual Premium Life Cover from Day 1 + ₹2.56 Cr Guaranteed Maturity on ₹1L × 12 yrs (7.06% IRR). Enhance with BPR WOP Rider.</p>
+            </div>
+            <div class="pt-3 border-t border-blue-50 flex gap-2">
+              <button type="button" data-flag-idx="0" class="flag-detail-btn flex-1 py-2.5 px-3 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-extrabold text-xs cursor-pointer transition">
+                View Details
+              </button>
+              <a href="https://wa.me/916300009807?text=Hello%20Manda%20Mohan!%20Please%20share%20details%20for%20Fortune%20Guarantee%20Supreme%20(30x)%20(UIN%3A%20110N163V14)." target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs text-center shadow-xs transition">
+                💬 WhatsApp Quote
+              </a>
+            </div>
+          </article>
+        
+          <article class="animate-card bg-white rounded-3xl p-6 shadow-exec hover:shadow-exec-lg hover:-translate-y-1.5 border-2 border-blue-100 hover:border-gold-400 flex flex-col justify-between space-y-5 transition duration-300">
+            <div class="space-y-3.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] font-extrabold px-3 py-1 rounded-full gold-grad text-navy-950 shadow-xs">Protection Today, Wealth Tomorrow</span>
+                <span class="text-[10px] font-bold text-crimson-500 bg-crimson-50 px-2.5 py-0.5 rounded-full">Protection + Wealth</span>
+              </div>
+              <h3 class="text-lg sm:text-xl font-black text-navy-900 leading-snug">Tata AIA Pro-Fit Policy</h3>
+              <div class="rounded-2xl bg-navy-50 border border-blue-100 p-3.5">
+                <p class="text-2xl font-black text-navy-800">₹2 Cr*</p>
+                <p class="text-[11px] font-bold text-slate-600">Long-Term Wealth Growth</p>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Combines Normal &amp; Accidental Death Cover, permanent disability protection, and strong long-term wealth compounding.</p>
+            </div>
+            <div class="pt-3 border-t border-blue-50 flex gap-2">
+              <button type="button" data-flag-idx="1" class="flag-detail-btn flex-1 py-2.5 px-3 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-extrabold text-xs cursor-pointer transition">
+                View Details
+              </button>
+              <a href="https://wa.me/916300009807?text=Hello%20Manda%20Mohan!%20Please%20share%20details%20for%20Tata%20AIA%20Pro-Fit%20Policy%20(Protection%20%2B%20Wealth)." target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs text-center shadow-xs transition">
+                💬 WhatsApp Quote
+              </a>
+            </div>
+          </article>
+        
+          <article class="animate-card bg-white rounded-3xl p-6 shadow-exec hover:shadow-exec-lg hover:-translate-y-1.5 border-2 border-blue-100 hover:border-gold-400 flex flex-col justify-between space-y-5 transition duration-300">
+            <div class="space-y-3.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] font-extrabold px-3 py-1 rounded-full gold-grad text-navy-950 shadow-xs">High Cover + Market Wealth</span>
+                <span class="text-[10px] font-bold text-crimson-500 bg-crimson-50 px-2.5 py-0.5 rounded-full">Term + Wealth Combo</span>
+              </div>
+              <h3 class="text-lg sm:text-xl font-black text-navy-900 leading-snug">Param Raksha Life Pro+</h3>
+              <div class="rounded-2xl bg-navy-50 border border-blue-100 p-3.5">
+                <p class="text-2xl font-black text-navy-800">29 Funds</p>
+                <p class="text-[11px] font-bold text-slate-600">High Life Cover + ULIP Growth</p>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">High life protection combined with market-linked wealth creation, Return of Mortality Charges (ROMC), and flexible withdrawals.</p>
+            </div>
+            <div class="pt-3 border-t border-blue-50 flex gap-2">
+              <button type="button" data-flag-idx="2" class="flag-detail-btn flex-1 py-2.5 px-3 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-extrabold text-xs cursor-pointer transition">
+                View Details
+              </button>
+              <a href="https://wa.me/916300009807?text=Hello%20Manda%20Mohan!%20Please%20share%20details%20for%20Param%20Raksha%20Life%20Pro%2B%20(Term%20%2B%20Wealth%20Combo)." target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs text-center shadow-xs transition">
+                💬 WhatsApp Quote
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 4B. INTERACTIVE 7-CATEGORY PLAN TABS (TATAAIA.COM STRUCTURE)        -->
+    <!-- =================================================================== -->
+    <section id="plans" class="py-12 sm:py-16 bg-navy-50/70 border-b border-blue-100">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 space-y-7">
+        <div class="text-center max-w-3xl mx-auto space-y-2">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-white text-crimson-500 border border-crimson-500/20 text-xs font-extrabold uppercase tracking-wider" data-i18n="plansEyebrow">All Insurance Categories</span>
+          <h2 class="text-2xl sm:text-4xl font-black text-navy-900" data-i18n="plansTitle">Choose the Right Plan for Your Goals</h2>
+          <p class="text-xs sm:text-sm text-slate-600" data-i18n="plansSub">Browse all 7 categories below to compare key highlights, inspect details, and request a WhatsApp quote.</p>
+        </div>
+
+        <div id="planTabsBar" class="flex gap-2.5 overflow-x-auto no-scrollbar pb-2 justify-start lg:justify-center">
+          <button type="button" data-cat-id="term" class="plan-tab shrink-0 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold cursor-pointer transition border bg-navy-900 text-white border-navy-900 shadow-md">
+            🛡️ Term Insurance
+          </button>
+        
+          <button type="button" data-cat-id="term-wealth" class="plan-tab shrink-0 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold cursor-pointer transition border bg-white text-navy-900 border-blue-200 hover:bg-navy-50">
+            🚀 Term + Wealth
+          </button>
+        
+          <button type="button" data-cat-id="savings" class="plan-tab shrink-0 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold cursor-pointer transition border bg-white text-navy-900 border-blue-200 hover:bg-navy-50">
+            💰 Savings (Guaranteed)
+          </button>
+        
+          <button type="button" data-cat-id="ulip" class="plan-tab shrink-0 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold cursor-pointer transition border bg-white text-navy-900 border-blue-200 hover:bg-navy-50">
+            📈 Wealth (ULIP)
+          </button>
+        
+          <button type="button" data-cat-id="retirement-child" class="plan-tab shrink-0 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold cursor-pointer transition border bg-white text-navy-900 border-blue-200 hover:bg-navy-50">
+            🎓 Retirement &amp; Child
+          </button>
+        
+          <button type="button" data-cat-id="health-nri" class="plan-tab shrink-0 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold cursor-pointer transition border bg-white text-navy-900 border-blue-200 hover:bg-navy-50">
+            🩺 Health &amp; NRI
+          </button>
+        
+          <button type="button" data-cat-id="riders" class="plan-tab shrink-0 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold cursor-pointer transition border bg-white text-navy-900 border-blue-200 hover:bg-navy-50">
+            ➕ Riders (Extra Cover)
+          </button>
+        </div>
+        <div id="activeCatBanner" class="rounded-2xl bg-white border border-blue-100 px-5 py-3.5 flex flex-wrap items-center justify-between gap-2 shadow-xs">
+        <div class="flex items-center gap-2">
+          <span class="text-xl">🛡️</span>
+          <span class="font-black text-sm sm:text-base text-navy-900">Term Insurance</span>
+        </div>
+        <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-gold-50 text-gold-600 border border-gold-400/50">★ Life cover up to age 100</span>
+      </div>
+        <div id="planCardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <article class="animate-card bg-white rounded-3xl p-6 shadow-exec hover:shadow-exec-lg hover:-translate-y-1 border border-blue-100 hover:border-navy-700 flex flex-col justify-between space-y-4 transition duration-300">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-navy-50 text-navy-700">Pure Term &amp; ROP</span>
+                <span class="text-[10px] font-bold text-crimson-500 bg-crimson-50 px-2.5 py-0.5 rounded-full">UIN: 110N176V07</span>
+              </div>
+              <h3 class="text-lg font-black text-navy-900 leading-snug">Sampoorna Raksha Promise</h3>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Cover up to age 100, 50% Terminal Illness advance payout, ₹3L instant claim payout, and 15% lower premiums for women.</p>
+            </div>
+            <div class="pt-3 border-t border-blue-50 flex gap-2">
+              <button type="button" data-plan-idx="0" class="open-plan-btn flex-1 py-2.5 px-3 rounded-xl bg-navy-50 hover:bg-navy-900 text-navy-900 hover:text-white font-extrabold text-xs cursor-pointer transition">
+                View Details
+              </button>
+              <a href="https://wa.me/916300009807?text=%E0%B0%A8%E0%B0%AE%E0%B0%B8%E0%B1%8D%E0%B0%95%E0%B0%BE%E0%B0%B0%E0%B0%82%20%E0%B0%AE%E0%B1%8B%E0%B0%B9%E0%B0%A8%E0%B1%8D%20%E0%B0%97%E0%B0%BE%E0%B0%B0%E0%B1%81!%20Sampoorna%20Raksha%20Promise%20(UIN%3A%20110N176V07)%20%E0%B0%97%E0%B1%81%E0%B0%B0%E0%B0%BF%E0%B0%82%E0%B0%9A%E0%B0%BF%20%E0%B0%AA%E0%B1%82%E0%B0%B0%E0%B1%8D%E0%B0%A4%E0%B0%BF%20%E0%B0%B5%E0%B0%BF%E0%B0%B5%E0%B0%B0%E0%B0%BE%E0%B0%B2%E0%B1%81%20%E0%B0%AE%E0%B0%B0%E0%B0%BF%E0%B0%AF%E0%B1%81%20%E0%B0%95%E0%B1%8A%E0%B0%9F%E0%B1%87%E0%B0%B7%E0%B0%A8%E0%B1%8D%20%E0%B0%95%E0%B0%BE%E0%B0%B5%E0%B0%BE%E0%B0%B2%E0%B0%BF." target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs text-center shadow-xs transition">
+                💬 WhatsApp Quote
+              </a>
+            </div>
+          </article>
+        
+          <article class="animate-card bg-white rounded-3xl p-6 shadow-exec hover:shadow-exec-lg hover:-translate-y-1 border border-blue-100 hover:border-navy-700 flex flex-col justify-between space-y-4 transition duration-300">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-navy-50 text-navy-700">Premium Break Feature</span>
+                <span class="text-[10px] font-bold text-crimson-500 bg-crimson-50 px-2.5 py-0.5 rounded-full">UIN: 110N171V16</span>
+              </div>
+              <h3 class="text-lg font-black text-navy-900 leading-snug">Maha Raksha Supreme Select</h3>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">1–3 year Premium Break option, Education Secure, Child Education Protect, and +5% Super Retirement annuity boost.</p>
+            </div>
+            <div class="pt-3 border-t border-blue-50 flex gap-2">
+              <button type="button" data-plan-idx="1" class="open-plan-btn flex-1 py-2.5 px-3 rounded-xl bg-navy-50 hover:bg-navy-900 text-navy-900 hover:text-white font-extrabold text-xs cursor-pointer transition">
+                View Details
+              </button>
+              <a href="https://wa.me/916300009807?text=%E0%B0%A8%E0%B0%AE%E0%B0%B8%E0%B1%8D%E0%B0%95%E0%B0%BE%E0%B0%B0%E0%B0%82%20%E0%B0%AE%E0%B1%8B%E0%B0%B9%E0%B0%A8%E0%B1%8D%20%E0%B0%97%E0%B0%BE%E0%B0%B0%E0%B1%81!%20Maha%20Raksha%20Supreme%20Select%20(UIN%3A%20110N171V16)%20%E0%B0%97%E0%B1%81%E0%B0%B0%E0%B0%BF%E0%B0%82%E0%B0%9A%E0%B0%BF%20%E0%B0%AA%E0%B1%82%E0%B0%B0%E0%B1%8D%E0%B0%A4%E0%B0%BF%20%E0%B0%B5%E0%B0%BF%E0%B0%B5%E0%B0%B0%E0%B0%BE%E0%B0%B2%E0%B1%81%20%E0%B0%AE%E0%B0%B0%E0%B0%BF%E0%B0%AF%E0%B1%81%20%E0%B0%95%E0%B1%8A%E0%B0%9F%E0%B1%87%E0%B0%B7%E0%B0%A8%E0%B1%8D%20%E0%B0%95%E0%B0%BE%E0%B0%B5%E0%B0%BE%E0%B0%B2%E0%B0%BF." target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs text-center shadow-xs transition">
+                💬 WhatsApp Quote
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 5. 4 INTERACTIVE CALCULATORS (TABBED LEAD-GEN SUITE)                -->
+    <!-- =================================================================== -->
+    <section id="calculators" class="py-12 sm:py-16 bg-white border-b border-blue-100">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 space-y-7">
+        <div class="text-center max-w-3xl mx-auto space-y-2">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-gold-50 text-gold-600 border border-gold-400/50 text-xs font-extrabold uppercase tracking-wider" data-i18n="calcEyebrow">Smart Financial Tools</span>
+          <h2 class="text-2xl sm:text-4xl font-black text-navy-900" data-i18n="calcTitle">Interactive Insurance &amp; Savings Calculators</h2>
+          <p class="text-xs sm:text-sm text-slate-600" data-i18n="calcSub">Calculate your Human Life Value (HLV), Term Premium, Compounding Savings, and Retirement/Child Goals instantly.</p>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 max-w-4xl mx-auto">
+          <button type="button" data-calc-tab="hlv" class="calc-tab-btn px-4 py-3 rounded-2xl font-extrabold text-xs sm:text-sm cursor-pointer transition border bg-navy-900 text-white border-navy-900 shadow-md" data-i18n="tabHlv">🛡️ HLV Calculator</button>
+          <button type="button" data-calc-tab="term" class="calc-tab-btn px-4 py-3 rounded-2xl font-extrabold text-xs sm:text-sm cursor-pointer transition border bg-navy-50 text-navy-900 border-blue-200 hover:bg-blue-100" data-i18n="tabTerm">📋 Term Insurance</button>
+          <button type="button" data-calc-tab="savings" class="calc-tab-btn px-4 py-3 rounded-2xl font-extrabold text-xs sm:text-sm cursor-pointer transition border bg-navy-50 text-navy-900 border-blue-200 hover:bg-blue-100" data-i18n="tabSavings">💰 Savings &amp; Compounding</button>
+          <button type="button" data-calc-tab="goal" class="calc-tab-btn px-4 py-3 rounded-2xl font-extrabold text-xs sm:text-sm cursor-pointer transition border bg-navy-50 text-navy-900 border-blue-200 hover:bg-blue-100" data-i18n="tabGoal">🎓 Retirement &amp; Child Goal</button>
+        </div>
+
+        <div class="max-w-4xl mx-auto bg-white rounded-3xl shadow-exec border border-blue-100 overflow-hidden">
+          <div class="grid grid-cols-1 md:grid-cols-12">
+            <!-- Left Inputs Panel -->
+            <div class="md:col-span-7 p-6 sm:p-8 space-y-5">
+              <!-- TAB 1: HLV -->
+              <div id="calcPanel-hlv" class="calc-panel space-y-4">
+                <h3 class="text-lg font-black text-navy-900" data-i18n="hlvHeading">Human Life Value (HLV) Calculator</h3>
+                <p class="text-xs text-slate-600" data-i18n="hlvDesc">Estimate your recommended Life Cover using official Tata AIA age-based income multiples (35x down to 5x).</p>
+                <div>
+                  <label for="hlvAge" class="flex justify-between text-xs sm:text-sm font-bold text-navy-900 mb-1.5">
+                    <span data-i18n="lblAge">Age *</span>
+                    <span id="hlvAgeVal" class="text-navy-700 font-black">32</span>
+                  </label>
+                  <input type="range" id="hlvAge" min="18" max="65" value="32" class="w-full accent-navy-700 cursor-pointer">
+                </div>
+                <div>
+                  <label for="hlvIncome" class="block text-xs sm:text-sm font-bold text-navy-900 mb-1.5" data-i18n="lblAnnualIncome">Annual Income (₹)</label>
+                  <input type="number" id="hlvIncome" min="100000" step="50000" value="1000000" class="w-full rounded-xl border border-slate-300 bg-navy-50/50 focus:bg-white focus:border-navy-800 px-4 py-2.5 text-sm font-bold outline-none">
+                </div>
+              </div>
+
+              <!-- TAB 2: TERM -->
+              <div id="calcPanel-term" class="calc-panel hidden space-y-4">
+                <h3 class="text-lg font-black text-navy-900" data-i18n="termHeading">Term Insurance Premium Estimator</h3>
+                <p class="text-xs text-slate-600" data-i18n="termDesc">Get an indicative monthly &amp; annual term insurance premium based on your age and coverage amount.</p>
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label for="termAge" class="block text-xs sm:text-sm font-bold text-navy-900 mb-1" data-i18n="lblAge">Age *</label>
+                    <input type="number" id="termAge" min="18" max="60" value="30" class="w-full rounded-xl border border-slate-300 bg-navy-50/50 px-3.5 py-2.5 text-sm font-bold outline-none">
+                  </div>
+                  <div>
+                    <label for="termSmoker" class="block text-xs sm:text-sm font-bold text-navy-900 mb-1" data-i18n="lblSmoker">Smoking Habit</label>
+                    <select id="termSmoker" class="w-full rounded-xl border border-slate-300 bg-navy-50/50 px-3 py-2.5 text-sm font-bold outline-none">
+                      <option value="no" data-i18n="optNonSmoker">Non-Smoker</option>
+                      <option value="yes" data-i18n="optSmoker">Smoker</option>
+                    </select>
+                  </div>
+                </div>
+                <div>
+                  <label for="termCover" class="flex justify-between text-xs sm:text-sm font-bold text-navy-900 mb-1.5">
+                    <span data-i18n="lblCoverAmt">Life Cover Amount</span>
+                    <span id="termCoverVal" class="text-crimson-500 font-black">₹1 Cr</span>
+                  </label>
+                  <input type="range" id="termCover" min="50" max="500" step="25" value="100" class="w-full accent-crimson-500 cursor-pointer">
+                  <div class="flex justify-between text-[10px] text-slate-500 font-semibold mt-1">
+                    <span>₹50 L</span><span>₹2 Cr</span><span>₹5 Cr</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- TAB 3: SAVINGS -->
+              <div id="calcPanel-savings" class="calc-panel hidden space-y-4">
+                <h3 class="text-lg font-black text-navy-900" data-i18n="savHeading">Savings &amp; Compound Interest Calculator</h3>
+                <p class="text-xs text-slate-600" data-i18n="savDesc">See how disciplined monthly savings grow into a large wealth corpus over time.</p>
+                <div>
+                  <label for="savMonthly" class="block text-xs sm:text-sm font-bold text-navy-900 mb-1" data-i18n="lblMonthlySave">Monthly Savings (₹)</label>
+                  <input type="number" id="savMonthly" min="2000" step="1000" value="10000" class="w-full rounded-xl border border-slate-300 bg-navy-50/50 px-3.5 py-2.5 text-sm font-bold outline-none">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label for="savYears" class="block text-xs sm:text-sm font-bold text-navy-900 mb-1" data-i18n="lblYears">Investment Horizon (Years)</label>
+                    <input type="number" id="savYears" min="5" max="40" value="20" class="w-full rounded-xl border border-slate-300 bg-navy-50/50 px-3.5 py-2.5 text-sm font-bold outline-none">
+                  </div>
+                  <div>
+                    <label for="savRate" class="block text-xs sm:text-sm font-bold text-navy-900 mb-1" data-i18n="lblRate">Expected Return Rate (%)</label>
+                    <input type="number" id="savRate" min="4" max="15" step="0.5" value="8" class="w-full rounded-xl border border-slate-300 bg-navy-50/50 px-3.5 py-2.5 text-sm font-bold outline-none">
+                  </div>
+                </div>
+              </div>
+
+              <!-- TAB 4: RETIREMENT & CHILD GOAL -->
+              <div id="calcPanel-goal" class="calc-panel hidden space-y-4">
+                <h3 class="text-lg font-black text-navy-900" data-i18n="goalHeading">Retirement &amp; Child Goal Calculator</h3>
+                <p class="text-xs text-slate-600" data-i18n="goalDesc">Find out the exact monthly SIP/savings required to achieve your retirement or child milestones.</p>
+                <div>
+                  <label for="goalType" class="block text-xs sm:text-sm font-bold text-navy-900 mb-1" data-i18n="lblGoalType">Goal Type</label>
+                  <select id="goalType" class="w-full rounded-xl border border-slate-300 bg-navy-50/50 px-3.5 py-2.5 text-sm font-bold outline-none">
+                    <option value="Retirement" data-i18n="optRetire">Retirement Pension</option>
+                    <option value="Child Education" data-i18n="optEdu">Child Education</option>
+                    <option value="Child Marriage" data-i18n="optMar">Child Marriage</option>
+                  </select>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label for="goalYears" class="block text-xs sm:text-sm font-bold text-navy-900 mb-1" data-i18n="lblGoalYears">Years to Goal</label>
+                    <input type="number" id="goalYears" min="3" max="35" value="15" class="w-full rounded-xl border border-slate-300 bg-navy-50/50 px-3.5 py-2.5 text-sm font-bold outline-none">
+                  </div>
+                  <div>
+                    <label for="goalTarget" class="block text-xs sm:text-sm font-bold text-navy-900 mb-1" data-i18n="lblTargetCorpus">Target Corpus (₹)</label>
+                    <input type="number" id="goalTarget" min="500000" step="500000" value="5000000" class="w-full rounded-xl border border-slate-300 bg-navy-50/50 px-3.5 py-2.5 text-sm font-bold outline-none">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Result Panel -->
+            <div class="md:col-span-5 hero-navy-bg text-white p-6 sm:p-8 flex flex-col justify-between space-y-5">
+              <div class="space-y-4">
+                <span class="inline-block text-[10px] font-extrabold uppercase tracking-widest text-gold-300" data-i18n="resultEyebrow">Estimated Result</span>
+                <div id="calcResultContent" class="space-y-3">
+          <div>
+            <p class="text-xs text-sky-200">Recommended Life Cover (HLV)</p>
+            <p class="text-3xl sm:text-4xl font-black text-gold-300 mt-1">₹3 Cr</p>
+          </div>
+          <div class="rounded-2xl bg-white/10 border border-white/15 p-3.5 text-xs space-y-1">
+            <p>Tata AIA Income Multiple: <strong class="text-gold-300">30x</strong></p>
+            <p>Annual Income: <strong>₹10,00,000</strong></p>
+          </div>
+        </div>
+              </div>
+              <div class="space-y-2.5 pt-3 border-t border-white/15">
+                <a id="calcWaBtn" href="https://wa.me/916300009807?text=Hello%20Manda%20Mohan!%20My%20HLV%20Calculator%20Result%3A%0A%E2%80%A2%20Age%3A%2032%0A%E2%80%A2%20Annual%20Income%3A%20%E2%82%B910%2C00%2C000%0A%E2%80%A2%20Tata%20AIA%20Multiple%3A%2030x%0A%E2%80%A2%20Recommended%20Life%20Cover%3A%20%E2%82%B93%20Cr%0APlease%20share%20a%20customized%20quote." target="_blank" rel="noopener noreferrer" class="block w-full py-3.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm text-center shadow-lg transition" data-i18n="calcWaCta">💬 Get Customized Quote on WhatsApp</a>
+                <p class="text-[10px] text-sky-200 text-center" data-i18n="calcDisclaimer">*Indicative estimates only; subject to official Benefit Illustration &amp; underwriting.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 6. SERVICES, CLAIMS & LOCAL TRUST SECTION                           -->
+    <!-- =================================================================== -->
+    <section id="services" class="py-12 sm:py-16 bg-navy-50/60 border-b border-blue-100">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 space-y-10">
+        <div class="text-center max-w-2xl mx-auto space-y-1.5">
+          <span class="inline-block px-3 py-1 rounded-full bg-white text-navy-700 border border-blue-200 text-xs font-extrabold uppercase" data-i18n="srvEyebrow">Claims &amp; Service Support</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-navy-900" data-i18n="srvTitle">Dedicated Support Beyond Policy Purchase</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="bg-white rounded-3xl p-6 shadow-exec border border-blue-100 space-y-3">
+            <div class="w-12 h-12 rounded-2xl bg-navy-50 text-2xl flex items-center justify-center">📄</div>
+            <h3 class="text-base sm:text-lg font-extrabold text-navy-900" data-i18n="srv1Title">Policy Document Download Guide</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed" data-i18n="srv1Desc">Step-by-step help for downloading premium receipts, tax certificates, and e-policy bonds.</p>
+          </div>
+          <div class="bg-white rounded-3xl p-6 shadow-exec border border-blue-100 space-y-3">
+            <div class="w-12 h-12 rounded-2xl bg-gold-50 text-2xl flex items-center justify-center">✍️</div>
+            <h3 class="text-base sm:text-lg font-extrabold text-navy-900" data-i18n="srv2Title">Nominee &amp; KYC Update Assistance</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed" data-i18n="srv2Desc">Personal assistance for nominee updates, address/mobile changes, bank linking, and auto-debit.</p>
+          </div>
+          <div class="bg-white rounded-3xl p-6 shadow-exec border border-blue-100 space-y-3">
+            <div class="w-12 h-12 rounded-2xl bg-crimson-50 text-2xl flex items-center justify-center">🤝</div>
+            <h3 class="text-base sm:text-lg font-extrabold text-navy-900" data-i18n="srv3Title">Emergency 1-on-1 Claim Support</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed" data-i18n="srv3Desc">Standing by your family when it matters most — complete guidance from documentation to settlement.</p>
+          </div>
+        </div>
+
+        <!-- Local Trust Banner -->
+        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-exec border-2 border-gold-400/60">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-8 space-y-3">
+              <span class="inline-block px-3 py-1 rounded-full bg-gold-50 text-gold-600 font-extrabold text-xs uppercase" data-i18n="localEyebrow">Local Trust &amp; Specialized Advisory</span>
+              <h2 class="text-2xl sm:text-3xl font-black text-navy-900" data-i18n="localTitle">Personalized Advisory in Kothagudem, Khammam &amp; Telangana</h2>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed" data-i18n="localDesc">Manda Mohan (Tata AIA Senior Business Associate • Code: 10122367) provides transparent plan comparisons and lifelong servicing for IT professionals, salaried employees, business owners, and NRIs across Kothagudem, Khammam, and Telangana.</p>
+              <div class="flex flex-wrap gap-2 pt-1">
+                <span class="px-3 py-1 rounded-full bg-navy-50 text-navy-900 font-bold text-xs" data-i18n="aud1">💻 IT Professionals</span>
+                <span class="px-3 py-1 rounded-full bg-navy-50 text-navy-900 font-bold text-xs" data-i18n="aud2">🏢 Business Owners</span>
+                <span class="px-3 py-1 rounded-full bg-navy-50 text-navy-900 font-bold text-xs" data-i18n="aud3">👨‍👩‍👧‍👦 Salaried &amp; Families</span>
+                <span class="px-3 py-1 rounded-full bg-navy-50 text-navy-900 font-bold text-xs" data-i18n="aud4">✈️ NRIs (INR &amp; USD)</span>
+              </div>
+            </div>
+            <div class="lg:col-span-4 flex flex-col gap-3">
+              <a href="tel:+916300009807" class="w-full py-3.5 px-5 rounded-2xl hero-navy-bg text-white font-extrabold text-sm text-center shadow-lg transition hover:opacity-95" target="_blank" rel="noopener noreferrer">
+                📞 +91 63000 09807
+              </a>
+              <a href="https://wa.me/916300009807?text=Hello%20Manda%20Mohan%2C%20I%20would%20like%20to%20book%20a%20free%20consultation." target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm text-center shadow-lg transition" data-i18n="bookCallBtn">💬 Book a Free Call</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 7. BOTTOM SOCIAL MEDIA CTA ACTION BUTTONS SECTION                   -->
+    <!-- =================================================================== -->
+    <section id="connect" class="py-12 sm:py-16 bg-white">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 space-y-8">
+        <div class="text-center max-w-2xl mx-auto space-y-2">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-navy-50 text-navy-700 border border-blue-200 text-xs font-extrabold uppercase tracking-wider" data-i18n="socialEyebrow">Social Media &amp; Direct Connect</span>
+          <h2 class="text-2xl sm:text-4xl font-black text-navy-900" data-i18n="socialTitle">Connect With Me</h2>
+          <p class="text-xs sm:text-sm text-slate-600" data-i18n="socialSub">Follow for daily insurance tips, Telugu awareness reels, and instant WhatsApp support.</p>
+        </div>
+
+        <!-- 4 Prominent Animated Brand-Colored Social CTA Buttons -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+          <!-- LinkedIn -->
+          <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="social-cta bg-[#0A66C2] text-white rounded-2xl p-5 shadow-lg hover:shadow-[#0A66C2]/40 flex items-center gap-4">
+            <div class="social-icon w-12 h-12 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path></svg>
+            </div>
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-white/80">LinkedIn</p>
+              <p class="text-sm sm:text-base font-extrabold leading-tight" data-i18n="ctaLinkedin">Connect on LinkedIn</p>
+            </div>
+          </a>
+
+          <!-- Instagram -->
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="social-cta insta-grad text-white rounded-2xl p-5 shadow-lg hover:shadow-[#E1306C]/40 flex items-center gap-4">
+            <div class="social-icon w-12 h-12 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"></path></svg>
+            </div>
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-white/80">Instagram</p>
+              <p class="text-sm sm:text-base font-extrabold leading-tight" data-i18n="ctaInstagram">Follow on Instagram</p>
+            </div>
+          </a>
+
+          <!-- WhatsApp -->
+          <a href="https://wa.me/916300009807" target="_blank" rel="noopener noreferrer" class="social-cta bg-[#25D366] text-white rounded-2xl p-5 shadow-lg hover:shadow-[#25D366]/40 flex items-center gap-4">
+            <div class="social-icon w-12 h-12 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23-1.48 0-2.93-.39-4.19-1.15l-.3-.17-3.12.82.83-3.04-.2-.32a8.188 8.188 0 0 1-1.26-4.38c.01-4.54 3.7-8.24 8.25-8.24m-3.53 4.7c-.19 0-.49.07-.75.35-.26.28-.98.96-.98 2.34s1 2.71 1.14 2.9c.14.19 1.94 3.1 4.79 4.23 2.37.93 2.85.75 3.36.7.51-.05 1.66-.68 1.89-1.33.23-.65.23-1.21.16-1.33-.07-.12-.26-.19-.54-.33-.28-.14-1.66-.82-1.91-.91-.26-.09-.44-.14-.63.14-.19.28-.72.91-.89 1.1-.16.19-.33.21-.61.07-.28-.14-1.18-.44-2.25-1.39-.83-.74-1.39-1.66-1.56-1.94-.16-.28-.02-.43.12-.57.13-.13.28-.33.42-.49.14-.16.19-.28.28-.47.09-.19.05-.35-.02-.49-.07-.14-.63-1.52-.86-2.08-.23-.54-.46-.47-.63-.48h-.54z"></path></svg>
+            </div>
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-white/85">WhatsApp</p>
+              <p class="text-sm sm:text-base font-extrabold leading-tight" data-i18n="ctaWhatsapp">Chat on WhatsApp</p>
+            </div>
+          </a>
+
+          <!-- YouTube -->
+          <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" class="social-cta bg-[#FF0000] text-white rounded-2xl p-5 shadow-lg hover:shadow-[#FF0000]/40 flex items-center gap-4">
+            <div class="social-icon w-12 h-12 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path></svg>
+            </div>
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-white/85">YouTube</p>
+              <p class="text-sm sm:text-base font-extrabold leading-tight" data-i18n="ctaYoutube">Watch on YouTube</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 8. FOOTER WITH IRDAI COMPLIANCE DISCLAIMER & DOWNLOAD BUTTON          -->
+  <!-- ===================================================================== -->
+  <footer class="bg-navy-950 text-slate-300 border-t-4 border-gold-400 py-9 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
+        <div>
+          <p class="text-sm sm:text-base font-extrabold text-white">Manda Mohan (మందా మోహన్) — Tata AIA Senior Business Associate (Code: 10122367)</p>
+          <p class="text-xs text-gold-300 font-semibold mt-0.5">Kothagudem &amp; Khammam, Telangana • +91 63000 09807</p>
+        </div>
+        <button type="button" id="downloadHtmlBtn" class="self-start sm:self-auto px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-gold-400/50 text-gold-300 font-extrabold text-xs cursor-pointer transition">
+          ⬇️ Download index.html
+        </button>
+      </div>
+
+      <div class="space-y-2 text-[11px] text-slate-400 leading-relaxed">
+        <p><strong class="text-white">IRDAI Compliance Disclaimer (English):</strong> This is an independent website of an Authorized Insurance Advisor (Code: 10122367) and not the official website of Tata AIA Life Insurance Co. Ltd. Insurance is the subject matter of solicitation. Plan features, returns, and calculator results shown here are indicative and subject to Board Approved Underwriting Policy (BAUP), official Benefit Illustration, policy contract terms, and prevailing tax laws.</p>
+        <p><strong class="text-white">ముఖ్యమైన గమనిక (తెలుగు):</strong> ఇది అధీకృత ఇన్సూరెన్స్ అడ్వైజర్ (మందా మోహన్, అడ్వైజర్ కోడ్: 10122367) యొక్క స్వతంత్ర వ్యక్తిగత వెబ్‌సైట్ మరియు ఇది Tata AIA Life Insurance యొక్క అధికారిక వెబ్‌సైట్ కాదు. బీమా అనేది విక్రయ అభ్యర్థన (solicitation) అంశం. ఇక్కడ చూపిన క్యాలిక్యులేటర్ ఫలితాలు సూచనాత్మకమైనవి మరియు పాలసీ నిబంధనలకు లోబడి ఉంటాయి.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sticky Mobile Bottom Action Bar -->
+  <div class="h-16 md:hidden no-print"></div>
+  <div class="fixed bottom-0 inset-x-0 z-40 md:hidden bg-white/95 backdrop-blur-md border-t border-blue-100 p-2 grid grid-cols-3 gap-2 shadow-lg no-print" style="padding-bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px));">
+    <a href="tel:+916300009807" class="text-center py-2.5 rounded-xl crimson-grad text-white font-extrabold text-xs shadow-xs" data-i18n="mobCall" target="_blank" rel="noopener noreferrer">📞 Call</a>
+    <a href="https://wa.me/916300009807" target="_blank" rel="noopener noreferrer" class="text-center py-2.5 rounded-xl bg-[#25D366] text-white font-extrabold text-xs shadow-xs">💬 WhatsApp</a>
+    <a href="#home" class="text-center py-2.5 rounded-xl bg-navy-900 text-white font-extrabold text-xs shadow-xs" data-i18n="mobQuote">📋 Free Quote</a>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION JAVASCRIPT                                                -->
+  <!-- ===================================================================== -->
+  <script>
+    // -----------------------------------------------------------------------
+    // 1. STRICT BILINGUAL DICTIONARY (TELUGU / ENGLISH)
+    // -----------------------------------------------------------------------
+    const I18N = {
+      te: {
+        langBtn: 'English',
+        brandName: 'మందా మోహన్',
+        brandRole: 'సీనియర్ బిజినెస్ అసోసియేట్',
+        codeText: 'కోడ్',
+        navPlans: 'ప్లాన్స్',
+        navCalcs: 'క్యాలిక్యులేటర్స్',
+        navServices: 'సేవలు & క్లెయిమ్స్',
+        navContact: 'సంప్రదించండి',
+        shareBtn: 'షేర్',
+        shareSub: 'వెబ్‌సైట్ షేర్ చేయండి',
+        shareTitle: 'మందా మోహన్ అడ్వైజరీ పోర్టల్',
+        shareDesc: 'ఈ వెబ్‌సైట్ లింక్‌ను మీ కుటుంబం మరియు స్నేహితులతో షేర్ చేయండి:',
+        copyLink: 'కాపీ',
+        heroEyebrow: 'Tata AIA లైఫ్ ఇన్సూరెన్స్ • కొత్తగూడెం & ఖమ్మం',
+        heroHeadline: 'మీ కుటుంబ భవిష్యత్తుకు 100% గ్యారెంటీ భరోసా',
+        heroSub: 'కొత్తగూడెం, ఖమ్మం మరియు తెలంగాణలోని కుటుంబాలు, IT ఉద్యోగులు, వ్యాపారులు మరియు NRIల కోసం నమ్మకమైన జీవిత బీమా, గ్యారెంటీడ్ సేవింగ్స్, పెన్షన్ మరియు హెల్త్ ప్లానింగ్.',
+        badge1: 'క్లెయిమ్ సెటిల్మెంట్ రేషియో (FY 2025-26)',
+        badge2Title: '4 గంటల్లో',
+        badge2: 'ఎక్స్‌ప్రెస్ క్లెయిమ్ సెటిల్మెంట్',
+        badge3Title: '0% GST',
+        badge3: 'ట్యాక్స్ బెనిఫిట్స్ & వ్యక్తిగత లైఫ్ ప్లాన్‌లపై జీరో GST',
+        heroBtnPlans: 'ఫ్లాగ్‌షిప్ ప్లాన్స్ చూడండి →',
+        heroBtnCalcs: '📊 క్యాలిక్యులేటర్స్',
+        advisorBadge: 'సీనియర్ బిజినెస్ అసోసియేట్',
+        quoteFormTitle: 'ఉచిత కొటేషన్ పొందండి',
+        lblName: 'మీ పేరు *',
+        lblPhone: 'ఫోన్ నంబర్ *',
+        lblAge: 'వయసు *',
+        lblDesiredPlan: 'కావాల్సిన ప్లాన్',
+        quoteSubmitBtn: '💬 WhatsApp లో ఉచిత కొటేషన్ పొందండి',
+        flagEyebrow: '★ టాప్ ఫ్లాగ్‌షిప్ ప్లాన్స్',
+        flagTitle: 'అత్యధికంగా ఎంచుకునే 3 ప్రీమియం పాలసీలు',
+        flagSub: 'పూర్తి ఉదాహరణ మరియు రైడర్ల వివరాల కోసం ఏదైనా ప్లాన్ కార్డుపై "వివరాలు చూడండి" నొక్కండి.',
+        plansEyebrow: 'అన్ని ఇన్సూరెన్స్ కేటగిరీలు',
+        plansTitle: 'మీ అవసరానికి తగిన ప్లాన్‌ను ఎంచుకోండి',
+        plansSub: 'క్రింది 7 కేటగిరీ ట్యాబ్స్‌పై క్లిక్ చేసి ఆయా ప్లాన్ల ప్రత్యేకతలు చూడండి మరియు నేరుగా WhatsApp కొటేషన్ పొందండి.',
+        viewDetails: 'వివరాలు చూడండి',
+        getQuoteWa: 'WhatsApp కొటేషన్',
+        calcEyebrow: 'స్మార్ట్ ఫైనాన్షియల్ టూల్స్',
+        calcTitle: 'ఇంటరాక్టివ్ ఇన్సూరెన్స్ & సేవింగ్స్ క్యాలిక్యులేటర్స్',
+        calcSub: 'మీ లైఫ్ కవర్, టర్మ్ ప్రీమియం, నెలవారీ పొదుపు రాబడి మరియు రిటైర్మెంట్/పిల్లల లక్ష్యాలను స్వయంగా లెక్కించుకోండి.',
+        tabHlv: '🛡️ HLV క్యాలిక్యులేటర్',
+        tabTerm: '📋 టర్మ్ ఇన్సూరెన్స్',
+        tabSavings: '💰 సేవింగ్స్ & కాంపౌండింగ్',
+        tabGoal: '🎓 రిటైర్మెంట్ & చైల్డ్ గోల్',
+        hlvHeading: 'హ్యూమన్ లైఫ్ వాల్యూ (HLV) క్యాలిక్యులేటర్',
+        hlvDesc: 'వయసు ఆధారంగా Tata AIA అధికారిక ఆదాయ గుణకాల (35x నుండి 5x) ప్రకారం మీకు అవసరమైన లైఫ్ కవర్‌ను తెలుసుకోండి.',
+        lblAnnualIncome: 'వార్షిక ఆదాయం (₹)',
+        termHeading: 'టర్మ్ ఇన్సూరెన్స్ ప్రీమియం అంచనా',
+        termDesc: 'మీ వయసు మరియు కావాల్సిన కవరేజ్ ఆధారంగా సుమారు నెలవారీ & వార్షిక ప్రీమియం అంచనా చూడండి.',
+        lblSmoker: 'ధూమపానం',
+        optNonSmoker: 'నాన్-స్మోకర్',
+        optSmoker: 'స్మోకర్',
+        lblCoverAmt: 'లైఫ్ కవర్ మొత్తం',
+        savHeading: 'సేవింగ్స్ & కాంపౌండ్ ఇంటరెస్ట్ క్యాలిక్యులేటర్',
+        savDesc: 'ప్రతి నెలా క్రమంగా చేసే పొదుపు దీర్ఘకాలంలో ఎంత భారీ మొత్తంగా పెరుగుతుందో లెక్కించండి.',
+        lblMonthlySave: 'నెలవారీ పొదుపు (₹)',
+        lblYears: 'కాలపరిమితి (ఏళ్లు)',
+        lblRate: 'అంచనా రాబడి (%)',
+        goalHeading: 'రిటైర్మెంట్ & పిల్లల లక్ష్యాల క్యాలిక్యులేటర్',
+        goalDesc: 'మీ భవిష్యత్తు లక్ష్యాన్ని చేరుకోవడానికి నెలకు ఎంత పొదుపు చేయాలో తెలుసుకోండి.',
+        lblGoalType: 'లక్ష్యం రకం',
+        optRetire: 'రిటైర్మెంట్ పెన్షన్',
+        optEdu: 'పిల్లల ఉన్నత చదువు',
+        optMar: 'పిల్లల వివాహం',
+        lblGoalYears: 'లక్ష్యానికి ఉన్న ఏళ్లు',
+        lblTargetCorpus: 'లక్ష్య మొత్తం (₹)',
+        resultEyebrow: 'అంచనా ఫలితం',
+        calcWaCta: '💬 WhatsApp లో కస్టమైజ్డ్ కొటేషన్ పొందండి',
+        calcDisclaimer: '*అంచనా విలువలు మాత్రమే; అధికారిక బెనిఫిట్ ఇలస్ట్రేషన్‌కు లోబడి ఉంటాయి.',
+        srvEyebrow: 'క్లెయిమ్ & సర్వీస్ సపోర్ట్',
+        srvTitle: 'పాలసీ తర్వాత కూడా నిరంతర సహాయం',
+        srv1Title: 'పాలసీ డాక్యుమెంట్ డౌన్‌లోడ్ గైడ్',
+        srv1Desc: 'ప్రీమియం రసీదులు, ట్యాక్స్ సర్టిఫికెట్ మరియు పాలసీ బాండ్ డౌన్‌లోడ్ చేసుకోవడంలో పూర్తి సహాయం.',
+        srv2Title: 'నామినీ & KYC అప్‌డేట్ సహాయం',
+        srv2Desc: 'నామినీ మార్పు, అడ్రస్/ఫోన్ అప్‌డేట్, బ్యాంక్ వివరాలు మరియు ఆటో-డెబిట్ సెటప్ కోసం వ్యక్తిగత సేవ.',
+        srv3Title: 'అత్యవసర 1-ఆన్-1 క్లెయిమ్ సపోర్ట్',
+        srv3Desc: 'కష్ట సమయంలో కుటుంబానికి అండగా ఉండి, క్లెయిమ్ డాక్యుమెంటేషన్ నుండి సెటిల్మెంట్ వరకు పూర్తి బాధ్యత.',
+        localEyebrow: 'లోకల్ ట్రస్ట్ & వ్యక్తిగత సేవ',
+        localTitle: 'కొత్తగూడెం, ఖమ్మం & తెలంగాణలో ప్రత్యేక అడ్వైజరీ సేవలు',
+        localDesc: 'మందా మోహన్ (Tata AIA సీనియర్ బిజినెస్ అసోసియేట్ • కోడ్: 10122367) — కొత్తగూడెం, ఖమ్మం మరియు తెలంగాణ వ్యాప్తంగా ఉన్న IT ఉద్యోగులు, ప్రభుత్వ/ప్రైవేట్ ఉద్యోగులు, వ్యాపారులు మరియు NRI కుటుంబాలకు పారదర్శకమైన ప్లాన్ ఎంపిక మరియు జీవితకాల సర్వీసింగ్ అందిస్తున్నారు.',
+        aud1: '💻 IT ఉద్యోగులు',
+        aud2: '🏢 వ్యాపారులు',
+        aud3: '👨‍👩‍👧‍👦 ఉద్యోగులు & కుటుంబాలు',
+        aud4: '✈️ NRI (INR & USD)',
+        bookCallBtn: '💬 ఉచిత కాల్ బుక్ చేయండి',
+        socialEyebrow: 'సోషల్ మీడియా & డైరెక్ట్ కనెక్ట్',
+        socialTitle: 'నన్ను ఫాలో అవ్వండి & సంప్రదించండి',
+        socialSub: 'రోజువారీ ఇన్సూరెన్స్ అప్‌డేట్స్, తెలుగు అవేర్‌నెస్ వీడియోలు మరియు తక్షణ సహాయం కోసం క్రింది బటన్లపై క్లిక్ చేయండి.',
+        ctaLinkedin: 'LinkedIn లో కనెక్ట్ అవ్వండి',
+        ctaInstagram: 'Instagram లో ఫాలో అవ్వండి',
+        ctaWhatsapp: 'WhatsApp లో చాట్ చేయండి',
+        ctaYoutube: 'YouTube లో చూడండి',
+        mobCall: '📞 కాల్',
+        mobQuote: '📋 ఫ్రీ కొటేషన్',
+        toastLang: 'తెలుగు భాషకు మార్చబడింది',
+        toastCopy: 'వెబ్‌సైట్ లింక్ కాపీ చేయబడింది!',
+        toastDownload: 'index.html డౌన్‌లోడ్ ప్రారంభమైంది!'
+      },
+      en: {
+        langBtn: 'తెలుగు',
+        brandName: 'Manda Mohan',
+        brandRole: 'Senior Business Associate',
+        codeText: 'Code',
+        navPlans: 'Plans',
+        navCalcs: 'Calculators',
+        navServices: 'Services & Claims',
+        navContact: 'Contact',
+        shareBtn: 'Share',
+        shareSub: 'Share Website',
+        shareTitle: "Manda Mohan's Advisory Portal",
+        shareDesc: 'Share this advisory website link with your family, friends, or colleagues:',
+        copyLink: 'Copy',
+        heroEyebrow: 'Tata AIA Life Insurance • Kothagudem & Khammam',
+        heroHeadline: "100% Guaranteed Protection for Your Family's Future",
+        heroSub: 'Trusted Life Insurance, Guaranteed Savings, Retirement Pension, and Health Planning for families, IT professionals, business owners, and NRIs across Kothagudem, Khammam & Telangana.',
+        badge1: 'Claim Settlement Ratio (FY 2025-26)',
+        badge2Title: '4-Hour',
+        badge2: 'Express Claim Settlement',
+        badge3Title: '0% GST',
+        badge3: 'Tax Benefits & Zero GST on Individual Life Plans',
+        heroBtnPlans: 'Explore Flagship Plans →',
+        heroBtnCalcs: '📊 Calculators',
+        advisorBadge: 'Senior Business Associate',
+        quoteFormTitle: 'Get a Free Instant Quote',
+        lblName: 'Full Name *',
+        lblPhone: 'Phone Number *',
+        lblAge: 'Age *',
+        lblDesiredPlan: 'Desired Plan',
+        quoteSubmitBtn: '💬 Get Free Quote on WhatsApp',
+        flagEyebrow: '★ Top Flagship Plans',
+        flagTitle: '3 Signature Protection & Wealth Solutions',
+        flagSub: 'Click "View Details" on any flagship card to inspect sample illustrations and rider benefits.',
+        plansEyebrow: 'All Insurance Categories',
+        plansTitle: 'Choose the Right Plan for Your Goals',
+        plansSub: 'Browse all 7 categories below to compare key highlights, inspect details, and request a WhatsApp quote.',
+        viewDetails: 'View Details',
+        getQuoteWa: 'WhatsApp Quote',
+        calcEyebrow: 'Smart Financial Tools',
+        calcTitle: 'Interactive Insurance & Savings Calculators',
+        calcSub: 'Calculate your Human Life Value (HLV), Term Premium, Compounding Savings, and Retirement/Child Goals instantly.',
+        tabHlv: '🛡️ HLV Calculator',
+        tabTerm: '📋 Term Insurance',
+        tabSavings: '💰 Savings & Compounding',
+        tabGoal: '🎓 Retirement & Child Goal',
+        hlvHeading: 'Human Life Value (HLV) Calculator',
+        hlvDesc: 'Estimate your recommended Life Cover using official Tata AIA age-based income multiples (35x down to 5x).',
+        lblAnnualIncome: 'Annual Income (₹)',
+        termHeading: 'Term Insurance Premium Estimator',
+        termDesc: 'Get an indicative monthly & annual term insurance premium based on your age and coverage amount.',
+        lblSmoker: 'Smoking Habit',
+        optNonSmoker: 'Non-Smoker',
+        optSmoker: 'Smoker',
+        lblCoverAmt: 'Life Cover Amount',
+        savHeading: 'Savings & Compound Interest Calculator',
+        savDesc: 'See how disciplined monthly savings grow into a large wealth corpus over time.',
+        lblMonthlySave: 'Monthly Savings (₹)',
+        lblYears: 'Investment Horizon (Years)',
+        lblRate: 'Expected Return Rate (%)',
+        goalHeading: 'Retirement & Child Goal Calculator',
+        goalDesc: 'Find out the exact monthly SIP/savings required to achieve your retirement or child milestones.',
+        lblGoalType: 'Goal Type',
+        optRetire: 'Retirement Pension',
+        optEdu: 'Child Education',
+        optMar: 'Child Marriage',
+        lblGoalYears: 'Years to Goal',
+        lblTargetCorpus: 'Target Corpus (₹)',
+        resultEyebrow: 'Estimated Result',
+        calcWaCta: '💬 Get Customized Quote on WhatsApp',
+        calcDisclaimer: '*Indicative estimates only; subject to official Benefit Illustration & underwriting.',
+        srvEyebrow: 'Claims & Service Support',
+        srvTitle: 'Dedicated Support Beyond Policy Purchase',
+        srv1Title: 'Policy Document Download Guide',
+        srv1Desc: 'Step-by-step help for downloading premium receipts, tax certificates, and e-policy bonds.',
+        srv2Title: 'Nominee & KYC Update Assistance',
+        srv2Desc: 'Personal assistance for nominee updates, address/mobile changes, bank linking, and auto-debit.',
+        srv3Title: 'Emergency 1-on-1 Claim Support',
+        srv3Desc: 'Standing by your family when it matters most — complete guidance from documentation to settlement.',
+        localEyebrow: 'Local Trust & Specialized Advisory',
+        localTitle: 'Personalized Advisory in Kothagudem, Khammam & Telangana',
+        localDesc: 'Manda Mohan (Tata AIA Senior Business Associate • Code: 10122367) provides transparent plan comparisons and lifelong servicing for IT professionals, salaried employees, business owners, and NRIs across Kothagudem, Khammam, and Telangana.',
+        aud1: '💻 IT Professionals',
+        aud2: '🏢 Business Owners',
+        aud3: '👨‍👩‍👧‍👦 Salaried & Families',
+        aud4: '✈️ NRIs (INR & USD)',
+        bookCallBtn: '💬 Book a Free Call',
+        socialEyebrow: 'Social Media & Direct Connect',
+        socialTitle: 'Connect With Me',
+        socialSub: 'Follow for daily insurance tips, Telugu awareness reels, and instant WhatsApp support.',
+        ctaLinkedin: 'Connect on LinkedIn',
+        ctaInstagram: 'Follow on Instagram',
+        ctaWhatsapp: 'Chat on WhatsApp',
+        ctaYoutube: 'Watch on YouTube',
+        mobCall: '📞 Call',
+        mobQuote: '📋 Free Quote',
+        toastLang: 'Switched to English',
+        toastCopy: 'Website link copied to clipboard!',
+        toastDownload: 'Downloading index.html...'
+      }
+    };
+
+    // -----------------------------------------------------------------------
+    // 2. 3 ANIMATED FLAGSHIP PLANS DATA
+    // -----------------------------------------------------------------------
+    const FLAGSHIP_PLANS = [
+      {
+        name: 'Fortune Guarantee Supreme (30x)',
+        uin: 'UIN: 110N163V14',
+        badge: { te: '30x హై లైఫ్ కవర్', en: '30x High Life Cover' },
+        metric: '₹2.56 Cr',
+        metricSub: { te: 'గ్యారెంటీ మెచ్యూరిటీ (7.06% IRR)', en: 'Guaranteed Maturity (7.06% IRR)' },
+        summary: {
+          te: 'మొదటి రోజు నుండే 30 రెట్లు లైఫ్ కవర్ + ₹1L × 12 ఏళ్లు కడితే 50వ ఏట ₹2.56 కోట్లు గ్యారెంటీడ్. BPR ప్రీమియం మాఫీ రైడర్ అందుబాటులో ఉంది.',
+          en: '30x Annual Premium Life Cover from Day 1 + ₹2.56 Cr Guaranteed Maturity on ₹1L × 12 yrs (7.06% IRR). Enhance with BPR WOP Rider.'
+        },
+        details: {
+          te: 'ఉదాహరణ (వయసు 30): ఏడాదికి ₹1 లక్ష × 12 ఏళ్లు (మొత్తం ₹12 లక్షలు) → మొదటి రోజు నుండే ₹30 లక్షల లైఫ్ కవర్ → 50వ ఏట ₹2.56 కోట్లు గ్యారెంటీడ్ లంప్ సమ్ + ట్యాక్స్ బెనిఫిట్స్ & జీరో GST.',
+          en: 'Sample Illustration (Age 30): Pay ₹1 Lakh/yr for 12 years (Total ₹12 Lakhs) → Day-1 Life Cover of ₹30 Lakhs → Guaranteed Maturity of ₹2.56 Cr at Year 50 (21.4x return, 7.06% IRR).'
+        }
+      },
+      {
+        name: 'Tata AIA Pro-Fit Policy',
+        uin: 'Protection + Wealth',
+        badge: { te: 'రక్షణ + అధిక రాబడి', en: 'Protection Today, Wealth Tomorrow' },
+        metric: '₹2 Cr*',
+        metricSub: { te: 'దీర్ఘకాలిక సంపద వృద్ధి', en: 'Long-Term Wealth Growth' },
+        summary: {
+          te: 'సాధారణ & ప్రమాదవశాత్తు మరణ కవర్, శాశ్వత అంగవైకల్య రక్షణతో పాటు దీర్ఘకాలంలో భారీ ఆదాయ వృద్ధిని అందించే స్మార్ట్ పాలసీ.',
+          en: 'Combines Normal & Accidental Death Cover, permanent disability protection, and strong long-term wealth compounding.'
+        },
+        details: {
+          te: 'మొదటి రోజు నుండే రిస్క్ కవర్ + ప్రమాదవశాత్తు మరణం లేదా అంగవైకల్యానికి అధిక రక్షణ + క్రమమైన ప్రీమియంతో దీర్ఘకాలంలో ₹2 కోట్ల వరకు సంపద సృష్టి అవకాశం.',
+          en: 'Day-1 risk coverage with enhanced accidental death and disability benefits, paired with disciplined long-term wealth accumulation.'
+        }
+      },
+      {
+        name: 'Param Raksha Life Pro+',
+        uin: 'Term + Wealth Combo',
+        badge: { te: 'టర్మ్ + వెల్త్ కాంబో', en: 'High Cover + Market Wealth' },
+        metric: '29 Funds',
+        metricSub: { te: 'హై లైఫ్ కవర్ + ULIP గ్రోత్', en: 'High Life Cover + ULIP Growth' },
+        summary: {
+          te: 'కుటుంబానికి భారీ లైఫ్ కవర్‌తో పాటు మార్కెట్ లింక్డ్ ఫండ్స్ ద్వారా సంపద వృద్ధి మరియు ఛార్జీల వాపసు (ROMC) ప్రయోజనాలు.',
+          en: 'High life protection combined with market-linked wealth creation, Return of Mortality Charges (ROMC), and flexible withdrawals.'
+        },
+        details: {
+          te: 'IT ఉద్యోగులు మరియు వ్యాపారుల కోసం ఒకే ప్లాన్‌లో భారీ రక్షణ + దీర్ఘకాలిక సంపద సృష్టి + 5 ఏళ్ల తర్వాత ఫ్లెక్సిబుల్ విత్‌డ్రాయల్స్.',
+          en: 'Tailored for IT professionals and business owners seeking high life cover plus long-term market-linked wealth creation.'
+        }
+      }
+    ];
+
+    // -----------------------------------------------------------------------
+    // 3. 7-CATEGORY PLANS CATALOG
+    // -----------------------------------------------------------------------
+    const PLAN_CATEGORIES = [
+      {
+        id: 'term',
+        icon: '🛡️',
+        label: { te: 'టర్మ్ ఇన్సూరెన్స్', en: 'Term Insurance' },
+        highlight: { te: '100 ఏళ్ల వరకు లైఫ్ కవర్', en: 'Life cover up to age 100' },
+        plans: [
+          {
+            name: 'Sampoorna Raksha Promise',
+            uin: 'UIN: 110N176V07',
+            tag: { te: 'ప్యూర్ టర్మ్ & ROP', en: 'Pure Term & ROP' },
+            summary: { te: '100 ఏళ్ల వరకు రక్షణ, 50% టెర్మినల్ ఇల్‌నెస్ ముందస్తు చెల్లింపు, ₹3L తక్షణ క్లెయిమ్ పేఅవుట్ మరియు మహిళలకు 15% తక్కువ ప్రీమియం.', en: 'Cover up to age 100, 50% Terminal Illness advance payout, ₹3L instant claim payout, and 15% lower premiums for women.' },
+            details: { te: '4 ఆప్షన్లు (Life Promise, Life Promise Plus ROP, Joint Life). 12 నెలల FlexiPay సదుపాయం మరియు 0% GST.', en: '4 options (Life Promise, Life Promise Plus ROP, Joint Life). Includes 12-month FlexiPay and 0% GST.' }
+          },
+          {
+            name: 'Maha Raksha Supreme Select',
+            uin: 'UIN: 110N171V16',
+            tag: { te: 'ప్రీమియం బ్రేక్ ఫీచర్', en: 'Premium Break Feature' },
+            summary: { te: '1–3 ఏళ్ల ప్రీమియం బ్రేక్ ఆప్షన్, ఎడ్యుకేషన్ సెక్యూర్, చైల్డ్ ఎడ్యుకేషన్ ప్రొటెక్ట్ మరియు +5% సూపర్ రిటైర్మెంట్ యాన్యుటీ బూస్ట్.', en: '1–3 year Premium Break option, Education Secure, Child Education Protect, and +5% Super Retirement annuity boost.' },
+            details: { te: 'అధిక ఆదాయం ఉన్న ఉద్యోగులు మరియు వ్యాపారుల కోసం 100 ఏళ్ల వరకు అనుకూలీకరించదగిన ప్యూర్ టర్మ్ రక్షణ.', en: 'Customizable pure term protection up to age 100 designed for salaried professionals and business owners.' }
+          }
+        ]
+      },
+      {
+        id: 'term-wealth',
+        icon: '🚀',
+        label: { te: 'టర్మ్ + వెల్త్', en: 'Term + Wealth' },
+        highlight: { te: 'హై లైఫ్ కవర్ + వెల్త్ గ్రోత్', en: 'High Life Cover + Wealth Growth' },
+        plans: [
+          {
+            name: 'Param Raksha Life Pro+',
+            uin: 'Combo Solution',
+            tag: { te: 'ప్రొటెక్షన్ + వెల్త్', en: 'Protection + Wealth' },
+            summary: { te: 'భారీ లైఫ్ కవర్‌తో పాటు మార్కెట్ లింక్డ్ ఫండ్స్ ద్వారా దీర్ఘకాలిక సంపద సృష్టి మరియు ఆరోగ్య రక్షణ.', en: 'High life cover combined with long-term market-linked wealth creation and health protection.' },
+            details: { te: 'ఒకే ప్లాన్‌లో కుటుంబ భద్రత, ఛార్జీల వాపసు (ROMC) మరియు 5 ఏళ్ల తర్వాత ఫ్లెక్సిబుల్ విత్‌డ్రాయల్స్.', en: 'Combines family protection, Return of Mortality Charges (ROMC), and flexible withdrawals after 5 years.' }
+          },
+          {
+            name: 'Param Raksha Life Maxima+',
+            uin: 'Combo Solution',
+            tag: { te: 'మాక్సిమం వెల్త్ + కవర్', en: 'Max Wealth + Cover' },
+            summary: { te: 'అధిక రిటర్న్ సామర్థ్యం గల ULIP ఫండ్స్ + సమగ్ర టర్మ్ & క్రిటికల్ ఇల్‌నెస్ రక్షణ.', en: 'High-growth ULIP fund choices paired with comprehensive term and critical illness protection.' },
+            details: { te: 'IT ఉద్యోగులు మరియు వ్యాపారులు ఒకేసారి టర్మ్ మరియు వెల్త్ లక్ష్యాలను సాధించడానికి ఉత్తమ ఎంపిక.', en: 'Ideal for IT professionals and entrepreneurs aiming to achieve protection and wealth goals together.' }
+          }
+        ]
+      },
+      {
+        id: 'savings',
+        icon: '💰',
+        label: { te: 'సేవింగ్స్ (గ్యారెంటీడ్)', en: 'Savings (Guaranteed)' },
+        highlight: { te: '100% గ్యారెంటీ & ట్యాక్స్-ఫ్రీ ఇన్‌కమ్', en: '100% Guaranteed & Tax-Free Income' },
+        plans: [
+          {
+            name: 'Fortune Guarantee Supreme (30x)',
+            uin: 'UIN: 110N163V14',
+            tag: { te: '30x హై లైఫ్ కవర్', en: '30x High Life Cover' },
+            summary: { te: 'మొదటి రోజు నుండే వార్షిక ప్రీమియం కంటే 30 రెట్లు లైఫ్ కవర్ + 100% గ్యారెంటీడ్ మెచ్యూరిటీ (7.06% IRR).', en: '30x Annual Premium Life Cover from Day 1 + 100% Guaranteed Maturity (7.06% IRR).' },
+            details: { te: 'ప్రీమియం మాఫీ (BPR), టెర్మినల్ ఇల్‌నెస్, యాక్సిడెంటల్ డెత్ & డిజబిలిటీ రైడర్లతో పూర్తి రక్షణ.', en: 'Enhance with Benefit Protection Rider (WOP), Terminal Illness, Accidental Death & Disability riders.' }
+          },
+          {
+            name: 'Fortune Guarantee Plus',
+            uin: 'UIN: 110N158V14',
+            tag: { te: '45 ఏళ్ల గ్యారెంటీ ఇన్‌కమ్', en: 'Up to 45 Yrs Income' },
+            summary: { te: '20 నుండి 45 ఏళ్ల పాటు గ్యారెంటీడ్ రెగ్యులర్ ఇన్‌కమ్ + చివరలో Return of Premium మరియు 40 క్రిటికల్ ఇల్‌నెస్ కవర్.', en: 'Guaranteed regular income for 20–45 years + Return of Premium at end and optional 40 Critical Illness cover.' },
+            details: { te: 'మార్కెట్ రిస్క్ లేకుండా స్థిరమైన సెకండరీ ఇన్‌కమ్ కోరుకునే కుటుంబాలకు అత్యుత్తమం.', en: 'Best suited for families seeking zero-market-risk guaranteed secondary income.' }
+          },
+          {
+            name: 'Shubh Flexi Income',
+            uin: 'UIN: 110N207V02',
+            tag: { te: 'ఎర్లీ / డిఫర్డ్ ఇన్‌కమ్', en: 'Early / Deferred Income' },
+            summary: { te: 'ఎండోమెంట్, ఎర్లీ ఇన్‌కమ్ & డిఫర్డ్ ఇన్‌కమ్ ఆప్షన్లతో పాటు కవర్ కంటిన్యూయెన్స్ మరియు సబ్-వాలెట్ సదుపాయం.', en: 'Endowment, Early Income & Deferred Income options with Cover Continuance and Sub-Wallet flexibility.' },
+            details: { te: 'కనిష్ట ప్రీమియం ₹12,000/ఏడాది నుండి ప్రారంభం; 100 ఏళ్ల వరకు పాలసీ కవర్.', en: 'Starts from ₹12,000/year minimum premium with coverage options up to age 100.' }
+          }
+        ]
+      },
+      {
+        id: 'ulip',
+        icon: '📈',
+        label: { te: 'వెల్త్ (ULIP)', en: 'Wealth (ULIP)' },
+        highlight: { te: 'మార్కెట్ లింక్డ్ రిటర్న్స్ + లైఫ్ కవర్', en: 'Market-Linked Returns + Life Cover' },
+        plans: [
+          {
+            name: 'Tata AIA Shubh SIP',
+            uin: 'Unit Linked Plan',
+            tag: { te: 'స్మార్ట్ మంత్లీ SIP', en: 'Smart Monthly SIP' },
+            summary: { te: 'క్రమమైన నెలవారీ SIP ద్వారా మార్కెట్ లింక్డ్ వెల్త్ క్రియేషన్ + కుటుంబానికి లైఫ్ కవర్.', en: 'Disciplined monthly SIP for market-linked wealth creation paired with family life cover.' },
+            details: { te: '5 ఏళ్ల లాక్-ఇన్ తర్వాత ఫ్లెక్సిబుల్ విత్‌డ్రాయల్స్ మరియు ఫండ్ స్విచింగ్ సదుపాయం.', en: 'Flexible partial withdrawals and free fund switching after the 5-year lock-in period.' }
+          },
+          {
+            name: 'Tata AIA Smart SIP',
+            uin: 'Unit Linked Plan',
+            tag: { te: 'డైవర్సిఫైడ్ ఫండ్స్', en: 'Diversified Funds' },
+            summary: { te: 'టాప్ పెర్ఫార్మింగ్ ఈక్విటీ & డెట్ ఫండ్స్‌లో పెట్టుబడితో పాటు ట్యాక్స్ ప్రయోజనాలు.', en: 'Invest across top-performing equity and debt funds with life cover and tax efficiency.' },
+            details: { te: 'దీర్ఘకాలిక సంపద వృద్ధిని కోరుకునే యువ ఉద్యోగులు మరియు ఇన్వెస్టర్లకు అనువైనది.', en: 'Designed for young professionals and long-term investors aiming for higher compounding.' }
+          },
+          {
+            name: 'Tata AIA Premier SIP',
+            uin: 'Unit Linked Plan',
+            tag: { te: 'ప్రీమియం వెల్త్ ULIP', en: 'Premier Wealth ULIP' },
+            summary: { te: 'అధిక పెట్టుబడిదారుల కోసం ప్రత్యేక ఫండ్ స్ట్రాటజీలు, ఛార్జీల వాపసు మరియు హై లైఫ్ కవర్.', en: 'Tailored fund strategies, charge returns, and high life cover for premier wealth builders.' },
+            details: { te: 'ఆటోమేటిక్ పోర్ట్‌ఫోలియో రీబాలెన్సింగ్ మరియు సిస్టమాటిక్ విత్‌డ్రాయల్ ప్లాన్ (SWP) సదుపాయం.', en: 'Includes automated portfolio rebalancing and Systematic Withdrawal Plan (SWP) options.' }
+          }
+        ]
+      },
+      {
+        id: 'retirement-child',
+        icon: '🎓',
+        label: { te: 'రిటైర్మెంట్ & చైల్డ్', en: 'Retirement & Child' },
+        highlight: { te: 'లైఫ్ లాంగ్ పెన్షన్ & పిల్లల భవిష్యత్తు', en: "Lifelong Pension & Child's Future" },
+        plans: [
+          {
+            name: 'Smart Pension Secure',
+            uin: 'Retirement Solution',
+            tag: { te: 'రిటైర్మెంట్ కార్పస్', en: 'Retirement Corpus' },
+            summary: { te: 'రిటైర్మెంట్ తర్వాత ఆర్థిక స్వాతంత్ర్యం కోసం క్రమంగా భారీ పెన్షన్ ఫండ్ నిర్మించుకోండి.', en: 'Build a substantial retirement corpus systematically for complete financial independence.' },
+            details: { te: 'మీ రిటైర్మెంట్ వయసు ప్రకారం ఫ్లెక్సిబుల్ పేఅవుట్ మరియు జాయింట్ లైఫ్ పెన్షన్ ఆప్షన్లు.', en: 'Flexible vesting age and joint-life annuity options to secure your spouse as well.' }
+          },
+          {
+            name: 'Fortune Guarantee Pension',
+            uin: 'UIN: 110N161V11',
+            tag: { te: 'జీవితాంతం గ్యారెంటీ పెన్షన్', en: 'Lifelong Guaranteed Pension' },
+            summary: { te: 'ఇమ్మీడియట్ లేదా డిఫర్డ్ యాన్యుటీ ద్వారా జీవితాంతం గ్యారెంటీడ్ పెన్షన్ + Return of Purchase Price.', en: 'Guaranteed lifelong pension via Immediate or Deferred Annuity with Return of Purchase Price.' },
+            details: { te: '30 నుండి 85 ఏళ్ల వయసు వరకు సింగిల్ లేదా జాయింట్ లైఫ్ ఆప్షన్ అందుబాటులో ఉంది.', en: 'Available for ages 30–85 under Single Life or Joint Life annuity options.' }
+          },
+          {
+            name: 'Tata AIA Secure Child',
+            uin: 'Child Education Plan',
+            tag: { te: 'పిల్లల చదువు & వివాహం', en: 'Child Education & Marriage' },
+            summary: { te: 'తల్లిదండ్రులకు ఏదైనా జరిగినా ప్రీమియం మాఫీ అయి, పిల్లల చదువుకు గ్యారెంటీడ్ మొత్తం అందుతుంది.', en: 'Even in an unfortunate event, future premiums are waived and your child still receives the guaranteed fund.' },
+            details: { te: '18, 21 మరియు 25 ఏళ్ల మైలురాళ్ల వద్ద డబ్బు అందేలా ప్లాన్ చేసుకోవచ్చు.', en: 'Align payouts seamlessly with college admission, higher studies, and marriage milestones.' }
+          }
+        ]
+      },
+      {
+        id: 'health-nri',
+        icon: '🩺',
+        label: { te: 'హెల్త్ & NRI', en: 'Health & NRI' },
+        highlight: { te: 'మెడికల్ ప్రొటెక్షన్ & గ్లోబల్ కవరేజ్', en: 'Medical Protection & Global Coverage' },
+        plans: [
+          {
+            name: 'Care Supreme (Health Insurance)',
+            uin: 'Care Health Partner',
+            tag: { te: '100% క్యాష్‌లెస్ హెల్త్', en: '100% Cashless Health' },
+            summary: { te: 'నో రూమ్ రెంట్ లిమిట్, నో కో-పేమెంట్, అన్‌లిమిటెడ్ రీచార్జ్ మరియు 30% వరకు వెల్‌నెస్ డిస్కౌంట్.', en: 'No room rent limit, zero co-payment, unlimited automatic recharge, and up to 30% wellness discount.' },
+            details: { te: 'కుటుంబం మొత్తానికి ఫ్యామిలీ ఫ్లోటర్ కవర్ మరియు క్యాష్‌లెస్ హాస్పిటలైజేషన్ సహాయం.', en: 'Comprehensive individual and family floater coverage with hassle-free cashless claim support.' }
+          },
+          {
+            name: 'Tata AIA NRI Plans (INR & USD)',
+            uin: 'Global NRI Desk',
+            tag: { te: 'NRIల కోసం ప్రత్యేక ప్లాన్స్', en: 'INR & USD Options' },
+            summary: { te: 'విదేశాల్లో ఉన్న తెలుగు NRIల కోసం INR మరియు USD కరెన్సీల్లో టర్మ్, గ్యారెంటీడ్ సేవింగ్స్ & ULIP ప్లాన్స్.', en: 'Dedicated Term, Guaranteed Savings & ULIP plans in INR and USD for NRIs worldwide.' },
+            details: { te: 'ఆన్‌లైన్ KYC, వీడియో మెడికల్ మరియు NRE/NRO ఖాతాల ద్వారా సులభమైన ప్రాసెసింగ్.', en: '100% digital onboarding with Video Medical and seamless NRE/NRO account servicing.' }
+          }
+        ]
+      },
+      {
+        id: 'riders',
+        icon: '➕',
+        label: { te: 'రైడర్లు (అదనపు కవర్)', en: 'Riders (Extra Cover)' },
+        highlight: { te: 'తక్కువ ప్రీమియంతో అదనపు రక్షణ', en: 'Extra protection at low premium' },
+        plans: [
+          {
+            name: 'Benefit Protection Rider (BPR)',
+            uin: 'UIN: 110B049V04',
+            tag: { te: 'ప్రీమియం మాఫీ (WOP)', en: 'Waiver of Premium' },
+            summary: { te: 'మరణం లేదా ప్రాణాంతక వ్యాధి సంభవిస్తే భవిష్యత్తు ప్రీమియంలు అన్నీ మాఫీ అయి, పాలసీ ప్రయోజనాలు కొనసాగుతాయి.', en: 'Waives all future premiums on death or terminal illness while keeping all policy benefits active.' },
+            details: { te: 'సేవింగ్స్ మరియు పిల్లల పాలసీలకు తప్పనిసరిగా జోడించుకోవాల్సిన అత్యంత ముఖ్యమైన రైడర్.', en: 'Essential add-on for savings and child plans to guarantee goal completion.' }
+          },
+          {
+            name: 'Accidental Death & Disability Rider',
+            uin: 'Optional Health Rider',
+            tag: { te: 'ప్రమాద రక్షణ', en: 'Accidental Protection' },
+            summary: { te: 'ప్రమాదవశాత్తు మరణం లేదా శాశ్వత అంగవైకల్యం (ATPD) సంభవిస్తే అదనపు లంప్‌సమ్ & ఇన్‌కమ్ రక్షణ.', en: 'Extra lump sum + income payout in case of Accidental Death or Total & Permanent Disability.' },
+            details: { te: 'బేస్ పాలసీ కవర్‌కు అదనంగా తక్కువ ప్రీమియంతో భారీ ప్రమాద రక్షణ లభిస్తుంది.', en: 'Adds high accidental protection over and above your base policy at a nominal cost.' }
+          },
+          {
+            name: 'Critical & Terminal Illness Rider',
+            uin: 'Optional Health Rider',
+            tag: { te: 'తీవ్రమైన వ్యాధుల రక్షణ', en: 'Critical Illness Cover' },
+            summary: { te: 'క్యాన్సర్, గుండెపోటు వంటి తీవ్రమైన వ్యాధులు లేదా టెర్మినల్ ఇల్‌నెస్ నిర్ధారణ అయితే తక్షణ ఆర్థిక సహాయం.', en: 'Immediate lump sum financial support upon diagnosis of covered critical or terminal illnesses.' },
+            details: { te: 'వైద్య ఖర్చుల కోసం మీ పొదుపును తాకకుండా కుటుంబాన్ని ఆర్థికంగా కాపాడుతుంది.', en: 'Protects your family savings from heavy medical expenses during major illnesses.' }
+          }
+        ]
+      }
+    ];
+
+    let currentLang = 'te';
+    let activePlanCat = 'term';
+    let activeCalcTab = 'hlv';
+
+    // -----------------------------------------------------------------------
+    // 4. UTILITIES
+    // -----------------------------------------------------------------------
+    function formatINR(n) {
+      return new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(Math.round(Number(n) || 0));
+    }
+
+    function formatCompact(n) {
+      const num = Number(n) || 0;
+      if (num >= 10000000) return `₹${(num / 10000000).toFixed(2).replace(/\.00$/, '')} Cr`;
+      if (num >= 100000) return `₹${(num / 100000).toFixed(2).replace(/\.00$/, '')} L`;
+      return formatINR(num);
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      const m = document.getElementById('toastMessage');
+      if (!t || !m) return;
+      m.textContent = msg;
+      t.classList.remove('hidden');
+      t.classList.add('flex');
+      clearTimeout(window.__toastT);
+      window.__toastT = setTimeout(() => {
+        t.classList.add('hidden');
+        t.classList.remove('flex');
+      }, 2800);
+    }
+
+    function copyTextFallback(text, msg) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(msg);
+      } catch (e) {
+        showToast('https://mandamohan.netlify.app/');
+      }
+    }
+
+    function openDetailModal(categoryText, title, tagText, summaryText, detailsText, uin) {
+      const dict = I18N[currentLang];
+      document.getElementById('modalPlanCat').textContent = `${categoryText} • ${uin}`;
+      document.getElementById('modalPlanTitle').textContent = title;
+      const waUrl = `https://wa.me/916300009807?text=${encodeURIComponent('Hello Manda Mohan, I want a customized quote for ' + title + ' (' + uin + ').')}`;
+      document.getElementById('modalPlanBody').innerHTML = `
+        <div class="rounded-2xl bg-navy-50 border border-blue-100 p-4">
+          <p class="font-extrabold text-navy-900 mb-1">${tagText}</p>
+          <p class="text-slate-700">${summaryText}</p>
+        </div>
+        <p class="text-slate-700">${detailsText}</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+          <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs text-center shadow">💬 ${dict.getQuoteWa}</a>
+          <a href="tel:+916300009807" class="py-3 px-4 rounded-xl gold-grad text-navy-950 font-extrabold text-xs text-center shadow">📞 +91 63000 09807</a>
+        </div>
+      `;
+      const m = document.getElementById('planModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    // -----------------------------------------------------------------------
+    // 5. RENDERERS (LANGUAGE, FLAGSHIP, 7-CATEGORY TABS, 4 CALCULATORS)
+    // -----------------------------------------------------------------------
+    function applyLanguage(lang, notify = false) {
+      currentLang = lang === 'en' ? 'en' : 'te';
+      document.documentElement.lang = currentLang;
+      const dict = I18N[currentLang];
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key] !== undefined) el.textContent = dict[key];
+      });
+
+      document.getElementById('langToggleLabel').textContent = dict.langBtn;
+      renderFlagshipCards();
+      renderPlanTabs();
+      renderPlanCards();
+      updateCalculatorUI();
+
+      if (notify) showToast(dict.toastLang);
+    }
+
+    function renderFlagshipCards() {
+      const grid = document.getElementById('flagshipGrid');
+      const dict = I18N[currentLang];
+      if (!grid) return;
+
+      grid.innerHTML = FLAGSHIP_PLANS.map((p, idx) => {
+        const waUrl = `https://wa.me/916300009807?text=${encodeURIComponent('Hello Manda Mohan! Please share details for ' + p.name + ' (' + p.uin + ').')}`;
+        return `
+          <article class="animate-card bg-white rounded-3xl p-6 shadow-exec hover:shadow-exec-lg hover:-translate-y-1.5 border-2 border-blue-100 hover:border-gold-400 flex flex-col justify-between space-y-5 transition duration-300">
+            <div class="space-y-3.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] font-extrabold px-3 py-1 rounded-full gold-grad text-navy-950 shadow-xs">${p.badge[currentLang]}</span>
+                <span class="text-[10px] font-bold text-crimson-500 bg-crimson-50 px-2.5 py-0.5 rounded-full">${p.uin}</span>
+              </div>
+              <h3 class="text-lg sm:text-xl font-black text-navy-900 leading-snug">${p.name}</h3>
+              <div class="rounded-2xl bg-navy-50 border border-blue-100 p-3.5">
+                <p class="text-2xl font-black text-navy-800">${p.metric}</p>
+                <p class="text-[11px] font-bold text-slate-600">${p.metricSub[currentLang]}</p>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${p.summary[currentLang]}</p>
+            </div>
+            <div class="pt-3 border-t border-blue-50 flex gap-2">
+              <button type="button" data-flag-idx="${idx}" class="flag-detail-btn flex-1 py-2.5 px-3 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-extrabold text-xs cursor-pointer transition">
+                ${dict.viewDetails}
+              </button>
+              <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs text-center shadow-xs transition">
+                💬 ${dict.getQuoteWa}
+              </a>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.flag-detail-btn').forEach(btn => {
+        btn.onclick = () => {
+          const p = FLAGSHIP_PLANS[Number(btn.getAttribute('data-flag-idx'))];
+          if (p) openDetailModal('Flagship Plan', p.name, p.badge[currentLang], p.summary[currentLang], p.details[currentLang], p.uin);
+        };
+      });
+    }
+
+    function renderPlanTabs() {
+      const bar = document.getElementById('planTabsBar');
+      if (!bar) return;
+      bar.innerHTML = PLAN_CATEGORIES.map(cat => {
+        const active = cat.id === activePlanCat;
+        return `
+          <button type="button" data-cat-id="${cat.id}" class="plan-tab shrink-0 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold cursor-pointer transition border ${
+            active ? 'bg-navy-900 text-white border-navy-900 shadow-md' : 'bg-white text-navy-900 border-blue-200 hover:bg-navy-50'
+          }">
+            ${cat.icon} ${cat.label[currentLang]}
+          </button>
+        `;
+      }).join('');
+
+      bar.querySelectorAll('.plan-tab').forEach(btn => {
+        btn.onclick = () => {
+          activePlanCat = btn.getAttribute('data-cat-id');
+          renderPlanTabs();
+          renderPlanCards();
+        };
+      });
+    }
+
+    function renderPlanCards() {
+      const cat = PLAN_CATEGORIES.find(c => c.id === activePlanCat) || PLAN_CATEGORIES[0];
+      const banner = document.getElementById('activeCatBanner');
+      const grid = document.getElementById('planCardsGrid');
+      const dict = I18N[currentLang];
+
+      banner.innerHTML = `
+        <div class="flex items-center gap-2">
+          <span class="text-xl">${cat.icon}</span>
+          <span class="font-black text-sm sm:text-base text-navy-900">${cat.label[currentLang]}</span>
+        </div>
+        <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-gold-50 text-gold-600 border border-gold-400/50">★ ${cat.highlight[currentLang]}</span>
+      `;
+
+      grid.innerHTML = cat.plans.map((p, idx) => {
+        const waUrl = `https://wa.me/916300009807?text=${encodeURIComponent('నమస్కారం మోహన్ గారు! ' + p.name + ' (' + p.uin + ') గురించి పూర్తి వివరాలు మరియు కొటేషన్ కావాలి.')}`;
+        return `
+          <article class="animate-card bg-white rounded-3xl p-6 shadow-exec hover:shadow-exec-lg hover:-translate-y-1 border border-blue-100 hover:border-navy-700 flex flex-col justify-between space-y-4 transition duration-300">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-navy-50 text-navy-700">${p.tag[currentLang]}</span>
+                <span class="text-[10px] font-bold text-crimson-500 bg-crimson-50 px-2.5 py-0.5 rounded-full">${p.uin}</span>
+              </div>
+              <h3 class="text-lg font-black text-navy-900 leading-snug">${p.name}</h3>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${p.summary[currentLang]}</p>
+            </div>
+            <div class="pt-3 border-t border-blue-50 flex gap-2">
+              <button type="button" data-plan-idx="${idx}" class="open-plan-btn flex-1 py-2.5 px-3 rounded-xl bg-navy-50 hover:bg-navy-900 text-navy-900 hover:text-white font-extrabold text-xs cursor-pointer transition">
+                ${dict.viewDetails}
+              </button>
+              <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs text-center shadow-xs transition">
+                💬 ${dict.getQuoteWa}
+              </a>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.open-plan-btn').forEach(btn => {
+        btn.onclick = () => {
+          const p = cat.plans[Number(btn.getAttribute('data-plan-idx'))];
+          if (p) openDetailModal(cat.label[currentLang], p.name, p.tag[currentLang], p.summary[currentLang], p.details[currentLang], p.uin);
+        };
+      });
+    }
+
+    function getHlvMultiple(age) {
+      if (age <= 30) return 35;
+      if (age <= 35) return 30;
+      if (age <= 40) return 25;
+      if (age <= 45) return 20;
+      if (age <= 50) return 15;
+      if (age <= 55) return 10;
+      return 5;
+    }
+
+    function updateCalculatorUI() {
+      document.querySelectorAll('.calc-tab-btn').forEach(btn => {
+        const active = btn.getAttribute('data-calc-tab') === activeCalcTab;
+        btn.className = `calc-tab-btn px-4 py-3 rounded-2xl font-extrabold text-xs sm:text-sm cursor-pointer transition border ${
+          active ? 'bg-navy-900 text-white border-navy-900 shadow-md' : 'bg-navy-50 text-navy-900 border-blue-200 hover:bg-blue-100'
+        }`;
+      });
+
+      document.querySelectorAll('.calc-panel').forEach(p => p.classList.add('hidden'));
+      const activePanel = document.getElementById(`calcPanel-${activeCalcTab}`);
+      if (activePanel) activePanel.classList.remove('hidden');
+
+      const resBox = document.getElementById('calcResultContent');
+      const waBtn = document.getElementById('calcWaBtn');
+      const isTe = currentLang === 'te';
+      let waText = '';
+
+      if (activeCalcTab === 'hlv') {
+        const age = Number(document.getElementById('hlvAge').value) || 32;
+        const income = Math.max(100000, Number(document.getElementById('hlvIncome').value) || 1000000);
+        document.getElementById('hlvAgeVal').textContent = age;
+        const mult = getHlvMultiple(age);
+        const cover = income * mult;
+
+        resBox.innerHTML = `
+          <div>
+            <p class="text-xs text-sky-200">${isTe ? 'సిఫార్సు చేయబడిన లైఫ్ కవర్ (HLV)' : 'Recommended Life Cover (HLV)'}</p>
+            <p class="text-3xl sm:text-4xl font-black text-gold-300 mt-1">${formatCompact(cover)}</p>
+          </div>
+          <div class="rounded-2xl bg-white/10 border border-white/15 p-3.5 text-xs space-y-1">
+            <p>${isTe ? 'వయసు ఆధారిత గుణకం' : 'Tata AIA Income Multiple'}: <strong class="text-gold-300">${mult}x</strong></p>
+            <p>${isTe ? 'వార్షిక ఆదాయం' : 'Annual Income'}: <strong>${formatINR(income)}</strong></p>
+          </div>
+        `;
+        waText = `Hello Manda Mohan! My HLV Calculator Result:\n• Age: ${age}\n• Annual Income: ${formatINR(income)}\n• Tata AIA Multiple: ${mult}x\n• Recommended Life Cover: ${formatCompact(cover)}\nPlease share a customized quote.`;
+      } else if (activeCalcTab === 'term') {
+        const age = Math.max(18, Math.min(60, Number(document.getElementById('termAge').value) || 30));
+        const coverLakhs = Number(document.getElementById('termCover').value) || 100;
+        const smoker = document.getElementById('termSmoker').value === 'yes';
+        document.getElementById('termCoverVal').textContent = formatCompact(coverLakhs * 100000);
+
+        const basePerCr = 7500 + Math.max(0, age - 20) * 480 + (age > 40 ? (age - 40) * 450 : 0);
+        const annualPrem = Math.round(basePerCr * (coverLakhs / 100) * (smoker ? 1.55 : 1));
+        const monthlyPrem = Math.round(annualPrem / 12);
+
+        resBox.innerHTML = `
+          <div>
+            <p class="text-xs text-sky-200">${isTe ? 'అంచనా నెలవారీ ప్రీమియం' : 'Indicative Monthly Premium'}</p>
+            <p class="text-3xl sm:text-4xl font-black text-gold-300 mt-1">${formatINR(monthlyPrem)}<span class="text-sm font-bold text-white">/mo</span></p>
+          </div>
+          <div class="rounded-2xl bg-white/10 border border-white/15 p-3.5 text-xs space-y-1">
+            <p>${isTe ? 'వార్షిక ప్రీమియం (అంచనా)' : 'Est. Annual Premium'}: <strong class="text-gold-300">${formatINR(annualPrem)}/yr</strong></p>
+            <p>${isTe ? 'కవరేజ్' : 'Life Cover'}: <strong>${formatCompact(coverLakhs * 100000)}</strong> (${smoker ? 'Smoker' : 'Non-Smoker'})</p>
+          </div>
+        `;
+        waText = `Hello Manda Mohan! My Term Insurance Estimate:\n• Age: ${age} (${smoker ? 'Smoker' : 'Non-Smoker'})\n• Life Cover: ${formatCompact(coverLakhs * 100000)}\n• Est. Premium: ${formatINR(monthlyPrem)}/mo (${formatINR(annualPrem)}/yr)\nPlease send an exact Tata AIA Term quote.`;
+      } else if (activeCalcTab === 'savings') {
+        const monthly = Math.max(1000, Number(document.getElementById('savMonthly').value) || 10000);
+        const years = Math.max(1, Math.min(40, Number(document.getElementById('savYears').value) || 20));
+        const rate = Math.max(1, Math.min(20, Number(document.getElementById('savRate').value) || 8));
+        const r = rate / 100 / 12;
+        const n = years * 12;
+        const maturity = Math.round(monthly * ((Math.pow(1 + r, n) - 1) / r) * (1 + r));
+        const invested = monthly * n;
+        const gains = Math.max(0, maturity - invested);
+
+        resBox.innerHTML = `
+          <div>
+            <p class="text-xs text-sky-200">${isTe ? 'అంచనా మెచ్యూరిటీ మొత్తం' : 'Estimated Maturity Value'}</p>
+            <p class="text-3xl sm:text-4xl font-black text-gold-300 mt-1">${formatCompact(maturity)}</p>
+          </div>
+          <div class="rounded-2xl bg-white/10 border border-white/15 p-3.5 text-xs space-y-1">
+            <p>${isTe ? 'మొత్తం పెట్టుబడి' : 'Total Invested'}: <strong>${formatCompact(invested)}</strong></p>
+            <p>${isTe ? 'అంచనా రాబడి' : 'Estimated Returns'}: <strong class="text-emerald-300">+${formatCompact(gains)}</strong></p>
+          </div>
+        `;
+        waText = `Hello Manda Mohan! My Savings Calculator Result:\n• Monthly Savings: ${formatINR(monthly)}\n• Tenure: ${years} yrs @ ${rate}%\n• Total Invested: ${formatCompact(invested)}\n• Est. Maturity Value: ${formatCompact(maturity)}\nPlease suggest the best Guaranteed/ULIP plan.`;
+      } else {
+        const gType = document.getElementById('goalType').value;
+        const years = Math.max(1, Math.min(35, Number(document.getElementById('goalYears').value) || 15));
+        const target = Math.max(100000, Number(document.getElementById('goalTarget').value) || 5000000);
+        const r = 0.08 / 12;
+        const n = years * 12;
+        const reqMonthly = Math.round(target / (((Math.pow(1 + r, n) - 1) / r) * (1 + r)));
+
+        resBox.innerHTML = `
+          <div>
+            <p class="text-xs text-sky-200">${isTe ? 'నెలకు అవసరమైన పొదుపు (SIP)' : 'Required Monthly Savings'}</p>
+            <p class="text-3xl sm:text-4xl font-black text-gold-300 mt-1">${formatINR(reqMonthly)}<span class="text-sm font-bold text-white">/mo</span></p>
+          </div>
+          <div class="rounded-2xl bg-white/10 border border-white/15 p-3.5 text-xs space-y-1">
+            <p>${isTe ? 'లక్ష్యం' : 'Goal'}: <strong>${gType} (${years} yrs)</strong></p>
+            <p>${isTe ? 'లక్ష్య మొత్తం' : 'Target Corpus'}: <strong class="text-gold-300">${formatCompact(target)}</strong></p>
+          </div>
+        `;
+        waText = `Hello Manda Mohan! My ${gType} Goal Plan:\n• Target Corpus: ${formatCompact(target)} in ${years} years\n• Required Monthly Savings: ${formatINR(reqMonthly)}/mo\nPlease share a customized Tata AIA plan.`;
+      }
+
+      waBtn.href = `https://wa.me/916300009807?text=${encodeURIComponent(waText)}`;
+    }
+
+    // -----------------------------------------------------------------------
+    // 6. INITIALIZATION & EVENT LISTENERS
+    // -----------------------------------------------------------------------
+    document.addEventListener('DOMContentLoaded', () => {
+      applyLanguage('te', false);
+
+      document.getElementById('langToggleBtn').addEventListener('click', () => {
+        applyLanguage(currentLang === 'te' ? 'en' : 'te', true);
+      });
+
+      const mobMenu = document.getElementById('mobileMenu');
+      document.getElementById('mobileMenuBtn').addEventListener('click', () => mobMenu.classList.toggle('hidden'));
+      document.querySelectorAll('.mob-link').forEach(a => a.addEventListener('click', () => mobMenu.classList.add('hidden')));
+
+      // Share Button
+      document.getElementById('headerShareBtn').addEventListener('click', async () => {
+        const shareData = {
+          title: 'Manda Mohan (మందా మోహన్) – Tata AIA Senior Business Associate',
+          text: 'Explore Tata AIA Term, 30x Guaranteed Savings, ULIP, Pension & Care Health plans with Manda Mohan (Code: 10122367).',
+          url: 'https://mandamohan.netlify.app/'
+        };
+        if (navigator.share) {
+          try { await navigator.share(shareData); return; } catch (e) { if (e && e.name === 'AbortError') return; }
+        }
+        const m = document.getElementById('shareModal');
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+      });
+
+      document.getElementById('closeShareModal').addEventListener('click', () => {
+        const m = document.getElementById('shareModal');
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+      });
+      document.getElementById('copyShareUrlBtn').addEventListener('click', () => {
+        copyTextFallback('https://mandamohan.netlify.app/', I18N[currentLang].toastCopy);
+      });
+
+      const planModal = document.getElementById('planModal');
+      document.getElementById('closePlanModal').addEventListener('click', () => {
+        planModal.classList.add('hidden');
+        planModal.classList.remove('flex');
+      });
+      planModal.addEventListener('click', e => {
+        if (e.target === planModal) {
+          planModal.classList.add('hidden');
+          planModal.classList.remove('flex');
+        }
+      });
+
+      document.getElementById('heroQuoteForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const name = document.getElementById('qName').value.trim();
+        const phone = document.getElementById('qPhone').value.trim();
+        const age = document.getElementById('qAge').value.trim();
+        const plan = document.getElementById('qPlan').value;
+        const msg = `నమస్కారం మోహన్ గారు! ఉచిత కొటేషన్ కోసం నా వివరాలు:\n• పేరు: ${name}\n• ఫోన్: ${phone}\n• వయసు: ${age}\n• కావాల్సిన ప్లాన్: ${plan}`;
+        window.open(`https://wa.me/916300009807?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+      });
+
+      document.querySelectorAll('.calc-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeCalcTab = btn.getAttribute('data-calc-tab');
+          updateCalculatorUI();
+        });
+      });
+
+      ['hlvAge', 'hlvIncome', 'termAge', 'termCover', 'termSmoker', 'savMonthly', 'savYears', 'savRate', 'goalType', 'goalYears', 'goalTarget'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener('input', updateCalculatorUI);
+          el.addEventListener('change', updateCalculatorUI);
+        }
+      });
+
+      // Download index.html Utility Button
+      document.getElementById('downloadHtmlBtn').addEventListener('click', () => {
+        try {
+          const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+          const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'index.html';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 1500);
+          showToast(I18N[currentLang].toastDownload);
+        } catch (err) {
+          showToast('Copy from Code tab if browser blocks downloads.');
+        }
+      });
+    });
+  </script>
+
+</body></html>
